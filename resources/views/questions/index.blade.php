@@ -23,17 +23,18 @@
             border-bottom-left-radius: 0.75rem;
             border-bottom-right-radius: 0.75rem;
             color: #f1f5f9 !important;
-            font-size: 0.8125rem !important;
+            font-size: 1rem !important;
             font-family: inherit;
         }
         .ql-editor {
-            min-height: 85px;
-            max-height: 260px;
+            min-height: 240px;
+            max-height: 550px;
             overflow-y: auto;
             color: #f1f5f9;
-            line-height: 1.5;
-            font-size: 0.8125rem;
-            padding: 8px 12px !important;
+            line-height: 1.7;
+            font-size: 1rem;
+            padding: 16px 18px !important;
+            scrollbar-width: thin;
         }
         .ql-editor img {
             max-width: 100%;
@@ -881,7 +882,7 @@
             $isCreateModalOpen = $errors->any() && old('_method') !== 'PUT';
         @endphp
         <div id="createQuestionModal" class="{{ $isCreateModalOpen ? '' : 'hidden' }} fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overflow-y-auto p-2 sm:p-4 flex justify-center items-start">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl my-2 sm:my-3">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-7xl max-h-[96vh] flex flex-col overflow-hidden shadow-2xl my-1 sm:my-2">
                 <div class="px-5 py-3 border-b border-slate-800 flex items-center justify-between bg-slate-950/80 shrink-0">
                     <h3 class="text-base font-bold text-white flex items-center gap-2">
                         <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -964,11 +965,11 @@
                         </div>
 
                         <!-- Subject, Chapter, Topic Selection Grid -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
                             <!-- Standard Select (Required) -->
                             <div>
-                                <label for="create_q_standard" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Standard <span class="text-red-400">*</span></label>
-                                <select id="create_q_standard" name="standard_id" required class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('standard_id') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="create_q_standard" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Standard <span class="text-red-400">*</span></label>
+                                <select id="create_q_standard" name="standard_id" required class="w-full px-3.5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('standard_id') border-red-500 focus:ring-red-500 @enderror">
                                     <option value="" disabled {{ old('standard_id') ? '' : 'selected' }}>Select Standard</option>
                                     @foreach($standards as $std)
                                         <option value="{{ $std->id }}" {{ old('standard_id') == $std->id ? 'selected' : '' }}>{{ $std->name }}</option>
@@ -981,8 +982,8 @@
 
                             <!-- Subject Select (Optional) -->
                             <div>
-                                <label for="create_subject" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Subject</label>
-                                <select id="create_subject" name="subject_id" onchange="filterChapters('create', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('subject_id') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="create_subject" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Subject</label>
+                                <select id="create_subject" name="subject_id" onchange="filterChapters('create', this.value)" class="w-full px-3.5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('subject_id') border-red-500 focus:ring-red-500 @enderror">
                                     <option value="">Select Subject</option>
                                     @foreach($subjects as $sbj)
                                         <option value="{{ $sbj->id }}" {{ old('subject_id') == $sbj->id ? 'selected' : '' }}>{{ $sbj->name }}</option>
@@ -995,8 +996,8 @@
 
                             <!-- Chapter Select (Optional) -->
                             <div>
-                                <label for="create_chapter" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Chapter</label>
-                                <select id="create_chapter" name="chapter_id" onchange="filterTopics('create', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('chapter_id') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="create_chapter" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Chapter</label>
+                                <select id="create_chapter" name="chapter_id" onchange="filterTopics('create', this.value)" class="w-full px-3.5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('chapter_id') border-red-500 focus:ring-red-500 @enderror">
                                     <option value="">Select Chapter</option>
                                     @foreach($chapters as $ch)
                                         <option value="{{ $ch->id }}" {{ old('chapter_id') == $ch->id ? 'selected' : '' }}>{{ $ch->name }}</option>
@@ -1009,8 +1010,8 @@
 
                             <!-- Topic Select (Optional) -->
                             <div>
-                                <label for="create_topic" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Topic</label>
-                                <select id="create_topic" name="topic_id" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('topic_id') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="create_topic" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Topic</label>
+                                <select id="create_topic" name="topic_id" class="w-full px-3.5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('topic_id') border-red-500 focus:ring-red-500 @enderror">
                                     <option value="">Select Topic</option>
                                     @foreach($topics as $tp)
                                         <option value="{{ $tp->id }}" {{ old('topic_id') == $tp->id ? 'selected' : '' }}>{{ $tp->name }}</option>
@@ -1022,11 +1023,11 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <!-- Type Select (Required) -->
                             <div>
-                                <label for="create_q_type" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Question Type <span class="text-red-400">*</span></label>
-                                <select id="create_q_type" name="type" required onchange="toggleAnswersSection('create', this.value)" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('type') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="create_q_type" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Question Type <span class="text-red-400">*</span></label>
+                                <select id="create_q_type" name="type" required onchange="toggleAnswersSection('create', this.value)" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('type') border-red-500 focus:ring-red-500 @enderror">
                                     <option value="1" {{ old('type', '1') == '1' ? 'selected' : '' }}>1 - Single Option</option>
                                     <option value="2" {{ old('type') == '2' ? 'selected' : '' }}>2 - Multiple Option</option>
                                     <option value="4" {{ old('type') == '4' ? 'selected' : '' }}>4 - True / False</option>
@@ -1045,8 +1046,8 @@
 
                             <!-- Marks (Required, Numbers Only) -->
                             <div>
-                                <label for="create_q_marks" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Marks <span class="text-red-400">*</span></label>
-                                <input type="number" id="create_q_marks" name="marks" required min="1" step="1" value="{{ old('marks', 1) }}" placeholder="1" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('marks') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="create_q_marks" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Marks <span class="text-red-400">*</span></label>
+                                <input type="number" id="create_q_marks" name="marks" required min="1" step="1" value="{{ old('marks', 1) }}" placeholder="1" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('marks') border-red-500 focus:ring-red-500 @enderror">
                                 <p id="create_marks_hint" class="mt-1 text-[11px] text-amber-300 font-medium hidden">Auto-calculated: 1 mark per piece / blank / matching pair</p>
                                 @error('marks')
                                     <p class="mt-1 text-xs text-red-400">{{ $message }}</p>
@@ -1057,36 +1058,36 @@
                         <!-- Description (Optional) -->
                         <div>
                             <label for="create_q_desc" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Description (Optional)</label>
-                            <textarea id="create_q_desc" name="description" rows="1" placeholder="Additional explanation or context..." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('description') border-red-500 focus:ring-red-500 @enderror">{{ old('description') }}</textarea>
+                            <textarea id="create_q_desc" name="description" rows="4" placeholder="Additional explanation or context..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base overflow-y-auto min-h-[110px] max-h-64 @error('description') border-red-500 focus:ring-red-500 @enderror">{{ old('description') }}</textarea>
                             @error('description')
                                 <p class="mt-1 text-xs text-red-400">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <!-- Diagram / Image Upload for Image Hotspot Type (Type 8) -->
-                        <div id="create_diagram_upload_container" class="hidden p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/40 space-y-3">
+                        <div id="create_diagram_upload_container" class="hidden p-5 rounded-2xl bg-slate-950/80 border border-amber-500/40 space-y-4">
                             <div class="flex items-center justify-between">
-                                <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+                                <label class="block text-sm font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
                                     <span>🖼️ Upload Diagram or Map</span>
                                     <span class="text-red-400">*</span>
                                 </label>
-                                <span class="text-[11px] text-slate-400">PNG, JPG, SVG, WebP (Max 5MB)</span>
+                                <span class="text-xs text-slate-400">PNG, JPG, SVG, WebP (Max 5MB)</span>
                             </div>
-                            <div class="flex flex-col sm:flex-row items-center gap-3">
-                                <input type="file" id="create_q_image_file" name="image_file" accept="image/*" onchange="handleDiagramImageChange('create', this)" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 file:cursor-pointer cursor-pointer">
+                            <div class="flex flex-col sm:flex-row items-center gap-3 p-3.5 rounded-xl bg-slate-900/70 border border-dashed border-amber-500/40">
+                                <input type="file" id="create_q_image_file" name="image_file" accept="image/*" onchange="handleDiagramImageChange('create', this)" class="w-full text-sm text-slate-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 file:cursor-pointer cursor-pointer">
                                 <input type="hidden" id="create_q_image" name="image" value="{{ old('image') }}">
                             </div>
 
                             <!-- Interactive Hotspot Pin Placement Canvas -->
-                            <div id="create_hotspot_preview_box" class="hidden space-y-2 pt-2 border-t border-slate-800">
+                            <div id="create_hotspot_preview_box" class="hidden space-y-3 pt-3 border-t border-slate-800">
                                 <div class="flex items-center justify-between text-xs text-amber-300 font-semibold flex-wrap gap-2">
                                     <span class="flex items-center gap-1.5">
                                         <span>🖐️</span> Click or Drag any Pin onto the diagram to position it. Click "Quick Answer" to set its name!
                                     </span>
-                                    <span id="create_active_pin_indicator" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[11px]">Active: Pin #1</span>
+                                    <span id="create_active_pin_indicator" class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 font-mono text-xs">Active: Pin #1</span>
                                 </div>
-                                <div id="create_diagram_canvas_wrapper" class="relative inline-block w-full max-w-2xl mx-auto rounded-xl overflow-hidden border border-slate-700 bg-slate-900 group select-none">
-                                    <img id="create_diagram_preview_img" src="" alt="Diagram Preview" class="w-full max-h-96 object-contain mx-auto cursor-crosshair block" onclick="handleDiagramCanvasClick('create', event)">
+                                <div id="create_diagram_canvas_wrapper" class="relative block w-full max-w-5xl mx-auto rounded-2xl overflow-hidden border border-slate-700 bg-slate-900 group select-none">
+                                    <img id="create_diagram_preview_img" src="" alt="Diagram Preview" class="w-full max-h-[650px] object-contain mx-auto cursor-crosshair block" onclick="handleDiagramCanvasClick('create', event)">
                                     <div id="create_pins_overlay" class="absolute inset-0"></div>
                                 </div>
                             </div>
@@ -1129,7 +1130,7 @@
                                     </label>
                                     <span class="text-[10px] text-slate-400">Shown in exam if clicked</span>
                                 </div>
-                                <textarea id="create_q_hint" name="hint" rows="2" placeholder="Provide a hint or clue to guide students during exam..." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 text-xs @error('hint') border-red-500 focus:ring-red-500 @enderror">{{ old('hint') }}</textarea>
+                                <textarea id="create_q_hint" name="hint" rows="5" placeholder="Provide a hint or clue to guide students during exam..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 text-base overflow-y-auto min-h-[140px] max-h-72 @error('hint') border-red-500 focus:ring-red-500 @enderror">{{ old('hint') }}</textarea>
                                 @error('hint')
                                     <p class="mt-1 text-xs text-red-400">{{ $message }}</p>
                                 @enderror
@@ -1144,7 +1145,7 @@
                                     </label>
                                     <span class="text-[10px] text-slate-400">Full answer breakdown</span>
                                 </div>
-                                <textarea id="create_q_solution" name="solution" rows="2" placeholder="Provide complete solution / working for the question..." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs @error('solution') border-red-500 focus:ring-red-500 @enderror">{{ old('solution') }}</textarea>
+                                <textarea id="create_q_solution" name="solution" rows="5" placeholder="Provide complete solution / working for the question..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-base overflow-y-auto min-h-[140px] max-h-72 @error('solution') border-red-500 focus:ring-red-500 @enderror">{{ old('solution') }}</textarea>
                                 @error('solution')
                                     <p class="mt-1 text-xs text-red-400">{{ $message }}</p>
                                 @enderror
@@ -1183,23 +1184,26 @@
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="create_answers_grid">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="create_answers_grid">
                                 @for($i = 0; $i < 10; $i++)
-                                    <div id="create_ans_slot_{{ $i }}" class="flex items-center space-x-2 bg-slate-950 p-2 rounded-lg border border-slate-800">
-                                        <span id="create_ans_badge_{{ $i }}" class="text-xs font-bold text-slate-400 shrink-0 w-5">#{{ $i + 1 }}</span>
-                                        <input type="text" id="create_ans_{{ $i }}_name" name="answers[{{ $i }}][name]" value="{{ old('answers.'.$i.'.name') }}" placeholder="Option {{ $i + 1 }} text" oninput="updateMatchMarks('create')" class="flex-1 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-100 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
-                                        <span id="create_ans_arrow_{{ $i }}" class="hidden text-indigo-400 font-bold text-xs shrink-0">&harr;</span>
-                                        <input type="text" id="create_ans_{{ $i }}_match" name="answers[{{ $i }}][match_answer]" value="{{ old('answers.'.$i.'.match_answer') }}" placeholder="Matching item..." oninput="updateMatchMarks('create')" class="hidden flex-1 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-100 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                                    <div id="create_ans_slot_{{ $i }}" class="flex items-center space-x-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                                        <span id="create_ans_badge_{{ $i }}" class="text-xs font-bold text-slate-400 shrink-0 w-6">#{{ $i + 1 }}</span>
+                                        <input type="text" id="create_ans_{{ $i }}_name" name="answers[{{ $i }}][name]" value="{{ old('answers.'.$i.'.name') }}" placeholder="Option {{ $i + 1 }} text" oninput="updateMatchMarks('create')" class="flex-1 px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                        <span id="create_ans_arrow_{{ $i }}" class="hidden text-indigo-400 font-bold text-sm shrink-0">&harr;</span>
+                                        <input type="text" id="create_ans_{{ $i }}_match" name="answers[{{ $i }}][match_answer]" value="{{ old('answers.'.$i.'.match_answer') }}" placeholder="Matching item..." oninput="updateMatchMarks('create')" class="hidden flex-1 px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                         <div id="create_ans_options_box_{{ $i }}" class="hidden flex-1">
-                                            <input type="text" id="create_ans_{{ $i }}_options" name="answers[{{ $i }}][options]" value="{{ old('answers.'.$i.'.options') }}" placeholder="Choices (e.g. Paris, London, Rome, Berlin)" class="w-full px-2.5 py-1 rounded-md bg-slate-900 border border-teal-600/70 text-teal-200 placeholder-slate-500 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500">
+                                            <input type="text" id="create_ans_{{ $i }}_options" name="answers[{{ $i }}][options]" value="{{ old('answers.'.$i.'.options') }}" placeholder="Choices (e.g. Paris, London, Rome, Berlin)" class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-teal-600/70 text-teal-200 placeholder-slate-500 text-base focus:outline-none focus:ring-2 focus:ring-teal-500">
                                         </div>
                                         <div id="create_ans_prompt_box_{{ $i }}" class="hidden flex-1">
-                                            <input type="text" id="create_ans_{{ $i }}_prompt" name="answers[{{ $i }}][prompt]" value="{{ old('answers.'.$i.'.prompt') }}" placeholder="Sub-Question #{{ $i + 1 }} prompt text..." class="w-full px-2.5 py-1 rounded-md bg-slate-900 border border-blue-600/70 text-blue-200 placeholder-slate-500 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500">
+                                            <input type="text" id="create_ans_{{ $i }}_prompt" name="answers[{{ $i }}][prompt]" value="{{ old('answers.'.$i.'.prompt') }}" placeholder="Sub-Question #{{ $i + 1 }} prompt text..." class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-blue-600/70 text-blue-200 placeholder-slate-500 text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
                                         </div>
-                                        <input type="hidden" id="create_ans_{{ $i }}_x" name="answers[{{ $i }}][x]" value="{{ old('answers.'.$i.'.x', 50) }}">
-                                        <input type="hidden" id="create_ans_{{ $i }}_y" name="answers[{{ $i }}][y]" value="{{ old('answers.'.$i.'.y', 50) }}">
-                                        <button type="button" id="create_ans_pin_btn_{{ $i }}" onclick="setActivePin('create', {{ $i }})" class="hidden px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold shrink-0 transition-colors">
+                                        <input type="hidden" id="create_ans_{{ $i }}_x" name="answers[{{ $i }}][x]" value="{{ old('answers.'.$i.'.x', '') }}">
+                                        <input type="hidden" id="create_ans_{{ $i }}_y" name="answers[{{ $i }}][y]" value="{{ old('answers.'.$i.'.y', '') }}">
+                                        <button type="button" id="create_ans_pin_btn_{{ $i }}" onclick="setActivePin('create', {{ $i }})" class="hidden px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold shrink-0 transition-colors cursor-pointer">
                                             📍 Set Pin
+                                        </button>
+                                        <button type="button" id="create_ans_remove_pin_btn_{{ $i }}" onclick="removeHotspotPin('create', {{ $i }})" title="Remove Pin #{{ $i + 1 }}" class="hidden px-2 py-1 rounded bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 text-[11px] font-bold shrink-0 transition-colors cursor-pointer">
+                                            ✕
                                         </button>
                                         <label id="create_ans_correct_label_{{ $i }}" class="inline-flex items-center space-x-1 text-[11px] text-slate-300 cursor-pointer shrink-0">
                                             <input type="checkbox" id="create_ans_{{ $i }}_correct" name="answers[{{ $i }}][is_correct]" value="1" {{ old('answers.'.$i.'.is_correct') ? 'checked' : '' }} onchange="handleAnswerCorrectChange('create', {{ $i }})" class="rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-emerald-500">
@@ -1225,7 +1229,7 @@
             $isEditModalOpen = $errors->any() && old('_method') === 'PUT';
         @endphp
         <div id="editQuestionModal" class="{{ $isEditModalOpen ? '' : 'hidden' }} fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overflow-y-auto p-2 sm:p-4 flex justify-center items-start">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl my-2 sm:my-3">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-7xl max-h-[96vh] flex flex-col overflow-hidden shadow-2xl my-1 sm:my-2">
                 <div class="px-5 py-3 border-b border-slate-800 flex items-center justify-between bg-slate-950/80 shrink-0">
                     <h3 class="text-base font-bold text-white flex items-center gap-2">
                         <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
@@ -1310,11 +1314,11 @@
                         </div>
 
                         <!-- Subject, Chapter, Topic Selection Grid -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
                             <!-- Standard Select (Required) -->
                             <div>
-                                <label for="edit_q_standard" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Standard <span class="text-red-400">*</span></label>
-                                <select id="edit_q_standard" name="standard_id" required class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('standard_id') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="edit_q_standard" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Standard <span class="text-red-400">*</span></label>
+                                <select id="edit_q_standard" name="standard_id" required class="w-full px-3.5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('standard_id') border-red-500 focus:ring-red-500 @enderror">
                                     <option value="" disabled>Select Standard</option>
                                     @foreach($standards as $std)
                                         <option value="{{ $std->id }}" {{ old('_method') === 'PUT' && old('standard_id') == $std->id ? 'selected' : '' }}>{{ $std->name }}</option>
@@ -1327,8 +1331,8 @@
 
                             <!-- Subject Select (Optional) -->
                             <div>
-                                <label for="edit_subject" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Subject</label>
-                                <select id="edit_subject" name="subject_id" onchange="filterChapters('edit', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('subject_id') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="edit_subject" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Subject</label>
+                                <select id="edit_subject" name="subject_id" onchange="filterChapters('edit', this.value)" class="w-full px-3.5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('subject_id') border-red-500 focus:ring-red-500 @enderror">
                                     <option value="">Select Subject</option>
                                     @foreach($subjects as $sbj)
                                         <option value="{{ $sbj->id }}" {{ old('_method') === 'PUT' && old('subject_id') == $sbj->id ? 'selected' : '' }}>{{ $sbj->name }}</option>
@@ -1341,8 +1345,8 @@
 
                             <!-- Chapter Select (Optional) -->
                             <div>
-                                <label for="edit_chapter" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Chapter</label>
-                                <select id="edit_chapter" name="chapter_id" onchange="filterTopics('edit', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('chapter_id') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="edit_chapter" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Chapter</label>
+                                <select id="edit_chapter" name="chapter_id" onchange="filterTopics('edit', this.value)" class="w-full px-3.5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('chapter_id') border-red-500 focus:ring-red-500 @enderror">
                                     <option value="">Select Chapter</option>
                                     @foreach($chapters as $ch)
                                         <option value="{{ $ch->id }}" {{ old('_method') === 'PUT' && old('chapter_id') == $ch->id ? 'selected' : '' }}>{{ $ch->name }}</option>
@@ -1355,8 +1359,8 @@
 
                             <!-- Topic Select (Optional) -->
                             <div>
-                                <label for="edit_topic" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Topic</label>
-                                <select id="edit_topic" name="topic_id" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('topic_id') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="edit_topic" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Topic</label>
+                                <select id="edit_topic" name="topic_id" class="w-full px-3.5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('topic_id') border-red-500 focus:ring-red-500 @enderror">
                                     <option value="">Select Topic</option>
                                     @foreach($topics as $tp)
                                         <option value="{{ $tp->id }}" {{ old('_method') === 'PUT' && old('topic_id') == $tp->id ? 'selected' : '' }}>{{ $tp->name }}</option>
@@ -1368,11 +1372,11 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <!-- Type Select (Required) -->
                             <div>
-                                <label for="edit_q_type" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Question Type <span class="text-red-400">*</span></label>
-                                <select id="edit_q_type" name="type" required onchange="toggleAnswersSection('edit', this.value)" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('type') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="edit_q_type" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Question Type <span class="text-red-400">*</span></label>
+                                <select id="edit_q_type" name="type" required onchange="toggleAnswersSection('edit', this.value)" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('type') border-red-500 focus:ring-red-500 @enderror">
                                     <option value="1" {{ old('_method') === 'PUT' && old('type') == '1' ? 'selected' : '' }}>1 - Single Option</option>
                                     <option value="2" {{ old('_method') === 'PUT' && old('type') == '2' ? 'selected' : '' }}>2 - Multiple Option</option>
                                     <option value="4" {{ old('_method') === 'PUT' && old('type') == '4' ? 'selected' : '' }}>4 - True / False</option>
@@ -1391,8 +1395,8 @@
 
                             <!-- Marks (Required, Numbers Only) -->
                             <div>
-                                <label for="edit_q_marks" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Marks <span class="text-red-400">*</span></label>
-                                <input type="number" id="edit_q_marks" name="marks" required min="1" step="1" value="{{ old('_method') === 'PUT' ? old('marks') : '' }}" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('marks') border-red-500 focus:ring-red-500 @enderror">
+                                <label for="edit_q_marks" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Marks <span class="text-red-400">*</span></label>
+                                <input type="number" id="edit_q_marks" name="marks" required min="1" step="1" value="{{ old('_method') === 'PUT' ? old('marks') : '' }}" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base @error('marks') border-red-500 focus:ring-red-500 @enderror">
                                 <p id="edit_marks_hint" class="mt-1 text-[11px] text-amber-300 font-medium hidden">Auto-calculated: 1 mark per piece / blank / matching pair</p>
                                 @error('marks')
                                     <p class="mt-1 text-xs text-red-400">{{ $message }}</p>
@@ -1403,36 +1407,36 @@
                         <!-- Description (Optional) -->
                         <div>
                             <label for="edit_q_desc" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Description (Optional)</label>
-                            <textarea id="edit_q_desc" name="description" rows="1" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs @error('description') border-red-500 focus:ring-red-500 @enderror">{{ old('_method') === 'PUT' ? old('description') : '' }}</textarea>
+                            <textarea id="edit_q_desc" name="description" rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base overflow-y-auto min-h-[110px] max-h-64 @error('description') border-red-500 focus:ring-red-500 @enderror">{{ old('_method') === 'PUT' ? old('description') : '' }}</textarea>
                             @error('description')
                                 <p class="mt-1 text-xs text-red-400">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <!-- Diagram / Image Upload for Image Hotspot Type (Type 8) - Edit Modal -->
-                        <div id="edit_diagram_upload_container" class="hidden p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/40 space-y-3">
+                        <div id="edit_diagram_upload_container" class="hidden p-5 rounded-2xl bg-slate-950/80 border border-amber-500/40 space-y-4">
                             <div class="flex items-center justify-between">
-                                <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+                                <label class="block text-sm font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
                                     <span>🖼️ Upload Diagram or Map</span>
                                     <span class="text-red-400">*</span>
                                 </label>
-                                <span class="text-[11px] text-slate-400">PNG, JPG, SVG, WebP (Max 5MB)</span>
+                                <span class="text-xs text-slate-400">PNG, JPG, SVG, WebP (Max 5MB)</span>
                             </div>
-                            <div class="flex flex-col sm:flex-row items-center gap-3">
-                                <input type="file" id="edit_q_image_file" name="image_file" accept="image/*" onchange="handleDiagramImageChange('edit', this)" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 file:cursor-pointer cursor-pointer">
+                            <div class="flex flex-col sm:flex-row items-center gap-3 p-3.5 rounded-xl bg-slate-900/70 border border-dashed border-amber-500/40">
+                                <input type="file" id="edit_q_image_file" name="image_file" accept="image/*" onchange="handleDiagramImageChange('edit', this)" class="w-full text-sm text-slate-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 file:cursor-pointer cursor-pointer">
                                 <input type="hidden" id="edit_q_image" name="image" value="{{ old('_method') === 'PUT' ? old('image') : '' }}">
                             </div>
 
                             <!-- Interactive Hotspot Pin Placement Canvas -->
-                            <div id="edit_hotspot_preview_box" class="hidden space-y-2 pt-2 border-t border-slate-800">
+                            <div id="edit_hotspot_preview_box" class="hidden space-y-3 pt-3 border-t border-slate-800">
                                 <div class="flex items-center justify-between text-xs text-amber-300 font-semibold">
                                     <span class="flex items-center gap-1.5">
                                         <span>📍 Drag pins or click anywhere to position:</span>
                                     </span>
-                                    <span id="edit_active_pin_indicator" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[11px]">Placing: Pin #1</span>
+                                    <span id="edit_active_pin_indicator" class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 font-mono text-xs">Placing: Pin #1</span>
                                 </div>
-                                <div id="edit_diagram_canvas_wrapper" class="relative inline-block w-full max-w-2xl mx-auto rounded-xl overflow-hidden border border-slate-700 bg-slate-900 group select-none">
-                                    <img id="edit_diagram_preview_img" src="" alt="Diagram Preview" class="w-full max-h-80 object-contain mx-auto cursor-crosshair" onclick="handleDiagramCanvasClick('edit', event)">
+                                <div id="edit_diagram_canvas_wrapper" class="relative block w-full max-w-5xl mx-auto rounded-2xl overflow-hidden border border-slate-700 bg-slate-900 group select-none">
+                                    <img id="edit_diagram_preview_img" src="" alt="Diagram Preview" class="w-full max-h-[650px] object-contain mx-auto cursor-crosshair block" onclick="handleDiagramCanvasClick('edit', event)">
                                     <div id="edit_pins_overlay" class="absolute inset-0"></div>
                                 </div>
                             </div>
@@ -1475,7 +1479,7 @@
                                     </label>
                                     <span class="text-[10px] text-slate-400">Shown in exam if clicked</span>
                                 </div>
-                                <textarea id="edit_q_hint" name="hint" rows="2" placeholder="Provide a hint or clue to guide students during exam..." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-xs @error('hint') border-red-500 focus:ring-red-500 @enderror">{{ old('_method') === 'PUT' ? old('hint') : '' }}</textarea>
+                                <textarea id="edit_q_hint" name="hint" rows="5" placeholder="Provide a hint or clue to guide students during exam..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 text-base overflow-y-auto min-h-[140px] max-h-72 @error('hint') border-red-500 focus:ring-red-500 @enderror">{{ old('_method') === 'PUT' ? old('hint') : '' }}</textarea>
                                 @error('hint')
                                     <p class="mt-1 text-xs text-red-400">{{ $message }}</p>
                                 @enderror
@@ -1490,7 +1494,7 @@
                                     </label>
                                     <span class="text-[10px] text-slate-400">Full answer breakdown</span>
                                 </div>
-                                <textarea id="edit_q_solution" name="solution" rows="2" placeholder="Provide complete solution / working for the question..." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs @error('solution') border-red-500 focus:ring-red-500 @enderror">{{ old('_method') === 'PUT' ? old('solution') : '' }}</textarea>
+                                <textarea id="edit_q_solution" name="solution" rows="5" placeholder="Provide complete solution / working for the question..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-base overflow-y-auto min-h-[140px] max-h-72 @error('solution') border-red-500 focus:ring-red-500 @enderror">{{ old('_method') === 'PUT' ? old('solution') : '' }}</textarea>
                                 @error('solution')
                                     <p class="mt-1 text-xs text-red-400">{{ $message }}</p>
                                 @enderror
@@ -1529,23 +1533,26 @@
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="edit_answers_grid">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="edit_answers_grid">
                                 @for($i = 0; $i < 10; $i++)
-                                    <div id="edit_ans_slot_{{ $i }}" class="flex items-center space-x-2 bg-slate-950 p-2 rounded-lg border border-slate-800">
-                                        <span id="edit_ans_badge_{{ $i }}" class="text-xs font-bold text-slate-400 shrink-0 w-5">#{{ $i + 1 }}</span>
-                                        <input type="text" id="edit_ans_{{ $i }}_name" name="answers[{{ $i }}][name]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.name') : '' }}" placeholder="Option {{ $i + 1 }} text" oninput="updateMatchMarks('edit')" class="flex-1 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-100 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
-                                        <span id="edit_ans_arrow_{{ $i }}" class="hidden text-indigo-400 font-bold text-xs shrink-0">&harr;</span>
-                                        <input type="text" id="edit_ans_{{ $i }}_match" name="answers[{{ $i }}][match_answer]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.match_answer') : '' }}" placeholder="Matching item..." oninput="updateMatchMarks('edit')" class="hidden flex-1 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-100 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                                    <div id="edit_ans_slot_{{ $i }}" class="flex items-center space-x-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                                        <span id="edit_ans_badge_{{ $i }}" class="text-xs font-bold text-slate-400 shrink-0 w-6">#{{ $i + 1 }}</span>
+                                        <input type="text" id="edit_ans_{{ $i }}_name" name="answers[{{ $i }}][name]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.name') : '' }}" placeholder="Option {{ $i + 1 }} text" oninput="updateMatchMarks('edit')" class="flex-1 px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                        <span id="edit_ans_arrow_{{ $i }}" class="hidden text-indigo-400 font-bold text-sm shrink-0">&harr;</span>
+                                        <input type="text" id="edit_ans_{{ $i }}_match" name="answers[{{ $i }}][match_answer]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.match_answer') : '' }}" placeholder="Matching item..." oninput="updateMatchMarks('edit')" class="hidden flex-1 px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                         <div id="edit_ans_options_box_{{ $i }}" class="hidden flex-1">
-                                            <input type="text" id="edit_ans_{{ $i }}_options" name="answers[{{ $i }}][options]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.options') : '' }}" placeholder="Choices (e.g. Paris, London, Rome, Berlin)" class="w-full px-2.5 py-1 rounded-md bg-slate-900 border border-teal-600/70 text-teal-200 placeholder-slate-500 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500">
+                                            <input type="text" id="edit_ans_{{ $i }}_options" name="answers[{{ $i }}][options]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.options') : '' }}" placeholder="Choices (e.g. Paris, London, Rome, Berlin)" class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-teal-600/70 text-teal-200 placeholder-slate-500 text-base focus:outline-none focus:ring-2 focus:ring-teal-500">
                                         </div>
                                         <div id="edit_ans_prompt_box_{{ $i }}" class="hidden flex-1">
-                                            <input type="text" id="edit_ans_{{ $i }}_prompt" name="answers[{{ $i }}][prompt]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.prompt') : '' }}" placeholder="Sub-Question #{{ $i + 1 }} prompt text..." class="w-full px-2.5 py-1 rounded-md bg-slate-900 border border-blue-600/70 text-blue-200 placeholder-slate-500 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500">
+                                            <input type="text" id="edit_ans_{{ $i }}_prompt" name="answers[{{ $i }}][prompt]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.prompt') : '' }}" placeholder="Sub-Question #{{ $i + 1 }} prompt text..." class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-blue-600/70 text-blue-200 placeholder-slate-500 text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
                                         </div>
-                                        <input type="hidden" id="edit_ans_{{ $i }}_x" name="answers[{{ $i }}][x]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.x', 50) : 50 }}">
-                                        <input type="hidden" id="edit_ans_{{ $i }}_y" name="answers[{{ $i }}][y]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.y', 50) : 50 }}">
-                                        <button type="button" id="edit_ans_pin_btn_{{ $i }}" onclick="setActivePin('edit', {{ $i }})" class="hidden px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold shrink-0 transition-colors">
+                                        <input type="hidden" id="edit_ans_{{ $i }}_x" name="answers[{{ $i }}][x]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.x', '') : '' }}">
+                                        <input type="hidden" id="edit_ans_{{ $i }}_y" name="answers[{{ $i }}][y]" value="{{ old('_method') === 'PUT' ? old('answers.'.$i.'.y', '') : '' }}">
+                                        <button type="button" id="edit_ans_pin_btn_{{ $i }}" onclick="setActivePin('edit', {{ $i }})" class="hidden px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold shrink-0 transition-colors cursor-pointer">
                                             📍 Set Pin
+                                        </button>
+                                        <button type="button" id="edit_ans_remove_pin_btn_{{ $i }}" onclick="removeHotspotPin('edit', {{ $i }})" title="Remove Pin #{{ $i + 1 }}" class="hidden px-2 py-1 rounded bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 text-[11px] font-bold shrink-0 transition-colors cursor-pointer">
+                                            ✕
                                         </button>
                                         <label id="edit_ans_correct_label_{{ $i }}" class="inline-flex items-center space-x-1 text-[11px] text-slate-300 cursor-pointer shrink-0">
                                             <input type="checkbox" id="edit_ans_{{ $i }}_correct" name="answers[{{ $i }}][is_correct]" value="1" {{ old('_method') === 'PUT' && old('answers.'.$i.'.is_correct') ? 'checked' : '' }} onchange="handleAnswerCorrectChange('edit', {{ $i }})" class="rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-emerald-500">
@@ -1862,12 +1869,14 @@
                         const matchInp = document.getElementById(prefix + '_ans_' + i + '_match');
                         const optBox = document.getElementById(prefix + '_ans_options_box_' + i);
                         const pinBtn = document.getElementById(prefix + '_ans_pin_btn_' + i);
+                        const removePinBtn = document.getElementById(prefix + '_ans_remove_pin_btn_' + i);
                         if (slot) slot.classList.add('hidden');
                         if (inp) { inp.value = ''; inp.classList.remove('border-yellow-500/60', 'text-yellow-200', 'font-bold'); }
                         if (chk) chk.checked = false;
                         if (matchInp) matchInp.value = '';
                         if (optBox) optBox.classList.add('hidden');
                         if (pinBtn) pinBtn.classList.add('hidden');
+                        if (removePinBtn) removePinBtn.classList.add('hidden');
                     }
 
                     // Reset Match inputs if previously opened
@@ -1922,64 +1931,92 @@
                     }
                 } else if (val === 5) {
                     container.classList.remove('hidden');
-                    if (label) label.textContent = 'Matching Pairs (Min 2, Max 4 Pairs)';
+                    if (label) label.textContent = 'Matching Pairs (Min 2, Max 10 Pairs)';
                     if (hint) hint.textContent = 'Enter the Left item and its corresponding Right match (1 mark per pair)';
 
                     const marksHint = document.getElementById(prefix + '_marks_hint');
                     if (marksHint) marksHint.classList.remove('hidden');
 
-                    for (let i = 0; i < 4; i++) {
+                    for (let i = 0; i < 10; i++) {
                         const slot = document.getElementById(prefix + '_ans_slot_' + i);
                         const inpName = document.getElementById(prefix + '_ans_' + i + '_name');
                         const arrow = document.getElementById(prefix + '_ans_arrow_' + i);
                         const matchInp = document.getElementById(prefix + '_ans_' + i + '_match');
+                        const optBox = document.getElementById(prefix + '_ans_options_box_' + i);
+                        const promptBox = document.getElementById(prefix + '_ans_prompt_box_' + i);
                         const chkLabel = document.getElementById(prefix + '_ans_correct_label_' + i);
                         const badge = document.getElementById(prefix + '_ans_badge_' + i);
+                        const pinBtn = document.getElementById(prefix + '_ans_pin_btn_' + i);
+                        const removePinBtn = document.getElementById(prefix + '_ans_remove_pin_btn_' + i);
 
-                        if (slot) slot.classList.remove('hidden');
-                        if (badge) badge.textContent = String.fromCharCode(65 + i);
+                        if (slot) {
+                            slot.classList.remove('hidden');
+                            slot.className = 'flex items-center space-x-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800';
+                        }
+                        if (badge) {
+                            badge.textContent = String.fromCharCode(65 + i);
+                            badge.className = 'text-xs font-bold text-slate-400 shrink-0 w-6';
+                        }
                         if (inpName) {
                             inpName.readOnly = false;
                             inpName.placeholder = 'Left item ' + String.fromCharCode(65 + i);
                             if (inpName.value === 'True' || inpName.value === 'False') inpName.value = '';
+                            inpName.className = 'flex-1 px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500';
                         }
                         if (arrow) arrow.classList.remove('hidden');
                         if (matchInp) {
                             matchInp.classList.remove('hidden');
                             matchInp.placeholder = 'Right match ' + (i + 1);
                         }
+                        if (optBox) optBox.classList.add('hidden');
+                        if (promptBox) promptBox.classList.add('hidden');
                         if (chkLabel) chkLabel.classList.add('hidden');
+                        if (pinBtn) pinBtn.classList.add('hidden');
+                        if (removePinBtn) removePinBtn.classList.add('hidden');
                     }
 
                     updateMatchMarks(prefix);
                 } else if (val === 6) {
                     container.classList.remove('hidden');
-                    if (label) label.textContent = '🧩 Puzzle Pieces (In Correct Order - Min 2, Max 4)';
+                    if (label) label.textContent = '🧩 Puzzle Pieces (In Correct Order - Min 2, Max 10)';
                     if (hint) hint.textContent = 'Enter puzzle pieces in their CORRECT sequence. They will be shuffled for students in exams.';
 
                     const marksHint = document.getElementById(prefix + '_marks_hint');
                     if (marksHint) marksHint.classList.remove('hidden');
 
-                    for (let i = 0; i < 4; i++) {
+                    for (let i = 0; i < 10; i++) {
                         const slot = document.getElementById(prefix + '_ans_slot_' + i);
                         const inp = document.getElementById(prefix + '_ans_' + i + '_name');
                         const arrow = document.getElementById(prefix + '_ans_arrow_' + i);
                         const matchInp = document.getElementById(prefix + '_ans_' + i + '_match');
                         const optBox = document.getElementById(prefix + '_ans_options_box_' + i);
+                        const promptBox = document.getElementById(prefix + '_ans_prompt_box_' + i);
                         const chkLabel = document.getElementById(prefix + '_ans_correct_label_' + i);
                         const badge = document.getElementById(prefix + '_ans_badge_' + i);
+                        const pinBtn = document.getElementById(prefix + '_ans_pin_btn_' + i);
+                        const removePinBtn = document.getElementById(prefix + '_ans_remove_pin_btn_' + i);
 
-                        if (slot) slot.classList.remove('hidden');
-                        if (badge) badge.textContent = '#' + (i + 1);
+                        if (slot) {
+                            slot.classList.remove('hidden');
+                            slot.className = 'flex items-center space-x-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800';
+                        }
+                        if (badge) {
+                            badge.textContent = '#' + (i + 1);
+                            badge.className = 'text-xs font-bold text-slate-400 shrink-0 w-6';
+                        }
                         if (inp) {
                             inp.readOnly = false;
                             inp.placeholder = 'Step / Piece #' + (i + 1) + ' (Correct sequence)';
                             if (inp.value === 'True' || inp.value === 'False') inp.value = '';
+                            inp.className = 'flex-1 px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500';
                         }
                         if (arrow) arrow.classList.add('hidden');
                         if (matchInp) { matchInp.classList.add('hidden'); matchInp.value = ''; }
                         if (optBox) optBox.classList.add('hidden');
+                        if (promptBox) promptBox.classList.add('hidden');
                         if (chkLabel) chkLabel.classList.add('hidden');
+                        if (pinBtn) pinBtn.classList.add('hidden');
+                        if (removePinBtn) removePinBtn.classList.add('hidden');
                     }
 
                     updateAutoMarks(prefix);
@@ -2016,7 +2053,14 @@
                         }
                         if (chkLabel) chkLabel.classList.add('hidden');
                         const pinBtn = document.getElementById(prefix + '_ans_pin_btn_' + i);
+                        const removePinBtn = document.getElementById(prefix + '_ans_remove_pin_btn_' + i);
                         if (pinBtn) pinBtn.classList.add('hidden');
+                        if (removePinBtn) removePinBtn.classList.add('hidden');
+                    }
+
+                    for (let i = 4; i < 10; i++) {
+                        const slot = document.getElementById(prefix + '_ans_slot_' + i);
+                        if (slot) slot.classList.add('hidden');
                     }
 
                     updateAutoMarks(prefix);
@@ -2038,6 +2082,7 @@
                         const chkLabel = document.getElementById(prefix + '_ans_correct_label_' + i);
                         const badge = document.getElementById(prefix + '_ans_badge_' + i);
                         const pinBtn = document.getElementById(prefix + '_ans_pin_btn_' + i);
+                        const removePinBtn = document.getElementById(prefix + '_ans_remove_pin_btn_' + i);
 
                         if (slot) slot.classList.remove('hidden');
                         if (badge) {
@@ -2058,6 +2103,7 @@
                         }
                         if (chkLabel) chkLabel.classList.add('hidden');
                         if (pinBtn) pinBtn.classList.remove('hidden');
+                        if (removePinBtn) removePinBtn.classList.remove('hidden');
                     }
 
                     updateAutoMarks(prefix);
@@ -2082,11 +2128,13 @@
                         const chkLabel = document.getElementById(prefix + '_ans_correct_label_' + i);
                         const badge = document.getElementById(prefix + '_ans_badge_' + i);
                         const pinBtn = document.getElementById(prefix + '_ans_pin_btn_' + i);
+                        const removePinBtn = document.getElementById(prefix + '_ans_remove_pin_btn_' + i);
+                        if (removePinBtn) removePinBtn.classList.add('hidden');
 
                         if (i < 5) {
                             if (slot) {
                                 slot.classList.remove('hidden');
-                                slot.className = 'flex flex-col md:flex-row md:items-center gap-2 bg-slate-950 p-2.5 rounded-xl border border-blue-500/20';
+                                slot.className = 'flex flex-col md:flex-row md:items-center gap-3 bg-slate-950 p-3.5 rounded-xl border border-blue-500/20';
                             }
                             if (badge) {
                                 badge.textContent = 'Q' + (i + 1);
@@ -2103,7 +2151,7 @@
                                 inp.readOnly = false;
                                 inp.placeholder = 'Correct Answer #' + (i + 1);
                                 if (inp.value === 'True' || inp.value === 'False') inp.value = '';
-                                inp.className = 'flex-1 md:w-3/12 px-2.5 py-1 rounded-md bg-slate-900 border border-emerald-500/50 text-emerald-200 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500';
+                                inp.className = 'flex-1 md:w-3/12 px-4 py-3.5 rounded-xl bg-slate-900 border border-emerald-500/50 text-emerald-200 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500';
                             }
                             if (arrow) arrow.classList.add('hidden');
                             if (matchInp) { matchInp.classList.add('hidden'); matchInp.value = ''; }
@@ -2157,23 +2205,25 @@
                         const chk = document.getElementById(prefix + '_ans_' + i + '_correct');
                         const badge = document.getElementById(prefix + '_ans_badge_' + i);
                         const pinBtn = document.getElementById(prefix + '_ans_pin_btn_' + i);
+                        const removePinBtn = document.getElementById(prefix + '_ans_remove_pin_btn_' + i);
+                        if (removePinBtn) removePinBtn.classList.add('hidden');
 
                         if (promptBox) promptBox.classList.add('hidden');
 
                         if (i < 4) {
                             if (slot) {
                                 slot.classList.remove('hidden');
-                                slot.className = 'flex items-center space-x-2 bg-slate-950 p-2 rounded-lg border border-violet-500/30';
+                                slot.className = 'flex items-center space-x-3 bg-slate-950 p-3.5 rounded-xl border border-violet-500/30';
                             }
                             if (badge) {
                                 badge.textContent = String.fromCharCode(65 + i);
-                                badge.className = 'text-xs font-black text-violet-400 shrink-0 w-5';
+                                badge.className = 'text-xs font-black text-violet-400 shrink-0 w-6';
                             }
                             if (inp) {
                                 inp.readOnly = false;
                                 inp.value = arOptions[i];
                                 inp.placeholder = arOptions[i];
-                                inp.className = 'flex-1 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-100 text-xs focus:outline-none focus:ring-1 focus:ring-violet-500';
+                                inp.className = 'flex-1 px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 text-base focus:outline-none focus:ring-2 focus:ring-violet-500';
                             }
                             if (arrow) arrow.classList.add('hidden');
                             if (matchInp) { matchInp.classList.add('hidden'); matchInp.value = ''; }
@@ -2223,23 +2273,25 @@
                         const chkLabel = document.getElementById(prefix + '_ans_correct_label_' + i);
                         const badge = document.getElementById(prefix + '_ans_badge_' + i);
                         const pinBtn = document.getElementById(prefix + '_ans_pin_btn_' + i);
+                        const removePinBtn = document.getElementById(prefix + '_ans_remove_pin_btn_' + i);
+                        if (removePinBtn) removePinBtn.classList.add('hidden');
 
                         if (promptBox) promptBox.classList.add('hidden');
 
                         if (i < 4) {
                             if (slot) {
                                 slot.classList.remove('hidden');
-                                slot.className = 'flex items-center space-x-2 bg-slate-950 p-2 rounded-lg border border-slate-800';
+                                slot.className = 'flex items-center space-x-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800';
                             }
                             if (badge) {
                                 badge.textContent = '#' + (i + 1);
-                                badge.className = 'text-xs font-bold text-slate-400 shrink-0 w-5';
+                                badge.className = 'text-xs font-bold text-slate-400 shrink-0 w-6';
                             }
                             if (inp) {
                                 inp.readOnly = false;
                                 inp.placeholder = 'Option ' + (i + 1) + ' text';
                                 if (inp.value === 'True' || inp.value === 'False') inp.value = '';
-                                inp.className = 'flex-1 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-100 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500';
+                                inp.className = 'flex-1 px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500';
                             }
                             if (arrow) arrow.classList.add('hidden');
                             if (matchInp) { matchInp.classList.add('hidden'); matchInp.value = ''; }
@@ -2279,7 +2331,7 @@
                 if (typeVal === 5) {
                     // Match the Following
                     let count = 0;
-                    for (let i = 0; i < 4; i++) {
+                    for (let i = 0; i < 10; i++) {
                         const inpName = document.getElementById(prefix + '_ans_' + i + '_name');
                         const matchInp = document.getElementById(prefix + '_ans_' + i + '_match');
                         if (inpName && matchInp && inpName.value.trim() !== '' && matchInp.value.trim() !== '') {
@@ -2289,8 +2341,20 @@
                     if (count > 0 || prefix === 'create') {
                         marksInput.value = Math.max(1, count > 0 ? count : 4);
                     }
-                } else if (typeVal === 6 || typeVal === 7) {
-                    // Puzzle or Fill in the Blanks: 1 mark per piece / blank
+                } else if (typeVal === 6) {
+                    // Puzzle: 1 mark per piece (up to 10)
+                    let count = 0;
+                    for (let i = 0; i < 10; i++) {
+                        const inp = document.getElementById(prefix + '_ans_' + i + '_name');
+                        if (inp && inp.value.trim() !== '') {
+                            count++;
+                        }
+                    }
+                    if (count > 0 || prefix === 'create') {
+                        marksInput.value = Math.max(1, count > 0 ? count : 4);
+                    }
+                } else if (typeVal === 7) {
+                    // Fill in the Blanks: 1 mark per blank
                     let count = 0;
                     for (let i = 0; i < 4; i++) {
                         const inp = document.getElementById(prefix + '_ans_' + i + '_name');
@@ -2299,7 +2363,7 @@
                         }
                     }
                     if (count > 0 || prefix === 'create') {
-                        marksInput.value = Math.max(1, count > 0 ? count : (typeVal === 6 ? 4 : 2));
+                        marksInput.value = Math.max(1, count > 0 ? count : 2);
                     }
                 } else if (typeVal === 8) {
                     // Image Hotspot / Diagram Labeling: 1 mark per configured pin (up to 10)
@@ -2313,6 +2377,7 @@
                     if (count > 0 || prefix === 'create') {
                         marksInput.value = Math.max(1, count > 0 ? count : 4);
                     }
+                    renderDiagramPins(prefix);
                 } else if (typeVal === 9) {
                     // Case-Based / Source-Based: 1 mark per sub-question (3 to 5)
                     let count = 0;
@@ -2475,6 +2540,21 @@
                 }
             }
 
+            function removeHotspotPin(prefix, pinIdx) {
+                const nameInp = document.getElementById(prefix + '_ans_' + pinIdx + '_name');
+                const optInp = document.getElementById(prefix + '_ans_' + pinIdx + '_options');
+                const xInp = document.getElementById(prefix + '_ans_' + pinIdx + '_x');
+                const yInp = document.getElementById(prefix + '_ans_' + pinIdx + '_y');
+
+                if (nameInp) nameInp.value = '';
+                if (optInp) optInp.value = '';
+                if (xInp) xInp.value = '';
+                if (yInp) yInp.value = '';
+
+                updateAutoMarks(prefix);
+                renderDiagramPins(prefix);
+            }
+
             function renderDiagramPins(prefix) {
                 const overlay = document.getElementById(prefix + '_pins_overlay');
                 if (!overlay) return;
@@ -2487,9 +2567,17 @@
                     const xInp = document.getElementById(prefix + '_ans_' + i + '_x');
                     const yInp = document.getElementById(prefix + '_ans_' + i + '_y');
 
-                    const x = xInp ? parseFloat(xInp.value) : 50;
-                    const y = yInp ? parseFloat(yInp.value) : 50;
-                    const label = (nameInp && nameInp.value.trim() !== '') ? nameInp.value.trim() : ('Pin #' + (i + 1));
+                    const hasLabel = nameInp && nameInp.value.trim() !== '';
+                    const hasCoords = xInp && xInp.value !== '' && yInp && yInp.value !== '';
+                    if (!hasLabel && !hasCoords) {
+                        continue;
+                    }
+
+                    const parsedX = xInp && xInp.value !== '' ? parseFloat(xInp.value) : 50;
+                    const parsedY = yInp && yInp.value !== '' ? parseFloat(yInp.value) : 50;
+                    const x = Number.isFinite(parsedX) ? parsedX : 50;
+                    const y = Number.isFinite(parsedY) ? parsedY : 50;
+                    const label = hasLabel ? nameInp.value.trim() : ('Pin #' + (i + 1));
                     const isActive = i === activeIdx;
 
                     const pinColorClasses = isActive
@@ -2508,8 +2596,11 @@
                                 <span class="px-2 py-0.5 rounded text-[10px] bg-slate-950 text-yellow-300 border border-yellow-400 font-black shadow-yellow-500/20 shadow-md whitespace-nowrap">
                                     ${label}
                                 </span>
-                                <button type="button" onclick="event.stopPropagation(); promptPinAnswer('${prefix}', ${i})" title="Edit Answer" class="p-1 rounded bg-yellow-500/30 hover:bg-yellow-500/50 text-yellow-300 border border-yellow-400 text-[10px] cursor-pointer">
+                                <button type="button" onmousedown="event.stopPropagation();" ontouchstart="event.stopPropagation();" onclick="event.stopPropagation(); promptPinAnswer('${prefix}', ${i})" title="Edit Answer" class="p-1 rounded bg-yellow-500/30 hover:bg-yellow-500/50 text-yellow-300 border border-yellow-400 text-[10px] cursor-pointer">
                                     ✏️
+                                </button>
+                                <button type="button" onmousedown="event.stopPropagation();" ontouchstart="event.stopPropagation();" onclick="event.stopPropagation(); removeHotspotPin('${prefix}', ${i})" title="Remove Pin" class="p-1 rounded bg-red-500/30 hover:bg-red-500/60 text-red-200 border border-red-400 text-[10px] leading-none font-bold cursor-pointer">
+                                    ✕
                                 </button>
                             </div>
                         </div>
@@ -3078,7 +3169,7 @@
                         chk0.checked = true;
                     }
                 } else if (parseInt(data.type) === 5) {
-                    for (let i = 0; i < 4; i++) {
+                    for (let i = 0; i < 10; i++) {
                         const ansInput = document.getElementById('edit_ans_' + i + '_name');
                         const matchInput = document.getElementById('edit_ans_' + i + '_match');
                         if (i < answers.length) {
@@ -3095,7 +3186,7 @@
                         updateMatchMarks('edit');
                     }
                 } else if (parseInt(data.type) === 6) {
-                    for (let i = 0; i < 4; i++) {
+                    for (let i = 0; i < 10; i++) {
                         const ansInput = document.getElementById('edit_ans_' + i + '_name');
                         if (i < answers.length) {
                             if (ansInput) ansInput.value = answers[i].name || '';
@@ -3158,8 +3249,8 @@
                         } else {
                             if (ansInput) ansInput.value = '';
                             if (optInput) optInput.value = '';
-                            if (xInput) xInput.value = 50;
-                            if (yInput) yInput.value = 50;
+                            if (xInput) xInput.value = '';
+                            if (yInput) yInput.value = '';
                         }
                     }
                     if (data.image_url || data.image) {

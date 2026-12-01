@@ -241,7 +241,7 @@ class QuestionController extends Controller
                     $left = trim($ans['name'] ?? '');
                     $right = trim($ans['match_answer'] ?? '');
                     if ($left !== '' && $right !== '') {
-                        if ($count >= 6) {
+                        if ($count >= 10) {
                             break;
                         }
                         Answer::create([
@@ -264,7 +264,7 @@ class QuestionController extends Controller
                 foreach ($validated['answers'] as $ans) {
                     $name = trim($ans['name'] ?? '');
                     if ($name !== '') {
-                        if ($count >= 6) {
+                        if ($count >= 10) {
                             break;
                         }
                         Answer::create([
@@ -503,7 +503,7 @@ class QuestionController extends Controller
                     $left = trim($ans['name'] ?? '');
                     $right = trim($ans['match_answer'] ?? '');
                     if ($left !== '' && $right !== '') {
-                        if ($count >= 6) {
+                        if ($count >= 10) {
                             break;
                         }
                         Answer::create([
@@ -526,7 +526,7 @@ class QuestionController extends Controller
                 foreach ($validated['answers'] as $ans) {
                     $name = trim($ans['name'] ?? '');
                     if ($name !== '') {
-                        if ($count >= 6) {
+                        if ($count >= 10) {
                             break;
                         }
                         Answer::create([
