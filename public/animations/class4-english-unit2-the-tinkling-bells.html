@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 4 English - Unit 2: The Tinkling Bells</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .bell-swing { transform-origin: 50% 12%; animation: bellSwing 1.8s ease-in-out infinite; }
+    .sparkle { animation: sparkle 2.1s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 4 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Unit 2: The Tinkling Bells
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 12
+        </span>
+      </div>
+    </div>
+    <!-- Progress Bar -->
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400 transition-all duration-300" style="width: 8.33%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Story & Words (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Story &amp; Words
+            </span>
+            <span class="text-xs text-slate-400">Unit 2 — Honesty &amp; Moral Choices</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                The Tinkling Bells: Honesty Shines Bright
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                This heartwarming story follows two young friends, <strong class="text-amber-300">Chinni</strong> and <strong class="text-emerald-300">Chinna</strong>, who discover bright <strong class="text-sky-300">tinkling bells</strong> and face a moment of choice. True courage means returning what belongs to others and speaking the truth even when no one is watching.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Key Vocabulary</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Tinkling:</strong> soft, clear ringing sound</li>
+                    <li>• <strong>Honesty:</strong> truthfulness in words and actions</li>
+                    <li>• <strong>Conscience:</strong> inner voice guiding right &amp; wrong</li>
+                    <li>• <strong>Generous:</strong> willing to share and help</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Core Moral</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Returning a lost item brings lasting peace and trust. Honest choices make our friendships stronger and our hearts lighter.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-amber-500/15 via-slate-900 to-emerald-500/15 border border-amber-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <circle cx="100" cy="100" r="82" fill="rgba(251,191,36,0.08)" stroke="rgba(251,191,36,0.3)" stroke-width="2" />
+                  <circle cx="42" cy="48" r="4" fill="#fbbf24" class="sparkle" />
+                  <circle cx="158" cy="54" r="3.5" fill="#34d399" class="sparkle" />
+                  <circle cx="152" cy="148" r="4" fill="#38bdf8" class="sparkle" />
+                  <g class="bell-swing">
+                    <rect x="92" y="28" width="16" height="14" rx="4" fill="#d97706" />
+                    <path d="M62 128 C62 72, 75 44, 100 44 C125 44, 138 72, 138 128 L148 140 L52 140 Z" fill="#f59e0b" stroke="#fde68a" stroke-width="3" />
+                    <path d="M74 128 C76 82, 86 58, 100 58" fill="none" stroke="#fef3c7" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+                    <circle cx="100" cy="146" r="10" fill="#b45309" stroke="#fde68a" stroke-width="2" />
+                  </g>
+                  <path d="M35 100 Q25 110 35 120" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round" class="sparkle" />
+                  <path d="M165 100 Q175 110 165 120" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round" class="sparkle" />
+                </svg>
+                <span class="absolute bottom-3 text-[11px] font-semibold text-amber-200/90 tracking-wide">
+                  Ding! Honesty Rings Clear
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Tinkling Bells Check (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think &amp; Word Search
+            </span>
+            <span class="text-xs text-slate-400">Comprehension, True/False &amp; Values</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Tinkling Bells Check: Q&amp;A, True/False &amp; Values Grid
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- Q&A + True/False -->
+            <div class="space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Tap to Reveal Answers</h3>
+              <div id="ex2-cards" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Values Word Search -->
+            <div class="p-4 rounded-xl bg-slate-900/85 border border-emerald-500/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Values Word Search</h3>
+                <button onclick="highlightValuesWords()" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-semibold border border-emerald-400/40">
+                  Highlight Virtues
+                </button>
+              </div>
+              <p class="text-xs text-slate-400">Find these 4 values hidden across rows: <strong>HONEST</strong>, <strong>KIND</strong>, <strong>TRUTH</strong>, <strong>SHARE</strong>.</p>
+              <div id="wordGrid" class="grid grid-cols-7 gap-1.5 font-mono text-xs sm:text-sm text-center"></div>
+              <p id="wordGridStatus" class="text-xs text-emerald-300 hidden">Found: HONEST (Row 1), KIND (Row 2), TRUTH (Row 3), SHARE (Row 5)!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Degrees of Comparison (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn
+            </span>
+            <span class="text-xs text-slate-400">Grammar: Degrees of Comparison</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+            Degrees of Comparison (-er than &amp; -est)
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base mb-5">
+            Adjectives change form when we describe one thing, compare two things, or compare three or more things in a group.
+          </p>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <div class="text-xs font-bold uppercase text-sky-300">1. Positive (One)</div>
+              <div class="text-lg font-bold text-white">bright • loud • sweet</div>
+              <p class="text-xs sm:text-sm text-slate-300">Describes a single noun without comparing.</p>
+              <p class="text-xs text-sky-200 bg-sky-500/10 p-2 rounded-lg">Example: The silver bell is <strong>bright</strong>.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <div class="text-xs font-bold uppercase text-amber-300">2. Comparative (-er + than)</div>
+              <div class="text-lg font-bold text-white">brighter • louder • sweeter</div>
+              <p class="text-xs sm:text-sm text-slate-300">Compares <strong>two</strong> nouns using <strong>-er + than</strong>.</p>
+              <p class="text-xs text-amber-200 bg-amber-500/10 p-2 rounded-lg">Example: Chinni's bell is <strong>brighter than</strong> mine.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <div class="text-xs font-bold uppercase text-emerald-300">3. Superlative (the + -est)</div>
+              <div class="text-lg font-bold text-white">brightest • loudest • sweetest</div>
+              <p class="text-xs sm:text-sm text-slate-300">Compares <strong>three or more</strong> in a group using <strong>the + -est</strong>.</p>
+              <p class="text-xs text-emerald-200 bg-emerald-500/10 p-2 rounded-lg">Example: That temple bell is <strong>the loudest</strong> of all.</p>
+            </div>
+          </div>
+
+          <div class="mt-4 p-3.5 rounded-xl bg-slate-900/70 border border-slate-700 text-xs sm:text-sm text-slate-300">
+            <strong class="text-amber-300">Spelling Tip:</strong> Words ending in <em>y</em> change <em>y</em> to <em>i</em>: <strong>happy → happier → happiest</strong>. Short vowel + consonant doubles the last letter: <strong>big → bigger → biggest</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Antonyms & Ethical Choices (Lecture) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Learn, Listen &amp; Speak
+            </span>
+            <span class="text-xs text-slate-400">Antonyms, Retelling &amp; Dilemmas</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Antonyms in Context &amp; Ethical Choices
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-purple-500/30 space-y-3">
+              <h3 class="text-sm font-bold text-purple-300">Opposite Words (Antonyms)</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Antonyms are words with opposite meanings used to show contrast in sentences:</p>
+              <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+                <div class="p-2 rounded-lg bg-slate-800/80">honest ↔ <strong class="text-rose-300">dishonest</strong></div>
+                <div class="p-2 rounded-lg bg-slate-800/80">kind ↔ <strong class="text-rose-300">cruel</strong></div>
+                <div class="p-2 rounded-lg bg-slate-800/80">lost ↔ <strong class="text-emerald-300">found</strong></div>
+                <div class="p-2 rounded-lg bg-slate-800/80">truth ↔ <strong class="text-rose-300">falsehood</strong></div>
+                <div class="p-2 rounded-lg bg-slate-800/80">bright ↔ <strong class="text-slate-300">dull</strong></div>
+                <div class="p-2 rounded-lg bg-slate-800/80">happy ↔ <strong class="text-amber-300">sad</strong></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-3">
+              <h3 class="text-sm font-bold text-amber-300">Story Retelling &amp; Dilemma Speaking</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-2 leading-relaxed">
+                <li><strong>Listen &amp; Sequence:</strong> Retell events in order — <em>First</em> (finding the bells), <em>Next</em> (feeling tempted), <em>Then</em> (choosing honesty), <em>Finally</em> (returning them joyfully).</li>
+                <li><strong>Speak on Dilemmas:</strong> If you find a friend's pencil box or extra change from a shopkeeper, pause and ask: <em>"What is the fair and honest choice?"</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Grammar & Antonyms Lab (Exercise) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Grammar &amp; Sequencing Lab
+            </span>
+            <span class="text-xs text-slate-400">Degrees, Antonyms &amp; Order</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice Lab: Comparison, Opposites &amp; Story Order
+          </h2>
+
+          <div id="ex5-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Write: Sentences & National Symbols (Lecture) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Write
+            </span>
+            <span class="text-xs text-slate-400">Key Sentences &amp; National Symbols</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Sentences &amp; Drawing National Symbols
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-sky-300">Sentence Construction Tips</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Use story words in clear, complete sentences with a capital letter and full stop:</p>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• <strong>Tinkling:</strong> We heard the <em>tinkling</em> sound of bells in the morning breeze.</li>
+                <li>• <strong>Honest:</strong> An <em>honest</em> child always speaks the truth.</li>
+                <li>• <strong>Returned:</strong> Chinna politely <em>returned</em> the lost bell to its owner.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-emerald-300">National Symbols of India</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Draw neatly, colour accurately, and write 2–3 lines describing each symbol:</p>
+              <div class="grid grid-cols-2 gap-2 text-xs text-slate-200">
+                <div class="p-2.5 rounded-lg bg-slate-800/80 border border-orange-400/30">
+                  <strong>National Flag (Tiranga):</strong> Saffron (courage), White (truth &amp; peace), Green (growth), Ashoka Chakra.
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-800/80 border border-amber-400/30">
+                  <strong>National Bird (Peacock):</strong> Known for vibrant blue-green feathers and graceful dance.
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-800/80 border border-rose-400/30">
+                  <strong>National Flower (Lotus):</strong> Symbol of purity, blooming cleanly above muddy water.
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-800/80 border border-emerald-400/30">
+                  <strong>National Animal (Tiger):</strong> Royal Bengal Tiger stands for strength and grace.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Do & Explore: Tinkling Bell & Indian Bells (Lecture) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Do &amp; Explore
+            </span>
+            <span class="text-xs text-slate-400">Recyclable Craft, Matchsticks &amp; Indian Bells</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Make a Tinkling Bell, Matchstick Logic &amp; Indian Bells
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">1. Recyclable Bell Craft</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• Reuse a clean paper cup or small tin.</li>
+                <li>• Punch a hole at the top; thread a ribbon.</li>
+                <li>• Tie a metal bead or button inside as a clapper.</li>
+                <li>• Decorate with eco-friendly paper and colours!</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">2. Fun with Matchsticks</h3>
+              <p class="text-xs sm:text-sm text-slate-300">
+                Observe the digits carefully! Moving just <strong>one matchstick</strong> can turn a wrong equation into a true one (for example, changing <code>6</code> into <code>5</code> or <code>9</code>, or <code>+</code> into <code>-</code>).
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">3. Explore Indian Bells</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• <strong>Ghanta:</strong> Brass temple bell with a deep ring.</li>
+                <li>• <strong>Ghungroo:</strong> Ankle bells worn by classical dancers.</li>
+                <li>• <strong>Cowbell:</strong> Wooden or metal bell on grazing cattle.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Matchstick, Symbols & Craft Check (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Logic, Symbols &amp; Bell Facts
+            </span>
+            <span class="text-xs text-slate-400">Interactive Check</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Matchstick Equations, National Symbols &amp; Bell Craft
+          </h2>
+
+          <div id="ex8-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Unit 2
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-amber-500/10 border-l-4 border-amber-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "The little brass bells went 'tinkle-tinkle' in the warm sunlight. For a moment, she wanted to keep them in her pocket, but her heart reminded her that someone must be searching everywhere for them."
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="12">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 12;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 5, 8, 9, 10, 11, 12
+    const exerciseSlides = new Set([2, 5, 8, 9, 10, 11, 12]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 4 English, Unit 2, The Tinkling Bells! In this lovely story, we meet friends who find bright tinkling bells and face an important moral choice. Honesty means speaking the truth and returning lost things to their rightful owner, even when nobody is watching us. Let us learn key words like tinkling, conscience, and generous!",
+      3: "Now let us learn Degrees of Comparison! When we describe one thing, we use the positive degree, such as bright or sweet. When we compare two things, we add e-r and use the word than, like brighter than or louder than. When we compare three or more things in a group, we use the and add e-s-t, like the brightest or the loudest!",
+      4: "Let us explore antonyms, story retelling, and ethical choices! Antonyms are opposite words, such as honest and dishonest, lost and found, or truth and falsehood. When retelling a story, always keep events in order using first, next, then, and finally. In everyday life, whenever you face a dilemma, pause and choose what is fair and honest!",
+      6: "In Let us Write, we practise building clear sentences using story words like tinkling, honest, and returned. Next, we draw India's National Symbols, including the Tiranga flag, the Peacock, the Lotus, and the Royal Bengal Tiger, and write short descriptions explaining what each symbol represents!",
+      7: "Finally, in Let us Do and Explore, you can craft your own tinkling bell using a clean paper cup, ribbon, and a bead clapper. We also sharpen our minds with matchstick equation puzzles where moving just one stick fixes an equation, and explore traditional Indian bells such as temple ghantas, dancer ghungroos, and cowbells!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, grammar, and activity lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-amber-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-semibold border border-amber-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2 Data
+    makeCards("ex2-cards", [
+      { q: "What sound did the lost bells make?", a: "They made a soft, clear 'tinkle-tinkle' sound." },
+      { q: "True or False: Keeping something you find without telling anyone is honest.", a: "False. Honesty means trying to find and return it to the rightful owner." },
+      { q: "Why did the character feel peaceful at the end?", a: "Because choosing honesty and returning the bells made their conscience clear and happy." },
+      { q: "Discussion: What would you do if you found a lost wristwatch in school?", a: "Hand it over to the class teacher or school lost-and-found desk immediately." }
+    ]);
+
+    // Slide 2 Word Search Grid
+    const gridRows = [
+      ["H","O","N","E","S","T","A"],
+      ["B","K","I","N","D","M","P"],
+      ["T","R","U","T","H","L","Q"],
+      ["C","A","R","E","F","U","L"],
+      ["S","H","A","R","E","Z","X"]
+    ];
+    const wordPositions = new Set([
+      "0-0","0-1","0-2","0-3","0-4","0-5",
+      "1-1","1-2","1-3","1-4",
+      "2-0","2-1","2-2","2-3","2-4",
+      "4-0","4-1","4-2","4-3","4-4"
+    ]);
+    function renderWordGrid(highlight = false) {
+      const wg = document.getElementById("wordGrid");
+      wg.innerHTML = gridRows.map((row, r) =>
+        row.map((ch, c) => {
+          const hit = highlight && wordPositions.has(`${r}-${c}`);
+          return `<div class="py-1.5 rounded-md border ${hit ? 'bg-emerald-500/30 border-emerald-400 text-emerald-200 font-bold' : 'bg-slate-800/80 border-slate-700 text-slate-300'}">${ch}</div>`;
+        }).join("")
+      ).join("");
+    }
+    renderWordGrid(false);
+    function highlightValuesWords() {
+      renderWordGrid(true);
+      document.getElementById("wordGridStatus").classList.remove("hidden");
+    }
+
+    // Slide 5 Data
+    makeCards("ex5-cards", [
+      { q: "Fill in: This silver bell is ______ (loud) than the tiny bell.", a: "louder (comparative degree with 'than')." },
+      { q: "Fill in: Honesty is the ______ (good/high -> bright) quality of all: 'the ______ (bright) jewel'.", a: "the brightest (superlative degree with 'the' for a group)." },
+      { q: "Choose the antonym of 'honest' in: 'Never be ______ with your friends.'", a: "dishonest" },
+      { q: "Choose the antonym of 'found' in: 'She returned the ______ bell to its owner.'", a: "lost" },
+      { q: "Sequence: (A) Returned the bells (B) Found the bells (C) Thought carefully.", a: "Correct order: (B) Found the bells → (C) Thought carefully → (A) Returned the bells." },
+      { q: "Ethical Dilemma: A shopkeeper gives you ₹10 extra change by mistake. What should you do?", a: "Politely return the extra ₹10 and explain the mistake." }
+    ]);
+
+    // Slide 8 Data
+    makeCards("ex8-cards", [
+      { q: "Matchstick Puzzle: Fix '6 + 4 = 4' by moving just ONE matchstick.", a: "Move one stick from '+'? Wait: turn '6' into '8' -> '8 - 4 = 4'! Move the '+' vertical stick to '6' to make '8', leaving '-'." },
+      { q: "Matchstick Puzzle: Fix '5 + 7 = 2' by moving ONE matchstick.", a: "Move one stick from '+'? Or turn '5' into '9' and '+' into '-': '9 - 7 = 2'!" },
+      { q: "Name two National Symbols of India and one fact about each.", a: "Lotus (National Flower — symbol of purity) and Peacock (National Bird — known for vibrant feathers)." },
+      { q: "Which recyclable items can make a tinkling bell?", a: "A clean paper cup or small tin, ribbon/string, and a metal bead or button as the clapper." }
+    ]);
+
+    // Slide 9: 10-MCQ Quiz
+    const quizData = [
+      { q: "What sound do the bells make in Unit 2?", opts: ["Roar-roar", "Tinkle-tinkle", "Tick-tock", "Splash"], ans: 1 },
+      { q: "Which virtue is the central theme of 'The Tinkling Bells'?", opts: ["Laziness", "Honesty", "Anger", "Greed"], ans: 1 },
+      { q: "Choose the comparative form of 'sweet':", opts: ["sweet", "sweeter", "sweetest", "most sweet"], ans: 1 },
+      { q: "Which word always follows '-er' in a comparison of two things?", opts: ["then", "than", "the", "that"], ans: 1 },
+      { q: "Choose the superlative: 'This is the ______ bell in the temple.'", opts: ["loud", "louder", "loudest", "loudly"], ans: 2 },
+      { q: "What is the antonym (opposite) of 'truth'?", opts: ["kindness", "falsehood", "honesty", "courage"], ans: 1 },
+      { q: "What is the opposite of 'generous'?", opts: ["selfish", "helpful", "bright", "cheerful"], ans: 0 },
+      { q: "Which Indian bell is worn by classical dancers on their ankles?", opts: ["Ghanta", "Ghungroo", "Whistle", "Drum"], ans: 1 },
+      { q: "In '6 + 4 = 4', moving one stick from '+' to '6' makes:", opts: ["8 - 4 = 4", "5 + 4 = 4", "9 + 4 = 4", "6 - 4 = 4"], ans: 0 },
+      { q: "Which is India's National Flower?", opts: ["Rose", "Sunflower", "Lotus", "Marigold"], ans: 2 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 10: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "What sound did the brass bells make in the sunlight?", a: "They went 'tinkle-tinkle'." },
+      { q: "What temptation did she feel for a moment?", a: "She felt tempted to keep the bells in her pocket." },
+      { q: "What did her heart remind her?", a: "Her heart reminded her that the rightful owner must be searching everywhere for them." },
+      { q: "Find a word from the extract that means 'looking for':", a: "searching" }
+    ]);
+
+    // Slide 11: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): Returning a lost item shows strong moral character. | Reason (R): Honesty builds trust and brings inner peace.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): We write 'brighter than' when comparing three bells. | Reason (R): The comparative degree (-er + than) is used for two things, while -est is used for three or more.",
+        a: "(A) is false, but (R) is true. For three bells, we use 'the brightest'."
+      },
+      {
+        q: "Assertion (A): Making a tinkling bell from a used paper cup helps the environment. | Reason (R): Reusing waste materials reduces garbage.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 12: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Why should we always return lost things we find?",
+        a: "We should return lost things because they belong to someone else who may be worried and searching for them. Returning them shows honesty, builds trust with others, and gives us a happy, peaceful conscience."
+      },
+      {
+        q: "[3 Marks] Explain the three degrees of comparison with one example.",
+        a: "The Positive degree describes one thing (bright). The Comparative degree compares two things using -er + than (brighter than). The Superlative degree compares three or more things using the + -est (the brightest)."
+      },
+      {
+        q: "[5 Marks] Describe how you can make a tinkling bell from recyclable items and name two traditional Indian bells.",
+        a: "To make a recyclable tinkling bell: (1) Take a clean paper cup or small tin. (2) Make a hole at the top and pass a ribbon through it. (3) Tie a metal bead or button inside as a clapper so it rings when shaken. (4) Decorate it with colourful waste paper. Two traditional Indian bells are the temple Ghanta (deep brass ring) and Ghungroo (ankle bells worn by classical dancers)."
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-amber-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

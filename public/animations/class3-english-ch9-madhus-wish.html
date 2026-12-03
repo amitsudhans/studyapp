@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 3 English - Chapter 9: Madhu's Wish</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes starGlow {
+      0%, 100% { opacity: 0.65; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .star-glow { animation: starGlow 2.2s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-sky-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 3 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Chapter 9: Madhu's Wish
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 11
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-cyan-400 to-amber-400 transition-all duration-300" style="width: 9.09%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Sharing, Wishes & Water Story (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Reading &amp; Vocabulary
+            </span>
+            <span class="text-xs text-slate-400">Chapter 9 — Sharing, Wishes &amp; Water</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Madhu's Wish: Why Water Matters Most
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Kind-hearted <strong class="text-amber-300">Madhu</strong> loves sharing food with others and receives a magic <strong class="text-sky-300">wish</strong> for any food she desires! Yet when she gets <strong class="text-rose-300">hiccups</strong> after eating rich sweets and snacks, she realises that pure <strong class="text-cyan-300">water</strong> is more precious than every treat!
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-sky-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">New Words</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Wish:</strong> a strong hope or desire</li>
+                    <li>• <strong>Hiccups:</strong> sudden gulps in the throat</li>
+                    <li>• <strong>Precious:</strong> very valuable &amp; important</li>
+                    <li>• <strong>Quench:</strong> satisfy thirst with water</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Importance of Water</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Every living being needs clean water daily—drink plenty of water and never waste a single drop!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-sky-500/15 via-slate-900 to-amber-500/15 border border-sky-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <!-- Water Drop -->
+                  <path d="M100 32 C100 32, 144 90, 144 124 A44 44 0 1 1 56 124 C56 90, 100 32, 100 32 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="3" />
+                  <path d="M78 120 Q82 142 98 148" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+                  <!-- Wish Stars -->
+                  <polygon points="44,54 48,62 56,63 50,69 52,77 44,73 36,77 38,69 32,63 40,62" fill="#fbbf24" class="star-glow" />
+                  <polygon points="156,50 160,58 168,59 162,65 164,73 156,69 148,73 150,65 144,59 152,58" fill="#fbbf24" class="star-glow" />
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-sky-200/90 tracking-wide">
+                  Water Is Life's Best Gift!
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Hiccups, Water & Wishes (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Hiccups, Water &amp; Wishes</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Madhu's Wish, Hiccups &amp; Water Check
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Food Groups, Qualities & and / but (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn
+            </span>
+            <span class="text-xs text-slate-400">Food Groups, Character Qualities &amp; and / but</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Food Classification, Qualities &amp; Conjunctions (and / but)
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">1. Food Classification</h3>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• <strong>Fruits:</strong> mango, apple, banana, grapes</li>
+                <li>• <strong>Sweets:</strong> laddoo, jalebi, barfi, kheer</li>
+                <li>• <strong>Salty Snacks:</strong> samosa, namkeen, chips</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">2. Character Qualities</h3>
+              <p class="text-xs text-slate-300"><strong>Positive:</strong> <em>kind, generous, brave, polite</em>.<br>
+              <strong>Negative:</strong> <em>greedy, selfish, lazy</em>.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">3. Conjunctions: and &amp; but</h3>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• <strong>and</strong> joins similar ideas: <em>Madhu is kind <strong>and</strong> polite.</em></li>
+                <li>• <strong>but</strong> joins opposite ideas: <em>She had sweets, <strong>but</strong> she needed water.</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Food, Qualities & and/but Lab (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Food, Qualities &amp; Conjunctions Lab
+            </span>
+            <span class="text-xs text-slate-400">Let us Learn</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: Food Sorting, Qualities &amp; and / but
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Story Continuation, because & Table Mat (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Listen, Write &amp; Do
+            </span>
+            <span class="text-xs text-slate-400">Story Continuation, because, Alliteration &amp; Table Mat</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Guided Writing, 'because', Alliteration &amp; Table Mat Craft
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">1. Cause &amp; Effect (because)</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Use <strong>because</strong> to explain <em>why</em> something happened: <em>"Madhu asked for water <strong>because</strong> she had hiccups."</em></p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-purple-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-purple-300">2. Alliteration Word Chains</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Build fun chains starting with the same letter: <strong>M</strong>adhu <strong>m</strong>ade <strong>m</strong>ango <strong>m</strong>ilkshake! / <strong>S</strong>weet <strong>s</strong>oft <strong>s</strong>amosa!</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">3. Paper-Torn Table Mat</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Draw a big fruit or vegetable outline on chart paper, tear tiny bits of coloured paper, and glue them neatly inside to craft a table mat!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Story, because, Alliteration & Craft Lab (Exercise) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • because, Alliteration &amp; Craft
+            </span>
+            <span class="text-xs text-slate-400">Let us Write &amp; Do</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: 'because', Alliteration &amp; Table Mat Craft
+          </h2>
+
+          <div id="ex6-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Listening & Character Check (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Story Prompts &amp; Character Qualities
+            </span>
+            <span class="text-xs text-slate-400">Let us Listen &amp; Think</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Oral Story Continuation &amp; Quality Words Check
+          </h2>
+
+          <div id="ex7-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Chapter 9
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-sky-500/10 border-l-4 border-sky-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "Madhu was kind and generous. She shared her fruits and sweets, but when she got hiccups, she quickly drank a glass of cool water!"
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 11;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 6, 7, 8, 9, 10, 11
+    const exerciseSlides = new Set([2, 4, 6, 7, 8, 9, 10, 11]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 3 English, Chapter 9, Madhu's Wish! Madhu shares her food kindly and gets a magic wish for any treat. Yet when she gets hiccups, she discovers that pure water is more precious than all sweets and snacks!",
+      3: "Now let us classify foods into Fruits, Sweets, and Salty Snacks. Also learn character quality words—positive traits like kind, generous, brave, and polite, versus greedy, selfish, and lazy. Join similar ideas with and, and opposite ideas with but!",
+      5: "Finally, in Let us Listen, Write, and Do, continue story prompts creatively, explain reasons using because, build fun alliteration word chains starting with the same letter, and craft a colourful paper-torn fruit or vegetable table mat!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, grammar, writing, and craft lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-sky-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-xs font-semibold border border-sky-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "Why did Madhu wish for water even after getting all her favourite treats?", a: "Because she got hiccups and only water could quench her thirst and stop the hiccups!" },
+      { q: "What happens if you eat too many dry sweets or salty snacks without drinking water?", a: "You feel very thirsty and may get hiccups." },
+      { q: "If you had one wish to help your school or neighbourhood, what would you wish for?", a: "Open response: e.g., 'Clean drinking water and shady trees for everyone!'" },
+      { q: "Name two ways to save water at home.", a: "Turn off taps while brushing and reuse leftover bottle water for plants." }
+    ]);
+
+    // Slide 4: Food, Qualities & and/but Lab
+    makeCards("ex4-cards", [
+      { q: "Classify: mango, samosa, jalebi, banana, namkeen, barfi.", a: "Fruits: mango, banana | Sweets: jalebi, barfi | Salty Snacks: samosa, namkeen." },
+      { q: "Sort Qualities (Positive vs. Negative): kind, greedy, polite, lazy, generous.", a: "Positive: kind, polite, generous | Negative: greedy, lazy." },
+      { q: "Join with 'and' or 'but': 'Madhu was hungry ______ she shared her food.'", a: "but (shows contrast)." },
+      { q: "Join with 'and' or 'but': 'She ate a mango ______ drank cool water.'", a: "and (joins two actions)." }
+    ]);
+
+    // Slide 6: Write & Do Lab
+    makeCards("ex6-cards", [
+      { q: "Complete with 'because': 'We must drink clean water daily ______...'", a: "'...because it keeps our body healthy and hydrated.'" },
+      { q: "Create an Alliteration Word Chain starting with 'B' (3–4 words).", a: "Big brown bear baked bread!" },
+      { q: "Guided Story Continuation: 'Rohan found a thirsty puppy. He ______'", a: "'...quickly poured clean water into a bowl and let the puppy drink happily.'" },
+      { q: "What craft steps make a Paper-Torn Fruit Table Mat?", a: "Draw a fruit/veg outline on chart paper, tear tiny coloured paper bits, and glue them inside neatly." }
+    ]);
+
+    // Slide 7: Listening & Character Check
+    makeCards("ex7-cards", [
+      { q: "Which quality word describes someone who shares happily with others?", a: "Generous / Kind." },
+      { q: "Which quality word describes someone who refuses to share and thinks only of themselves?", a: "Selfish / Greedy." }
+    ]);
+
+    // Slide 8: 10-MCQ Quiz
+    const quizData = [
+      { q: "What helped stop Madhu's hiccups?", opts: ["Jalebi", "Cool water", "Samosa", "Chips"], ans: 1 },
+      { q: "Which of these is a SALTY snack?", opts: ["Mango", "Samosa", "Barfi", "Banana"], ans: 1 },
+      { q: "Which of these is a POSITIVE character quality?", opts: ["Greedy", "Lazy", "Polite", "Selfish"], ans: 2 },
+      { q: "Someone who shares freely with others is:", opts: ["Generous", "Selfish", "Lazy", "Rude"], ans: 0 },
+      { q: "Choose 'and' or 'but': 'I like apples ______ I do not like bitter gourd.'", opts: ["and", "but", "because", "or"], ans: 1 },
+      { q: "Choose 'and' or 'but': 'She is brave ______ kind.'", opts: ["and", "but", "or", "so"], ans: 0 },
+      { q: "Which word gives a REASON or cause?", opts: ["and", "but", "because", "or"], ans: 2 },
+      { q: "Which sentence is an ALLITERATION chain?", opts: ["The cat slept.", "Funny frogs found figs.", "I ate rice.", "Birds fly high."], ans: 1 },
+      { q: "In the table mat craft, we decorate the fruit outline using:", opts: ["Torn coloured paper bits", "Sharp stones", "Sand", "Mud"], ans: 0 },
+      { q: "Why is water precious?", opts: ["All living things need it to survive", "It tastes like candy", "It is only for washing cars", "It grows on trees"], ans: 0 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 9: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "Name two character qualities of Madhu mentioned in the extract.", a: "Kind and generous." },
+      { q: "What did Madhu share?", a: "Her fruits and sweets." },
+      { q: "Why did she drink cool water quickly?", a: "Because she got hiccups." },
+      { q: "Pick out both conjunctions ('and' and 'but') from the extract.", a: "and (kind and generous / fruits and sweets); but (but when she got hiccups...)." }
+    ]);
+
+    // Slide 10: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): Water is more important than sweets and snacks. | Reason (R): Water quenches thirst, stops hiccups, and keeps every living being alive.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): 'He is polite and selfish' uses 'and' for two matching positive qualities. | Reason (R): 'Polite' is positive while 'selfish' is negative, so 'but' fits contrast.",
+        a: "(A) is false, but (R) is true."
+      },
+      {
+        q: "Assertion (A): 'Because' is used to join a cause and its effect. | Reason (R): It answers the question 'Why?'.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 11: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Classify these foods into Fruits, Sweets, and Salty Snacks: apple, laddoo, samosa, grapes, barfi, namkeen.",
+        a: "Fruits: apple, grapes | Sweets: laddoo, barfi | Salty Snacks: samosa, namkeen."
+      },
+      {
+        q: "[3 Marks] Write one sentence each using 'and', 'but', and 'because'.",
+        a: "(1) And: Madhu is kind and generous. (2) But: She had many sweets, but she wanted water. (3) Because: She drank water because she had hiccups."
+      },
+      {
+        q: "[5 Marks] Explain why Madhu's Wish teaches us to value water and sharing, and write a 3-sentence guided story continuation.",
+        a: "Madhu's Wish teaches us that sharing food makes everyone happy, and clean water is more valuable than all rich sweets when we are thirsty or have hiccups. Continuation: After drinking cool water, Madhu felt fresh and relieved. She thanked the magic tree and shared baskets of juicy fruits and clean water with all the travellers on the road. From that day on, everyone in the village learned to share kindly and never waste water!"
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-sky-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 3 English - Chapter 5: Talking Toys</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes topSpin {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(8deg); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .top-spin { transform-origin: 100px 115px; animation: topSpin 1.4s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-purple-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 3 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Chapter 5: Talking Toys
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 12
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-purple-400 via-pink-400 to-amber-400 transition-all duration-300" style="width: 8.33%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Toy Shop, Glossary & Jaadui Pitara (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Reading &amp; Vocabulary
+            </span>
+            <span class="text-xs text-slate-400">Chapter 5 — Toy Shop &amp; Jaadui Pitara</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Market Toy Shop &amp; Traditional Indian Toys
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Step into a lively <strong class="text-purple-300">market toy shop</strong> filled with wooden tops, clay rattles, cloth puppets, and colourful kites! Just like India's <strong class="text-amber-300">Jaadui Pitara</strong> (magic box of joyful learning toys), traditional eco-friendly toys spark imagination without batteries.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-purple-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-1">Traditional Toys Glossary</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Lattu (Top):</strong> wooden spinning toy</li>
+                    <li>• <strong>Clay Rattle:</strong> handmade shaking toy</li>
+                    <li>• <strong>Kathputli:</strong> colourful string puppet</li>
+                    <li>• <strong>Firki:</strong> paper pinwheel that spins in wind</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Jaadui Pitara</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    A treasure box of puppets, storybooks, puzzles, and blocks that makes learning playful and hands-on!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-purple-500/15 via-slate-900 to-amber-500/15 border border-purple-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <circle cx="100" cy="100" r="80" fill="rgba(168,85,247,0.08)" stroke="rgba(168,85,247,0.3)" stroke-width="2" />
+                  <!-- Spinning Top (Lattu) -->
+                  <g class="top-spin">
+                    <rect x="95" y="46" width="10" height="16" rx="3" fill="#fde68a" />
+                    <path d="M56 76 C56 60, 144 60, 144 76 L112 138 L88 138 Z" fill="#a855f7" stroke="#e9d5ff" stroke-width="2.5" />
+                    <path d="M68 88 L132 88" stroke="#fbbf24" stroke-width="5" />
+                    <path d="M78 106 L122 106" stroke="#34d399" stroke-width="5" />
+                    <polygon points="94,138 106,138 100,158" fill="#cbd5e1" />
+                  </g>
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-purple-200/90 tracking-wide">
+                  Spin, Imagine &amp; Learn!
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Toy Shop & Jaadui Pitara (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Toy Shop &amp; Jaadui Pitara</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Toy Shop Story, Toys &amp; Jaadui Pitara Check
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Describing Words & Plurals (-s / -es) (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn &amp; Listen
+            </span>
+            <span class="text-xs text-slate-400">Describing Words, Plurals (-s/-es) &amp; Top Poem</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Describing Words, Plurals (-s / -es) &amp; Top Poem
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">1. Describing + Naming Words</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Pair describing words (adjectives) with naming words (nouns):</p>
+              <p class="text-xs text-sky-200 bg-sky-500/10 p-2 rounded-lg"><em>wooden top, clay pot, colourful kite, smiling puppet</em></p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">2. Singular &amp; Plural (-s / -es)</h3>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• Add <strong>-s</strong> to most nouns: <em>toy → toys, kite → kites</em>.</li>
+                <li>• Add <strong>-es</strong> after <em>s, sh, ch, x, o</em>: <em>box → boxes, bus → buses, brush → brushes</em>.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">3. Listen: Top Poem &amp; Colours</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Listen to the spinning Top Poem and spot all the bright colours—red, yellow, green, and blue—whirling in a circle!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Grammar & Top Poem Lab (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Describing Words, Plurals &amp; Poem
+            </span>
+            <span class="text-xs text-slate-400">Let us Learn &amp; Listen</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: Describing Words &amp; -s / -es Plurals
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Write & Do: Kite Story, Bird 'B' & Stick Puppet (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Write &amp; Do
+            </span>
+            <span class="text-xs text-slate-400">Kite Story, Letter 'B' Bird &amp; Stick Puppet</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Kite-Making Story, Bird 'B' Drawing &amp; Stick Puppet
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">1. Kite-Making Story</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Look at the picture sequence: (1) Cut kite paper, (2) Glue thin bamboo sticks, (3) Tie a tail &amp; string, (4) Fly it high!</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">2. Letter 'B' Bird Drawing</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Write a big capital <strong>B</strong>—turn the top loop into a bird's head with a beak, and the bottom loop into its body and wing!</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">3. Stick Puppet Craft</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Cut a character out of cardboard or jute, decorate its face, and tape an ice-cream stick or straw behind it to make a puppet!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Speak & Explore: Park Scene & Family Games (Lecture) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Speak &amp; Explore
+            </span>
+            <span class="text-xs text-slate-400">Park Scene Clues &amp; Family Childhood Games</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Park Scene Clues, Toy Crossword &amp; Family Games
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">Speak: Park Scene Description</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Use picture clues—<em>children on swings, a vendor selling balloons, ducks in a pond, tall shady trees</em>—to speak 4–5 clear sentences describing the park scene!
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-purple-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-purple-300">Explore: Family Childhood Games</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Ask your parents or grandparents what games they played as children—such as <em>Gilli Danda, Pallanguzhi, Hopscotch, or Paper Boats</em>—and share one with your class!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Kite Story, Stick Puppet & Crossword Lab (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Kite Story, Puppet &amp; Crossword
+            </span>
+            <span class="text-xs text-slate-400">Let us Write, Do &amp; Explore</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Kite Making, Stick Puppet &amp; Toy Crossword Clues
+          </h2>
+
+          <div id="ex7-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Self-Assessment & Family Games Check (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Self Assessment &amp; Family Games
+            </span>
+            <span class="text-xs text-slate-400">Student Self-Evaluation</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Self-Assessment Checklist &amp; Family Games
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Tick What You Can Do Confidently</h3>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can name traditional Indian toys and describe them.</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can form plurals using -s and -es correctly.</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can write a kite-making story from picture clues.</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can describe a park scene using clues.</label>
+            </div>
+
+            <div id="ex8-cards" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Chapter 5
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-purple-500/10 border-l-4 border-purple-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "In the bright toy shop, rows of wooden tops, painted dolls, and cardboard boxes stood neatly on shelves. Little Meena picked a spinning lattu with red and yellow stripes."
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="12">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 12;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 7, 8, 9, 10, 11, 12
+    const exerciseSlides = new Set([2, 4, 7, 8, 9, 10, 11, 12]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 3 English, Chapter 5, Talking Toys! Inside the market toy shop, we find traditional wooden tops, clay rattles, and colourful puppets. Just like the Jaadui Pitara magic box, handmade toys spark joy and creativity without needing batteries!",
+      3: "Now let us learn Describing Words and Plurals! Describing words tell us more about naming words, like a wooden top or a colourful kite. To make plurals, add s to most nouns like toy to toys, and add e-s to words ending in s, s-h, c-h, or x, like box to boxes! Also enjoy the spinning Top Poem!",
+      5: "In Let us Write and Do, complete the kite-making story from picture clues, turn a big capital letter B into a cute bird drawing, and craft a stick puppet using cardboard or jute and an ice-cream stick!",
+      6: "Finally, in Let us Speak and Explore, describe a lively park scene using picture clues, solve the toys and games crossword, and ask your parents or grandparents about their favourite childhood games!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, grammar, craft, and exploration lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-purple-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 text-xs font-semibold border border-purple-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "Name three traditional Indian toys found in a toy shop.", a: "Wooden top (lattu), clay rattle, and string puppet (kathputli) / firki." },
+      { q: "What is 'Jaadui Pitara'?", a: "A magic box of joyful learning toys—puppets, puzzles, blocks, and picture books." },
+      { q: "Why are wooden and clay toys good for the environment?", a: "They are eco-friendly, safe, and made from natural materials without plastic." },
+      { q: "Paired Discussion: Which toy is your favourite and how do you play with it?", a: "Open response: e.g., 'I love spinning a wooden lattu with a string!'" }
+    ]);
+
+    // Slide 4: Grammar & Top Poem Lab
+    makeCards("ex4-cards", [
+      { q: "Add a describing word to: (a) ______ top, (b) ______ puppet.", a: "(a) wooden / spinning top, (b) colourful / smiling puppet." },
+      { q: "Write plurals (-s): (a) kite, (b) doll, (c) toy.", a: "(a) kites, (b) dolls, (c) toys." },
+      { q: "Write plurals (-es): (a) box, (b) brush, (c) bus.", a: "(a) boxes, (b) brushes, (c) buses." },
+      { q: "Top Poem: Name three colours you might see on a spinning top.", a: "Red, yellow, blue, and green." }
+    ]);
+
+    // Slide 7: Kite Story, Puppet & Crossword Lab
+    makeCards("ex7-cards", [
+      { q: "Sequence Kite Making: (A) Tie string & tail (B) Cut kite paper (C) Glue sticks (D) Fly it high.", a: "Order: (B) Cut paper → (C) Glue sticks → (A) Tie string & tail → (D) Fly it high." },
+      { q: "Which capital letter can easily be turned into a bird drawing?", a: "The letter 'B' (top loop = head, bottom loop = body & wing)." },
+      { q: "Crossword Clue (5 letters, L _ T _ U): A traditional spinning top.", a: "LATTU" },
+      { q: "Crossword Clue (6 letters, P U P _ E T): A toy moved by strings or a stick.", a: "PUPPET" }
+    ]);
+
+    // Slide 8: Family Games Check
+    makeCards("ex8-cards", [
+      { q: "Name two childhood games our parents or grandparents played.", a: "Gilli Danda, Hopscotch (Stapu), Pallanguzhi, or sailing paper boats." },
+      { q: "Describe a park scene in 2 sentences using clues (swings, trees, pond).", a: "Children are swinging happily under tall green trees. Nearby, white ducks swim in a calm pond." }
+    ]);
+
+    // Slide 9: 10-MCQ Quiz
+    const quizData = [
+      { q: "What is a 'lattu'?", opts: ["A drum", "A spinning top", "A boat", "A kite"], ans: 1 },
+      { q: "What is 'Jaadui Pitara'?", opts: ["A magic box of learning toys", "A bus stop", "A kitchen pot", "A cricket bat"], ans: 0 },
+      { q: "Which is a describing word in 'a wooden top'?", opts: ["a", "wooden", "top", "none"], ans: 1 },
+      { q: "What is the plural of 'box'?", opts: ["boxs", "boxes", "boxies", "box"], ans: 1 },
+      { q: "What is the plural of 'toy'?", opts: ["toyes", "toys", "toyies", "toy"], ans: 1 },
+      { q: "What is the plural of 'brush'?", opts: ["brushs", "brushes", "brushies", "brush"], ans: 1 },
+      { q: "Which capital letter helps draw a bird easily?", opts: ["X", "B", "Z", "T"], ans: 1 },
+      { q: "What holds a stick puppet upright?", opts: ["An ice-cream stick", "A pebble", "A balloon", "A ribbon"], ans: 0 },
+      { q: "Which material is glued onto bamboo sticks to make a kite?", opts: ["Iron", "Light kite paper", "Brick", "Glass"], ans: 1 },
+      { q: "Which toy spins in the wind like a pinwheel?", opts: ["Firki", "Marble", "Bat", "Drum"], ans: 0 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 10: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "Name three items kept neatly on the shelves of the toy shop.", a: "Wooden tops, painted dolls, and cardboard boxes." },
+      { q: "Which toy did Meena pick?", a: "A spinning lattu with red and yellow stripes." },
+      { q: "Pick out two plural nouns ending in '-s' and one ending in '-es'.", a: "-s: tops, dolls (or rows, shelves, stripes); -es: boxes." },
+      { q: "Pick out two describing words from the extract.", a: "bright, wooden, painted, cardboard, spinning (any two)." }
+    ]);
+
+    // Slide 11: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): The plural of 'box' is 'boxes'. | Reason (R): Nouns ending in 'x', 's', 'sh', or 'ch' take '-es' in the plural.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): Traditional toys like clay rattles and wooden tops require heavy batteries. | Reason (R): Traditional Indian toys are handmade from eco-friendly natural materials.",
+        a: "(A) is false, but (R) is true."
+      },
+      {
+        q: "Assertion (A): Talking with family elders about their childhood games is fun and educational. | Reason (R): It helps us learn local games that keep us active and connected to our culture.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 12: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Write the plurals of: (a) kite, (b) box, (c) doll, (d) brush, (e) toy, (f) bus.",
+        a: "(a) kites, (b) boxes, (c) dolls, (d) brushes, (e) toys, (f) buses."
+      },
+      {
+        q: "[3 Marks] What is 'Jaadui Pitara' and why do children enjoy it?",
+        a: "Jaadui Pitara is a magic box of playful learning materials such as puppets, storybooks, puzzles, and blocks. Children enjoy it because it makes reading, counting, and storytelling hands-on and fun."
+      },
+      {
+        q: "[5 Marks] Write 5 sentences completing the Kite-Making Story from picture clues.",
+        a: "First, Aarav and Diya took a bright sheet of kite paper and cut it into a diamond shape. Next, they glued two thin bamboo sticks across it to keep it firm. Then, they tied a colourful paper tail at the bottom and attached a long spool of string. Finally, they ran into the open park on a breezy afternoon, and their kite soared high into the blue sky!"
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-purple-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

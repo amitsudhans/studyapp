@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 3 English - Chapter 6: Paper Boats</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes boatFloat {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    @keyframes waveSlide {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(8px); }
+    }
+    .boat-float { animation: boatFloat 3s ease-in-out infinite; }
+    .wave-slide { animation: waveSlide 2.6s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 3 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Chapter 6: Paper Boats
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 12
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 transition-all duration-300" style="width: 8.33%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Paper Boats & Sharing Story (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Reading &amp; Vocabulary
+            </span>
+            <span class="text-xs text-slate-400">Chapter 6 — Paper Boats &amp; Sharing</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Paper Boats: Sharing Joy &amp; Friendship
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                On a rainy day, children fold bright sheets of paper into <strong class="text-cyan-300">paper boats</strong> and float them down a gentle <strong class="text-sky-300">stream</strong>. When one child doesn't know how to fold a boat, a kind friend teaches and <strong class="text-emerald-300">shares</strong>—turning a simple paper craft into joyful teamwork!
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-cyan-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">New Words</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Stream:</strong> small flowing body of water</li>
+                    <li>• <strong>Float:</strong> stay on top of water</li>
+                    <li>• <strong>Fold:</strong> bend paper neatly along a line</li>
+                    <li>• <strong>Cheerful:</strong> full of happiness</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Core Moral</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Sharing our skills and crafts with classmates makes games twice as fun and builds lasting friendships!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-cyan-500/15 via-slate-900 to-sky-500/15 border border-cyan-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48">
+                  <!-- Paper Boat -->
+                  <g class="boat-float">
+                    <polygon points="46,120 154,120 132,146 68,146" fill="#f8fafc" stroke="#38bdf8" stroke-width="2.5" />
+                    <polygon points="100,58 140,120 100,120" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2" />
+                    <polygon points="100,58 60,120 100,120" fill="#bae6fd" stroke="#38bdf8" stroke-width="2" />
+                  </g>
+                  <!-- Waves -->
+                  <path d="M22 156 Q60 146 100 156 T178 156" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" class="wave-slide" />
+                  <path d="M30 170 Q70 160 110 170 T170 170" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" class="wave-slide" />
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-cyan-200/90 tracking-wide">
+                  Sail Away, Paper Boat!
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Paper Boats & True/False (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Comprehension, Crafts &amp; True/False</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Paper Boats Story &amp; True/False Check
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Manish Saves the Ant & Grammar (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Speak &amp; Learn
+            </span>
+            <span class="text-xs text-slate-400">Storytelling, Pronouns (he/she) &amp; Prepositions</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            "Manish Saves the Ant", Pronouns (he/she) &amp; Prepositions
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">1. Manish Saves the Ant</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Manish sees a tiny ant struggling in water, gently lifts it with a dry leaf, and places it safely on dry ground—showing kindness to every creature!</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">2. Pronouns: he &amp; she</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                <li>• Use <strong>he</strong> for a boy or man: <em>Manish is kind. <strong>He</strong> saved the ant.</em></li>
+                <li>• Use <strong>she</strong> for a girl or woman: <em>Meera folded a boat. <strong>She</strong> smiled.</em></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">3. Prepositions: on, in, under</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                <li>• <strong>on:</strong> The boat is <em>on</em> the water.</li>
+                <li>• <strong>in:</strong> Crayons are <em>in</em> the box.</li>
+                <li>• <strong>under:</strong> The ball is <em>under</em> the bench.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Pronouns (he/she) & Prepositions Lab (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Pronouns &amp; Prepositions Lab
+            </span>
+            <span class="text-xs text-slate-400">Let us Speak &amp; Learn</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: Manish Story, he/she &amp; on/in/under
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Do & Write: Rangoli Art & Park Scene (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Do &amp; Write
+            </span>
+            <span class="text-xs text-slate-400">Step-by-Step Rangoli &amp; Park Description</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Step-by-Step Rangoli Art &amp; Park Scene Writing
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-pink-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-pink-300">Do: Step-by-Step Rangoli Drawing</h3>
+              <ol class="text-xs sm:text-sm text-slate-300 space-y-1">
+                <li>1. Mark a neat dot grid (e.g., 5×5 dots) on paper.</li>
+                <li>2. Join outer dots with curved petals or diamond lines.</li>
+                <li>3. Add a circle or star in the centre.</li>
+                <li>4. Fill with bright festival colours!</li>
+              </ol>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">Write: Park Scene Using Clues</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Look at the word clues (<em>trees, swings, children, puppy, pond, bench</em>) and write 4–5 connected sentences using <strong>he, she, on, in, under</strong>!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Explore: Crossword & Elders' Games (Lecture) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Explore
+            </span>
+            <span class="text-xs text-slate-400">Toys Crossword &amp; Elders' Games</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Toys Crossword &amp; Learning Traditional Games from Elders
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">Toys &amp; Games Crossword</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Read the Across &amp; Down clues carefully, count the letter boxes, and check intersecting letters to solve each toy or game name!</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">Traditional Games from Elders</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Interview a grandparent or elder about games they played—like <em>Lagori, Gilli Danda, Kho-Kho, or Five Stones (Gitte)</em>—and try one safely with friends!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Rangoli, Park Scene & Crossword Lab (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Rangoli, Park Scene &amp; Crossword
+            </span>
+            <span class="text-xs text-slate-400">Let us Do, Write &amp; Explore</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Rangoli Steps, Park Description &amp; Crossword Clues
+          </h2>
+
+          <div id="ex7-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Self-Assessment & Elders' Games Check (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Self Assessment &amp; Elders' Games
+            </span>
+            <span class="text-xs text-slate-400">Learner Self-Evaluation</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Self-Assessment Checklist &amp; Traditional Games
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Tick What You Can Do Confidently</h3>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can narrate 'Manish Saves the Ant' from pictures.</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can use 'he' and 'she' correctly in sentences.</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can use 'on, in, under' to describe a picture.</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can draw a step-by-step dot-grid Rangoli.</label>
+            </div>
+
+            <div id="ex8-cards" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Chapter 6
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-cyan-500/10 border-l-4 border-cyan-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "Meera folded a crisp white paper boat. She placed it gently on the cool rainwater stream. Her little brother clapped his hands as he watched it float!"
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="12">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 12;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 7, 8, 9, 10, 11, 12
+    const exerciseSlides = new Set([2, 4, 7, 8, 9, 10, 11, 12]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 3 English, Chapter 6, Paper Boats! On a rainy day, children fold paper boats and float them down a stream. Teaching a friend how to fold a boat and sharing paper turns a simple craft into happy teamwork!",
+      3: "Now let us tell the picture story Manish Saves the Ant, where Manish gently lifts a tiny ant from water onto dry land using a leaf. In grammar, use he for a boy or man, she for a girl or woman, and prepositions on, in, and under to show exact places!",
+      5: "In Let us Do and Write, draw a colourful Rangoli step-by-step starting from a neat dot grid, and write four or five clear sentences describing a park scene using given picture clues!",
+      6: "Finally, in Let us Explore, solve the toys and games crossword puzzle using letter clues, and ask your elders about traditional games they played in childhood like Gitte, Lagori, or Gilli Danda!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, grammar, art, and exploration lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-cyan-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-xs font-semibold border border-cyan-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "What did the children make out of bright paper on a rainy day?", a: "Paper boats." },
+      { q: "True or False: Paper boats sink immediately if folded neatly.", a: "False. Paper boats float on water for a while." },
+      { q: "True or False: Teaching a friend how to fold a paper craft is a kind act.", a: "True." },
+      { q: "Discussion: Name two other paper crafts you can make with friends.", a: "Paper planes, paper frogs, or paper fans." }
+    ]);
+
+    // Slide 4: Pronouns & Prepositions Lab
+    makeCards("ex4-cards", [
+      { q: "How did Manish save the ant in the picture story?", a: "He gently lifted the ant out of the water using a leaf and placed it on dry ground." },
+      { q: "Fill in 'he' or 'she': 'Riya loves Rangoli. ______ draws neat patterns.'", a: "She" },
+      { q: "Fill in 'he' or 'she': 'Arjun folded a boat. ______ floated it in a puddle.'", a: "He" },
+      { q: "Fill in 'on, in, under': (a) Books are ______ the bag. (b) A cat sleeps ______ the chair. (c) A cup is ______ the table.", a: "(a) in, (b) under, (c) on." }
+    ]);
+
+    // Slide 7: Rangoli, Park Scene & Crossword Lab
+    makeCards("ex7-cards", [
+      { q: "What is the first step in drawing a dot-grid Rangoli?", a: "Mark a neat grid of dots (e.g., 5×5) on paper." },
+      { q: "Write 2 sentences describing a Park Scene using clues (swings, puppy, bench).", a: "Children are playing on the swings. A cute puppy is resting under the wooden bench." },
+      { q: "Crossword Clue (4 letters, B _ A _): A paper toy that floats on water.", a: "BOAT" },
+      { q: "Crossword Clue (4 letters, K _ T _): Flies high in the sky with a string.", a: "KITE" }
+    ]);
+
+    // Slide 8: Elders' Games Check
+    makeCards("ex8-cards", [
+      { q: "Name two traditional games you can learn from grandparents or elders.", a: "Five Stones (Gitte), Lagori, Kho-Kho, or Pallanguzhi." },
+      { q: "Why is it good to learn traditional games from elders?", a: "They are fun, need little or no money, keep us active, and connect us with our elders." }
+    ]);
+
+    // Slide 9: 10-MCQ Quiz
+    const quizData = [
+      { q: "What did Manish use to lift the ant safely out of water?", opts: ["A stone", "A dry leaf", "A spoon", "A shoe"], ans: 1 },
+      { q: "What does 'float' mean?", opts: ["Sink to the bottom", "Stay on top of water", "Fly in the sky", "Hide under sand"], ans: 1 },
+      { q: "Choose the pronoun for 'Meena': '______ made a red paper boat.'", opts: ["He", "She", "It", "We"], ans: 1 },
+      { q: "Choose the pronoun for 'Manish': '______ helped the tiny ant.'", opts: ["She", "He", "They", "It"], ans: 1 },
+      { q: "Choose the preposition: 'The apples are ______ the basket.'", opts: ["on", "in", "under", "above"], ans: 1 },
+      { q: "Choose the preposition: 'The puppy is sitting ______ the table.'", opts: ["in", "under", "into", "between"], ans: 1 },
+      { q: "Choose the preposition: 'The book is lying ______ the desk.'", opts: ["on", "in", "under", "inside"], ans: 0 },
+      { q: "What helps us draw a neat Rangoli step-by-step?", opts: ["A dot grid", "A hammer", "A fork", "A whistle"], ans: 0 },
+      { q: "Which of these is a traditional game played with five small stones?", opts: ["Gitte (Five Stones)", "Video racing", "Tennis", "Bowling"], ans: 0 },
+      { q: "Helping a friend learn a craft shows:", opts: ["Kindness & sharing", "Anger", "Greed", "Laziness"], ans: 0 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 10: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "What did Meera fold?", a: "A crisp white paper boat." },
+      { q: "Where did she place the paper boat?", a: "On the cool rainwater stream." },
+      { q: "Pick out the pronouns 'she' and 'he' from the extract.", a: "She (for Meera); he (for her little brother)." },
+      { q: "Pick out a preposition of place from the extract.", a: "on (on the cool rainwater stream)." }
+    ]);
+
+    // Slide 11: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): We use 'she' for Meera and 'he' for Manish. | Reason (R): 'She' is a personal pronoun for females, and 'he' is for males.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): 'The ball is in the table' means it is resting on top of the table. | Reason (R): 'On' shows something resting on a surface, while 'in' means inside.",
+        a: "(A) is false, but (R) is true."
+      },
+      {
+        q: "Assertion (A): Manish showed kindness by saving the tiny ant. | Reason (R): Even small creatures deserve care and protection.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 12: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Narrate the story 'Manish Saves the Ant' in 3–4 short sentences.",
+        a: "One day, Manish saw a tiny ant struggling in a puddle of water. He felt sorry for it and picked up a dry leaf. He gently slid the leaf under the ant, lifted it out, and placed it safely on dry ground."
+      },
+      {
+        q: "[3 Marks] Use 'on', 'in', and 'under' in one sentence each.",
+        a: "(1) On: The paper boat floats on the water. (2) In: My crayons are in the pencil box. (3) Under: The puppy is sleeping under the tree."
+      },
+      {
+        q: "[5 Marks] Write 5 sentences describing a Park Scene using the clues (trees, swings, children, puppy, bench, pond) and at least two pronouns/prepositions.",
+        a: "Our neighbourhood park has tall green trees and colourful flowers. Two children are swinging high on the swings while a girl reads on a wooden bench. She smiles as a playful puppy hides under the bench. Nearby, a boy watches white ducks swimming in the clear pond. He waves happily to his friends in the park!"
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-cyan-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

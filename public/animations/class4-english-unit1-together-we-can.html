@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 4 English - Unit 1: Together We Can</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @keyframes teamOrbit {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.06) rotate(6deg); }
+        }
+        .anim-team { animation: teamOrbit 2.8s ease-in-out infinite; transform-origin: center; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-400 selection:text-slate-950">
+
+    <!-- Top Fixed Header -->
+    <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-30 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-2xl sm:text-3xl">🤝</span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NCERT Class 4</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">English • Unit 1</span>
+                        <span class="text-xs text-slate-400 font-medium">Teamwork &amp; Joy</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Unit 1: Together We Can</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+                    <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+                        <option value="">Detecting Male Voice...</option>
+                    </select>
+                </div>
+                <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+                    <span id="audioPlayIcon">🔊</span>
+                    <span id="audioButtonText">Teacher Sound Lecture</span>
+                </button>
+                <span class="text-xs font-bold text-emerald-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+                    Slide <span id="slideCounter">1 / 12</span>
+                </span>
+            </div>
+        </div>
+        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-emerald-400 via-amber-400 to-sky-500 h-1 w-[8%] transition-all duration-300"></div>
+        </div>
+    </header>
+
+    <!-- Main Slides Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+        <!-- SLIDE 1: Poem & Theme — Together We Can -->
+        <section id="slide-1" class="slide-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Poem &amp; Theme: Together We Can</h2>
+                        <p class="text-xs text-slate-400">Joy, Cooperation, Losing Gracefully &amp; Team Conflict Resolution</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+                        <h3 class="text-sm font-bold text-emerald-300 uppercase tracking-wider mb-1">1. The Power of Cooperation</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Big tasks feel easy and joyful when we work <strong>together</strong>! Sharing turns, helping teammates, and encouraging everyone turns ordinary days into happy memories.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">2. Losing Gracefully &amp; Resolving Conflicts</h3>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">If our team loses a game, we congratulate the winners with a smile instead of blaming friends—and solve disagreements calmly by listening to everyone!</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#020617"/>
+                        <g class="anim-team" transform="translate(180, 100)">
+                            <circle cx="0" cy="-42" r="16" fill="#10b981"/>
+                            <circle cx="42" cy="18" r="16" fill="#38bdf8"/>
+                            <circle cx="-42" cy="18" r="16" fill="#f59e0b"/>
+                            <polygon points="0,-42 42,18 -42,18" fill="none" stroke="#fde047" stroke-width="3"/>
+                        </g>
+                        <text x="68" y="196" fill="#6ee7b7" font-size="12" font-weight="bold">Cooperation Makes Every Team Strong</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Together We Can Check (EXERCISE) -->
+        <section id="slide-2" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Together We Can Check</h2>
+                        <p class="text-xs text-slate-400">Comprehension Q&amp;A &amp; Teamwork Scenarios</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="poemQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 3: Speak — Favourite Foods & Festivals -->
+        <section id="slide-3" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Speak: Favourite Foods &amp; Festivals</h2>
+                        <p class="text-xs text-slate-400">Paired Conversation • Sharing Cultural Traditions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Paired Conversation Starter</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed"><strong>A:</strong> <em>"Which festival do you enjoy most, and what special food is cooked?"</em><br><strong>B:</strong> <em>"I love Pongal / Eid / Diwali! We share sweet pongal / sevaiyan / laddoos together!"</em></p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">Listening Politely</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Take turns speaking, smile, ask one follow-up question, and celebrate each classmate's family traditions!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Collective Nouns -->
+        <section id="slide-4" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Collective Nouns</h2>
+                        <p class="text-xs text-slate-400">Group Names for People, Animals, Objects &amp; Trees</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-purple-300">People &amp; Animals</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>People:</strong> a <em>team</em> of players, a <em>class</em> of students, a <em>crowd</em> of people.</li>
+                        <li><strong>Animals:</strong> a <em>swarm</em> of bees, a <em>colony</em> of ants, a <em>herd</em> of cows, a <em>flock</em> of birds.</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Objects &amp; Trees</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Objects:</strong> a <em>bunch</em> of keys, a <em>bundle</em> of sticks, a <em>bouquet</em> of flowers.</li>
+                        <li><strong>Trees:</strong> a <em>grove</em> of trees / a <em>clump</em> of bamboo!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Map Prepositions -->
+        <section id="slide-5" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">5</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Map Prepositions: behind, between, near, in front of</h2>
+                        <p class="text-xs text-slate-400">Location &amp; Position Words Using a Neighbourhood Map</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">Four Key Position Words</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>in front of:</strong> The bus stop is <em>in front of</em> the school gate.</li>
+                        <li><strong>behind:</strong> The playground is <em>behind</em> the library.</li>
+                        <li><strong>between:</strong> The bakery is <em>between</em> the park and the post office.</li>
+                        <li><strong>near:</strong> The hospital is <em>near</em> the market!</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Reading a Map Tip</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Always find one main landmark first (like the School), then trace roads left, right, front, and back to give clear directions!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Grammar & Map Lab (EXERCISE) -->
+        <section id="slide-6" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">6</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Grammar &amp; Map Lab</h2>
+                        <p class="text-xs text-slate-400">Collective Nouns &amp; Prepositions Practice</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="grammarLabBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 7: Write — Future Tense (will) Q&A -->
+        <section id="slide-7" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">7</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Write: Future Tense (will) Q&amp;A</h2>
+                        <p class="text-xs text-slate-400">Picture-Based Questions &amp; Answers Using "will"</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-rose-300">Asking &amp; Answering with "will"</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed"><strong>Q:</strong> <em>"What <u>will</u> the children do after tidying the classroom?"</em><br><strong>A:</strong> <em>"They <u>will</u> play a friendly game in the yard!"</em></p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Formula: Subject + will + Base Verb</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Always use the plain base verb after <strong>will</strong>: <em>will help, will plant, will share, will win</em>!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Do & Nature — Paper Craft, Bees & Ants -->
+        <section id="slide-8" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-lime-500/20 text-lime-300 border border-lime-500/30 flex items-center justify-center font-bold text-xs">8</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Do &amp; Nature: Paper Craft, Bees &amp; Ants</h2>
+                        <p class="text-xs text-slate-400">"Working Together" Paper Symbol • Teamwork in Honeybees &amp; Ants</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-lime-500/10 text-lime-300 border border-lime-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-lime-300">Paper-Folding "Working Together" Craft</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Fold a strip of paper accordion-style, draw a child holding hands at both edges, cut carefully (keep hands joined!), and unfold a smiling paper chain!</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Nature's Best Teams: Bees &amp; Ants</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Honeybees:</strong> Do a "waggle dance" to show flowers' direction and build hexagonal hives together!</li>
+                        <li><strong>Ants:</strong> Leave scent trails to guide friends and carry food many times their weight as a team!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: CBSE Mastery Quiz (EXERCISE) -->
+        <section id="slide-9" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">9</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Mastery Quiz (10 MCQs)</h2>
+                        <p class="text-xs text-slate-400">Complete Unit 1 Exam Practice</p>
+                    </div>
+                </div>
+                <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">Score: 0 / 10</span>
+            </div>
+            <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- SLIDE 10: CBSE Extract-Based RTC (EXERCISE) -->
+        <section id="slide-10" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">10</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Extract-Based RTC</h2>
+                        <p class="text-xs text-slate-400">Reference to Context from Together We Can</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseRtcBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 11: CBSE Assertion & Reason (EXERCISE) -->
+        <section id="slide-11" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">11</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Assertion &amp; Reason</h2>
+                        <p class="text-xs text-slate-400">Competency-Based Reasoning Questions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseArBox" class="space-y-4"></div>
+        </section>
+
+        <!-- SLIDE 12: CBSE 3M & 5M Exam Answers (EXERCISE) -->
+        <section id="slide-12" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">12</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE 3M &amp; 5M Exam Answers</h2>
+                        <p class="text-xs text-slate-400">Short, Future Tense &amp; Nature Teamwork Solutions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseWrittenBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sticky bottom-0 z-20">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer disabled:opacity-40">
+                ← Prev
+            </button>
+            <div id="slideDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer disabled:opacity-40">
+                Next →
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 12;
+        let currentSlide = 1;
+        const exerciseSlides = new Set([2, 6, 9, 10, 11, 12]);
+
+        const synth = window.speechSynthesis;
+        let allVoices = [];
+        let selectedVoice = null;
+        let isAudioPlaying = false;
+        let lectureAutoMode = false;
+        let currentUtterance = null;
+        let speechKeepAliveTimer = null;
+        let slideSpeechTimer = null;
+
+        const slideLectures = {
+            1: "Welcome students, to NCERT Class 4 English, Unit 1, Together We Can! Working together brings joy, builds strong friendships, and turns tough chores into fun. Even if our team loses a game, we shake hands cheerfully and solve disagreements by listening kindly!",
+            3: "Let us speak together in pairs! Ask your partner about their favourite festival and special festive food—and listen warmly so everyone's traditions are celebrated!",
+            4: "Now let us learn Collective Nouns—special group names for people, animals, objects, and trees! For example, a team of players, a swarm of bees, a bunch of keys, and a grove of trees!",
+            5: "Let us read a neighbourhood map using four key prepositions: in front of, behind, between, and near. Always spot a main landmark first to give clear directions!",
+            7: "Now let us practise Future Tense questions and answers using will! Always follow will with the plain base verb—like What will the children do? They will share and play!",
+            8: "Finally, let us craft a folded paper chain symbolising Working Together, and marvel at nature's greatest teams—honeybees doing their waggle dance and ants following scent trails together!"
+        };
+
+        const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+        const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+        function isIndianMaleVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (femaleBlockList.some(f => name.includes(f))) return false;
+            return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+        }
+
+        function initSpeechEngine() {
+            if (!synth) return;
+            function populateVoices() {
+                allVoices = synth.getVoices() || [];
+                const voiceSelect = document.getElementById('voiceSelect');
+                if (!voiceSelect) return;
+                voiceSelect.innerHTML = '';
+
+                const indianMales = [];
+                const otherMales = [];
+                const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+                allVoices.forEach((v, idx) => {
+                    const name = (v.name || '').toLowerCase();
+                    if (femaleBlockList.some(f => name.includes(f))) return;
+                    if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+                    else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+                });
+
+                const list = indianMales.length > 0 ? indianMales : otherMales;
+                if (list.length === 0) {
+                    allVoices.forEach((v, idx) => {
+                        if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+                            list.push({ v, idx, indian: false });
+                        }
+                    });
+                }
+
+                list.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.idx;
+                    opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+                    voiceSelect.appendChild(opt);
+                });
+
+                if (list.length > 0) {
+                    selectedVoice = list[0].v;
+                    voiceSelect.value = list[0].idx;
+                } else {
+                    selectedVoice = null;
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '👨‍🏫 Male Teacher (Default)';
+                    voiceSelect.appendChild(opt);
+                }
+            }
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+        }
+
+        function onVoiceChange() {
+            const sel = document.getElementById('voiceSelect');
+            const idx = parseInt(sel?.value);
+            if (!isNaN(idx) && allVoices[idx]) {
+                selectedVoice = allVoices[idx];
+                if (isAudioPlaying) speakLecture();
+            }
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying || lectureAutoMode) {
+                lectureAutoMode = false;
+                stopSpeaking();
+            } else {
+                lectureAutoMode = true;
+                speakLecture();
+            }
+        }
+
+        function stopSpeaking() {
+            if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+            currentUtterance = null;
+            if (synth) synth.cancel();
+            if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+            isAudioPlaying = false;
+            updateAudioBtn(false);
+        }
+
+        function updateAudioBtn(playing) {
+            const btn = document.getElementById('audioLectureBtn');
+            const icon = document.getElementById('audioPlayIcon');
+            const txt = document.getElementById('audioButtonText');
+            if (!btn || !icon || !txt) return;
+            if (playing) {
+                btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Stop Lecture';
+            } else {
+                btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+                icon.textContent = '🔊';
+                txt.textContent = 'Teacher Sound Lecture';
+            }
+        }
+
+        function speakLecture() {
+            if (!synth) return;
+            stopSpeaking();
+            if (exerciseSlides.has(currentSlide)) {
+                if (!lectureAutoMode) {
+                    alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, grammar, and nature lecture slides.');
+                }
+                return;
+            }
+            const text = slideLectures[currentSlide];
+            if (!text) return;
+
+            const utt = new SpeechSynthesisUtterance(text);
+            currentUtterance = utt;
+            if (selectedVoice) {
+                utt.voice = selectedVoice;
+                utt.lang = selectedVoice.lang || 'en-IN';
+                utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+            } else {
+                utt.lang = 'en-IN';
+                utt.pitch = 0.72;
+            }
+            utt.rate = 0.90;
+
+            isAudioPlaying = true;
+            updateAudioBtn(true);
+
+            utt.onstart = () => {
+                if (currentUtterance !== utt) return;
+                isAudioPlaying = true;
+                updateAudioBtn(true);
+                speechKeepAliveTimer = setInterval(() => {
+                    if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+                }, 8000);
+            };
+            utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+            utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+            synth.speak(utt);
+        }
+
+        function showSlide(n) {
+            stopSpeaking();
+            currentSlide = Math.max(1, Math.min(totalSlides, n));
+            document.querySelectorAll('.slide-panel').forEach(el => el.classList.add('hidden'));
+            const active = document.getElementById('slide-' + currentSlide);
+            if (active) active.classList.remove('hidden');
+
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${Math.round((currentSlide / totalSlides) * 100)}%`;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 1;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides;
+
+            const audioBtn = document.getElementById('audioLectureBtn');
+            if (audioBtn) audioBtn.classList.toggle('opacity-50', exerciseSlides.has(currentSlide));
+            renderDots();
+
+            if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+                slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+            }
+        }
+
+        function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+        function renderDots() {
+            const box = document.getElementById('slideDots');
+            if (!box) return;
+            box.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.onclick = () => showSlide(i);
+                btn.className = i === currentSlide
+                    ? 'w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs cursor-pointer'
+                    : 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer';
+                box.appendChild(btn);
+            }
+        }
+
+        function makeCards(id, list, btnCls, pfx) {
+            document.getElementById(id).innerHTML = list.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('${pfx}-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg ${btnCls} text-white text-[11px] font-bold shrink-0 cursor-pointer">Answer</button>
+                    </div>
+                    <p id="${pfx}-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800">${item.a}</p>
+                </div>
+            `).join('');
+        }
+
+        const quizQuestions = [
+            { q: 'What should you do if your team loses a friendly match?', opts: ['Blame teammates', 'Congratulate the winners gracefully', 'Walk away angrily', 'Hide the ball'], ans: 1 },
+            { q: 'How can a team resolve a disagreement fairly?', opts: ['By shouting', 'By listening calmly to everyone', 'By quitting', 'None'], ans: 1 },
+            { q: 'Collective Noun: "A ___ of trees stood beside the park."', opts: ['herd', 'grove', 'bunch', 'swarm'], ans: 1 },
+            { q: 'Collective Noun: "A ___ of keys" & "A ___ of bees"', opts: ['bunch; swarm', 'flock; herd', 'team; class', 'bundle; pride'], ans: 0 },
+            { q: 'Preposition: "The bakery stands ___ the bank and the post office."', opts: ['between', 'behind', 'under', 'into'], ans: 0 },
+            { q: 'Preposition: "The bus stop is right ___ the school gate."', opts: ['in front of', 'among', 'over', 'through'], ans: 0 },
+            { q: 'Future Tense: "Tomorrow, our class ___ (plant) saplings together."', opts: ['planted', 'will plant', 'plants', 'planting'], ans: 1 },
+            { q: 'How do honeybees tell hive-mates where nectar-rich flowers are?', opts: ['By singing', 'By doing a waggle dance', 'By clapping', 'By sleeping'], ans: 1 },
+            { q: 'How do ants guide their colony to food?', opts: ['By leaving scent trails', 'By flying', 'By barking', 'None'], ans: 0 },
+            { q: 'In the paper-folding craft, what do you keep joined so the dolls hold hands?', opts: ['The folded side edges', 'Only the top', 'Only the bottom', 'Nothing'], ans: 0 }
+        ];
+
+        let quizAnswered = new Set();
+        let quizScore = 0;
+
+        function renderAll() {
+            makeCards('poemQaBox', [
+                { q: 'Why is working together better than working alone?', a: 'Tasks finish faster, feel more joyful, and everyone learns from one another.' },
+                { q: 'How should we behave when we lose a game?', a: 'Stay cheerful, congratulate the winning team, and practise for next time.' },
+                { q: 'What is the best way to solve a team conflict?', a: 'Listen calmly to each person, find a fair solution, and move forward together.' },
+                { q: 'Give one example of teamwork at home or school.', a: 'Cleaning the classroom together or setting the dinner table as a family.' }
+            ], 'bg-emerald-600', 'pq');
+
+            makeCards('grammarLabBox', [
+                { q: 'Collective Noun: "A ___ (team / swarm) of players" & "A ___ (grove / bunch) of flowers/keys"', a: 'team; bunch (or bouquet of flowers).' },
+                { q: 'Preposition: "The garden is ___ (behind / between) the school building."', a: 'behind' },
+                { q: 'Preposition: "Our house is ___ (near / between) the railway station."', a: 'near' },
+                { q: 'Future Tense Q&A: "What will you do this Sunday?"', a: 'I will help my parents and play with my friends!' }
+            ], 'bg-purple-600', 'gl');
+
+            document.getElementById('quizGrid').innerHTML = quizQuestions.map((item, qi) => `
+                <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.opts.map((opt, oi) => `
+                            <button type="button" onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-emerald-500 text-[11px] text-slate-200 cursor-pointer">${String.fromCharCode(65 + oi)}. ${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const rtc = [
+                { t: 'RTC 1 — Joy of Teamwork', q: '"Hand in hand we laugh and play, / Helping each other through the day!"', a: 'Theme: Cooperation makes both work and play happier.' },
+                { t: 'RTC 2 — Nature\'s Teams', q: '"Tiny ants lift crumbs ten times their size when they pull together!"', a: 'Lesson: Even small creatures achieve big goals through teamwork.' }
+            ];
+            document.getElementById('cbseRtcBox').innerHTML = rtc.map(r => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-xs font-bold text-amber-300 uppercase">${r.t}</h3>
+                    <blockquote class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">${r.q}</blockquote>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-2.5 py-1 rounded bg-indigo-600 text-xs font-bold cursor-pointer">Show Answer</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">${r.a}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('cbseArBox').innerHTML = `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> Honeybees and ants are great examples of teamwork in nature. <br><strong>Reason (R):</strong> Bees use a waggle dance to share flower locations and ants leave scent trails to gather food together.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> In "The park is between the school and the bank", "between" is the right preposition. <br><strong>Reason (R):</strong> "Between" shows position with one thing on each side of two landmarks.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+            `;
+
+            const written = [
+                { q: 'Write 4 Collective Nouns (1 each for people, animals, objects, trees). (3M)', a: '1. A team of players. 2. A herd of elephants. 3. A bunch of keys. 4. A grove of trees.' },
+                { q: 'Write 3 sentences using Map Prepositions (in front of, behind, between). (3M)', a: '1. The bus stop is in front of the school. 2. The garden is behind the house. 3. The shop is between the bank and the park.' },
+                { q: 'Write 3 Picture-Based Q&As using Future Tense "will". (5M)', a: '1. Q: What will the team do first? A: They will plan their roles. 2. Q: Who will carry the water bottles? A: Riya will carry them. 3. Q: How will they celebrate? A: They will clap and share snacks!' },
+                { q: 'Explain how Honeybees and Ants show teamwork in nature. (5M)', a: 'Honeybees work in colonies—scout bees perform a waggle dance to show nectar direction while worker bees build hexagonal hives. Ants follow scent trails together to carry heavy food back to their nest, proving unity creates strength!' }
+            ];
+            document.getElementById('cbseWrittenBox').innerHTML = written.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cw-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cw-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            if (quizAnswered.has(qi)) return;
+            quizAnswered.add(qi);
+            const correct = quizQuestions[qi].ans;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qi}-o-${i}`);
+                if (!b) continue;
+                b.disabled = true;
+                if (i === correct) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500 text-[11px] text-emerald-200 font-bold';
+                else if (i === oi) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-rose-600/30 border border-rose-500 text-[11px] text-rose-200 font-bold';
+            }
+            if (oi === correct) quizScore++;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechEngine();
+            renderAll();
+            showSlide(1);
+        });
+    </script>
+</body>
+</html>

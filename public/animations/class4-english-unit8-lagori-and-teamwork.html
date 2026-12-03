@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 4 English - Unit 8: Lagori and Teamwork</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes ballBounce {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-18px, -14px); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .ball-bounce { animation: ballBounce 2.2s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-orange-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 4 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Unit 8: Lagori and Teamwork
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 12
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-orange-400 via-amber-400 to-emerald-400 transition-all duration-300" style="width: 8.33%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Lagori, Teamwork & Fair Play (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Unit 8 — Sportsmanship &amp; Traditional Games</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Lagori: Traditional Games, Teamwork &amp; Fair Play
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Traditional outdoor games like <strong class="text-orange-300">Lagori (Seven Stones)</strong>, Kho-Kho, and Kabaddi keep us active, build <strong class="text-emerald-300">teamwork</strong>, and teach <strong class="text-sky-300">sportsmanship</strong>. Unlike sitting alone with video games for hours, playing together outdoors builds fitness, quick thinking, and real friendships!
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-orange-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-orange-300 mb-1">How Lagori Works</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• Stack <strong>7 flat stones</strong> in a tower.</li>
+                    <li>• One team knocks them down with a soft ball.</li>
+                    <li>• They rebuild the stack while dodging tags!</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Sportsmanship</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Play fairly, cheer for teammates, accept defeat gracefully, and congratulate the winning team!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-orange-500/15 via-slate-900 to-amber-500/15 border border-orange-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <rect x="30" y="162" width="140" height="8" rx="4" fill="#334155" />
+                  <!-- 7 Stacked Stones -->
+                  <rect x="65" y="148" width="70" height="12" rx="5" fill="#d97706" />
+                  <rect x="70" y="134" width="60" height="12" rx="5" fill="#f59e0b" />
+                  <rect x="74" y="120" width="52" height="12" rx="5" fill="#d97706" />
+                  <rect x="78" y="106" width="44" height="12" rx="5" fill="#f59e0b" />
+                  <rect x="82" y="92" width="36" height="12" rx="5" fill="#d97706" />
+                  <rect x="86" y="78" width="28" height="12" rx="5" fill="#f59e0b" />
+                  <rect x="90" y="64" width="20" height="12" rx="5" fill="#fbbf24" />
+                  <!-- Soft Ball -->
+                  <circle cx="155" cy="95" r="14" fill="#ef4444" stroke="#fecaca" stroke-width="2" class="ball-bounce" />
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-orange-200/90 tracking-wide">
+                  7 Stones • Aim • Rebuild • Dodge!
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Story, True/False & Order (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Q&amp;A, True/False, Blanks &amp; Sequencing</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Lagori Story Check: True/False, Blanks &amp; Order
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Synonyms, Unscrambling & Gender (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn &amp; Listen
+            </span>
+            <span class="text-xs text-slate-400">Synonyms, Unscrambling &amp; Common-Gender Nouns</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Odd-One-Out Synonyms, Word Clues &amp; Common-Gender Nouns
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">1. Odd-One-Out Synonyms</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Group words with similar meanings and spot the one that does not belong:</p>
+              <p class="text-xs text-sky-200 bg-sky-500/10 p-2 rounded-lg"><em>joyful, cheerful, happy, <strong class="text-rose-300">angry</strong></em> → <strong>angry</strong> is the odd one out!</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">2. Common-Gender Nouns</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Nouns used for <strong>both</strong> boys and girls / males and females:</p>
+              <p class="text-xs text-amber-200 bg-amber-500/10 p-2 rounded-lg"><em>player, child, friend, student, teacher, cousin, neighbour, doctor</em></p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">3. Listen: Odd-One-Out</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Listen carefully to spoken lists in sentences to spot the word that doesn't fit the category (e.g., <em>cricket, lagori, kho-kho, <strong class="text-rose-300">spoon</strong></em>).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Learn & Listen: Odd-One-Out Lab (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Synonyms, Unscramble &amp; Gender Lab
+            </span>
+            <span class="text-xs text-slate-400">Let us Learn &amp; Listen</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Odd-One-Out, Word Unscrambling &amp; Common-Gender Nouns
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Speak & Write: Survey, Order & Punctuation (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Speak &amp; Write
+            </span>
+            <span class="text-xs text-slate-400">Peer Survey, Word Order &amp; Punctuation</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Community Games Survey, Sentence Order &amp; Punctuation
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-emerald-300">Peer Survey &amp; Community Games</h3>
+              <p class="text-xs sm:text-sm text-slate-300">In <strong>"Find Someone Who"</strong>, ask classmates polite questions: <em>"Do you play Lagori?"</em> or <em>"Who plays Kho-Kho?"</em> Share how local community games bring neighbours together!</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-sky-300">Statements vs. Questions &amp; Punctuation</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• Always begin with a <strong>Capital letter</strong>.</li>
+                <li>• A <strong>Statement</strong> tells something and ends with a <strong>full stop (.)</strong>: <em>We play Lagori together.</em></li>
+                <li>• A <strong>Question</strong> asks something and ends with a <strong>question mark (?)</strong>: <em>Did you stack the seven stones?</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Word Grid, Order & Punctuation Lab (Exercise) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Word Grid, Rearrangement &amp; Punctuation
+            </span>
+            <span class="text-xs text-slate-400">Let us Write</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Word Grid Hunt, Sentence Order &amp; Punctuation Check
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/85 border border-orange-500/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-orange-300">Word Grid Treasure Hunt</h3>
+                <button onclick="highlightGameWords()" class="px-2.5 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 text-orange-200 text-xs font-semibold border border-orange-400/40">
+                  Highlight Words
+                </button>
+              </div>
+              <p class="text-xs text-slate-400">Find 4 words: <strong>LAGORI</strong>, <strong>TEAM</strong>, <strong>STONE</strong>, <strong>FAIR</strong>.</p>
+              <div id="wordGrid" class="grid grid-cols-6 gap-1.5 font-mono text-xs sm:text-sm text-center"></div>
+              <p id="wordGridStatus" class="text-xs text-emerald-300 hidden">Found: LAGORI (Row 1), TEAM (Row 2), STONE (Row 3), FAIR (Row 4)!</p>
+            </div>
+
+            <div id="ex6-cards" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Do: Lagori Badge & 8 Differences (Lecture) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Do
+            </span>
+            <span class="text-xs text-slate-400">Team Badge Art &amp; Spot-the-Difference</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Designing a Lagori Team Badge &amp; Spotting 8 Differences
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-orange-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-orange-300">Group Art: Lagori Team Badge</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• Pick a bold team name (e.g., <em>Seven Stars</em> or <em>Swift Strikers</em>).</li>
+                <li>• Draw a shield or circle showing 7 stacked stones and a ball.</li>
+                <li>• Add a short team motto like <em>"Play Fair, Stand Together!"</em></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">Spot-the-Difference Strategy (8 Clues)</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Scan two scenes systematically from <strong>top-left to bottom-right</strong>! Check: (1) sky/sun, (2) trees/birds, (3) number of stones, (4) jersey colours, (5) ball position, (6) shoes/caps, (7) background fence, and (8) scoreboard.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Badge Design & 8 Differences Check (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Spot 8 Differences &amp; Badge
+            </span>
+            <span class="text-xs text-slate-400">Visual Observation</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Spot the 8 Differences &amp; Lagori Badge Check
+          </h2>
+
+          <div class="p-4 rounded-xl bg-slate-900/85 border border-sky-500/30 space-y-3 mb-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300">Compare Picture A &amp; Picture B Descriptions</h3>
+              <button onclick="document.getElementById('eightDiffs').classList.toggle('hidden')"
+                class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-xs font-semibold border border-sky-400/40">
+                Reveal 8 Differences
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300">
+              <strong>Picture A:</strong> Sunny morning, 2 birds flying, 7 stones stacked, red ball in hand, girl in blue cap, boy wearing white shoes, wooden bench on left, scoreboard reads 10.<br>
+              <strong>Picture B:</strong> Cloudy sky, 3 birds flying, 5 stones stacked, yellow ball on grass, girl without cap, boy wearing black shoes, stone bench on left, scoreboard reads 12.
+            </p>
+            <div id="eightDiffs" class="hidden text-xs text-emerald-300 bg-emerald-500/10 p-3 rounded-lg border border-emerald-500/20">
+              1. Sunny vs. cloudy sky • 2. 2 birds vs. 3 birds • 3. 7 stones vs. 5 stones • 4. Red ball vs. yellow ball • 5. Blue cap vs. no cap • 6. White shoes vs. black shoes • 7. Wooden bench vs. stone bench • 8. Score 10 vs. 12.
+            </div>
+          </div>
+
+          <div id="ex8-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Unit 8
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-orange-500/10 border-l-4 border-orange-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "Seven flat stones stood neatly in the centre of the playground. Every player watched carefully as the soft ball flew toward the stack. 'Stay alert, team!' shouted the captain."
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="12">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 12;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 6, 8, 9, 10, 11, 12
+    const exerciseSlides = new Set([2, 4, 6, 8, 9, 10, 11, 12]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 4 English, Unit 8, Lagori and Teamwork! Traditional outdoor games like Lagori, Kho-Kho, and Kabaddi teach us teamwork, fitness, and sportsmanship. Unlike spending long hours on video games, playing together outdoors builds real friendships and teaches us to play fairly and cheer for everyone!",
+      3: "Now let us learn synonyms, word unscrambling, and common-gender nouns! Synonyms are words with similar meanings—so in joyful, cheerful, happy, angry, angry is the odd one out. Common-gender nouns like player, child, friend, and cousin can refer to both boys and girls!",
+      5: "In Let us Speak and Write, we conduct a friendly peer survey asking classmates about local community games. In grammar, remember that every sentence starts with a capital letter. A statement ends with a full stop, while a question ends with a question mark!",
+      7: "Finally, in Let us Do, teams design a colourful Lagori Team Badge with a team name and motto like Play Fair, Stand Together. We also sharpen our observation skills by scanning two pictures from top-left to bottom-right to spot eight visual differences!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, grammar, writing, and craft lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-orange-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 text-orange-200 text-xs font-semibold border border-orange-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "How many stones are stacked in the game of Lagori?", a: "Seven flat stones." },
+      { q: "True or False: Playing traditional outdoor games improves teamwork and physical fitness.", a: "True." },
+      { q: "Fill in the blank: Good ______ means playing fairly and respecting all players.", a: "sportsmanship" },
+      { q: "Sequence: (A) Rebuild the 7 stones (B) Hit the stack with a ball (C) Dodge the opposing team's tags.", a: "Order: (B) Hit the stack → (C) Dodge tags while running → (A) Rebuild the 7 stones." }
+    ]);
+
+    // Slide 4: Learn & Listen Lab
+    makeCards("ex4-cards", [
+      { q: "Odd-One-Out Synonyms: quick, fast, speedy, slow", a: "slow (the other three mean moving fast)." },
+      { q: "Unscramble clue (a person in your team): Y P A L E R", a: "PLAYER (a common-gender noun!)." },
+      { q: "Unscramble clue (someone who studies with you): T U S E D N T", a: "STUDENT (a common-gender noun!)." },
+      { q: "Listen Odd-One-Out: 'We need a ball, stones, teammates, and a pillow to play Lagori.'", a: "pillow (not used in Lagori)." }
+    ]);
+
+    // Slide 6: Word Grid Treasure Hunt + Rearrangement + Punctuation
+    const gridRows = [
+      ["L","A","G","O","R","I"],
+      ["T","E","A","M","K","Q"],
+      ["S","T","O","N","E","Z"],
+      ["F","A","I","R","B","X"]
+    ];
+    const wordPositions = new Set([
+      "0-0","0-1","0-2","0-3","0-4","0-5",
+      "1-0","1-1","1-2","1-3",
+      "2-0","2-1","2-2","2-3","2-4",
+      "3-0","3-1","3-2","3-3"
+    ]);
+    function renderWordGrid(highlight = false) {
+      const wg = document.getElementById("wordGrid");
+      wg.innerHTML = gridRows.map((row, r) =>
+        row.map((ch, c) => {
+          const hit = highlight && wordPositions.has(`${r}-${c}`);
+          return `<div class="py-1.5 rounded-md border ${hit ? 'bg-emerald-500/30 border-emerald-400 text-emerald-200 font-bold' : 'bg-slate-800/80 border-slate-700 text-slate-300'}">${ch}</div>`;
+        }).join("")
+      ).join("");
+    }
+    renderWordGrid(false);
+    function highlightGameWords() {
+      renderWordGrid(true);
+      document.getElementById("wordGridStatus").classList.remove("hidden");
+    }
+
+    makeCards("ex6-cards", [
+      { q: "Rearrange: 'lagori / evening / we / play / every'", a: "We play Lagori every evening." },
+      { q: "Punctuate & classify (Statement or Question): 'do you like traditional games'", a: "Do you like traditional games? (Question — starts with capital D, ends with ?)" },
+      { q: "Punctuate & classify: 'our team won the match fairly'", a: "Our team won the match fairly. (Statement — starts with capital O, ends with .)" }
+    ]);
+
+    // Slide 8: Badge Check
+    makeCards("ex8-cards", [
+      { q: "What three things should a Lagori Team Badge include?", a: "1. A creative team name, 2. A drawing of 7 stones and a ball, 3. A positive teamwork motto." },
+      { q: "Why is it helpful to scan pictures from top-left to bottom-right in Spot-the-Difference?", a: "So you don't miss any small detail in the sky, background, or foreground." }
+    ]);
+
+    // Slide 9: 10-MCQ Quiz
+    const quizData = [
+      { q: "How many flat stones are stacked in Lagori?", opts: ["Five", "Six", "Seven", "Ten"], ans: 2 },
+      { q: "Which is a traditional Indian outdoor game?", opts: ["Lagori", "Chess on tablet", "Video racing", "Online puzzle"], ans: 0 },
+      { q: "Spot the Odd-One-Out synonym: 'brave, fearless, bold, timid'", opts: ["brave", "fearless", "bold", "timid"], ans: 3 },
+      { q: "Which word is a Common-Gender noun?", opts: ["King", "Queen", "Player", "Rooster"], ans: 2 },
+      { q: "Unscramble 'D E R F N I' (someone you play with):", opts: ["FRIEND", "FIEND", "FINDER", "FRIED"], ans: 0 },
+      { q: "Spot the odd word in: 'kabaddi, kho-kho, lagori, refrigerator'", opts: ["kabaddi", "kho-kho", "lagori", "refrigerator"], ans: 3 },
+      { q: "Which punctuation mark ends a Question?", opts: [".", "?", ",", "!"], ans: 1 },
+      { q: "Which sentence is punctuated correctly?", opts: ["where is the ball.", "Where is the ball?", "where is the ball?", "Where is the ball"], ans: 1 },
+      { q: "What does good sportsmanship mean?", opts: ["Playing unfairly", "Cheering and respecting everyone", "Quitting early", "Blaming teammates"], ans: 1 },
+      { q: "In a Peer Survey ('Find Someone Who'), students:", opts: ["Sit silently", "Ask classmates questions", "Play alone", "Skip recess"], ans: 1 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 10: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "Where did the seven flat stones stand?", a: "In the centre of the playground." },
+      { q: "What flew toward the stack of stones?", a: "The soft ball." },
+      { q: "Pick out two common-gender nouns from the extract.", a: "player, captain." },
+      { q: "Pick out an Adverb of Manner from the extract.", a: "neatly / carefully." }
+    ]);
+
+    // Slide 11: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): Traditional outdoor games like Lagori are healthier than playing video games all day. | Reason (R): Outdoor games involve running, dodging, teamwork, and fresh air.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): 'Student' is used only for girls. | Reason (R): Common-gender nouns refer to both males and females.",
+        a: "(A) is false, but (R) is true. 'Student' is a common-gender noun for both boys and girls."
+      },
+      {
+        q: "Assertion (A): Every question in English must end with a question mark (?). | Reason (R): A question mark signals that the sentence is asking for information.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 12: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Write three advantages of playing traditional outdoor games like Lagori over video games.",
+        a: "(1) Outdoor games keep our body fit and active. (2) They teach teamwork, communication, and sportsmanship. (3) They help us make real friends in fresh air without straining our eyes on screens."
+      },
+      {
+        q: "[3 Marks] What are Common-Gender Nouns? Give four examples and use two in sentences.",
+        a: "Common-gender nouns refer to both males and females (e.g., player, student, friend, cousin). Sentences: (1) Every player cheered for the team. (2) My cousin loves playing Lagori."
+      },
+      {
+        q: "[5 Marks] Explain how to distinguish Statements from Questions and rewrite 3 jumbled/unpunctuated sentences correctly.",
+        a: "A Statement gives information and ends with a full stop (.), while a Question asks something and ends with a question mark (?). Both start with a capital letter. Examples: (1) 'we play together' → We play together. (2) 'who hit the stones' → Who hit the stones? (3) 'did you enjoy the game' → Did you enjoy the game?"
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-orange-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 3 English - Chapter 3: Outdoor Play</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes kiteSway {
+      0%, 100% { transform: rotate(-6deg) translateY(0px); }
+      50% { transform: rotate(6deg) translateY(-6px); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .kite-sway { transform-origin: 100px 80px; animation: kiteSway 2.8s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 3 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Chapter 3: Outdoor Play
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 10
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 transition-all duration-300" style="width: 10%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Park Scene, Playthings & Outdoor Poem (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Picture Reading &amp; Poem
+            </span>
+            <span class="text-xs text-slate-400">Chapter 3 — Ball, Kite &amp; Outdoor Friends</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Out in the Garden: Playthings &amp; Poem
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Look around a cheerful park! Children count friends and pets, bounce a <strong class="text-amber-300">ball</strong>, fly a colourful <strong class="text-sky-300">kite</strong> high in the breeze, and play <strong class="text-emerald-300">outdoor games</strong> together in safe open spaces.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Common Playthings</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Ball &amp; Bat:</strong> bounce, throw, catch</li>
+                    <li>• <strong>Kite:</strong> fly high with a spool of string</li>
+                    <li>• <strong>Skipping Rope:</strong> jump and count</li>
+                    <li>• <strong>Swing &amp; Slide:</strong> park favourites</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-sky-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">Play Safety</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Always play in parks or playgrounds—away from busy roads, electric wires, and open drains!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-slate-900 to-sky-500/15 border border-emerald-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <!-- Kite -->
+                  <g class="kite-sway">
+                    <polygon points="100,26 138,68 100,110 62,68" fill="#f59e0b" stroke="#fde68a" stroke-width="2.5" />
+                    <line x1="100" y1="26" x2="100" y2="110" stroke="#fef3c7" stroke-width="2" />
+                    <line x1="62" y1="68" x2="138" y2="68" stroke="#fef3c7" stroke-width="2" />
+                    <path d="M100 110 Q90 132 104 148 Q114 162 96 176" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3" />
+                  </g>
+                  <!-- Bouncing Ball -->
+                  <circle cx="48" cy="154" r="14" fill="#ef4444" stroke="#fecaca" stroke-width="2" />
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-emerald-200/90 tracking-wide">
+                  Run, Jump, Fly &amp; Play!
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Park Scene & Play Safety (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Picture Reading &amp; Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Counting, Playthings &amp; Safety</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Park Scene, Playthings &amp; Outdoor Safety Check
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Traditional Games & Action Pairs (and) (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Speak &amp; Learn
+            </span>
+            <span class="text-xs text-slate-400">Local Games &amp; Joining Action Words with 'and'</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Traditional Games &amp; Action Word Pairs with 'and'
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-amber-300">Traditional Games &amp; Local Names</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• <strong>Hopscotch:</strong> called <em>Stapu</em> or <em>Kith-Kith</em> in many parts of India.</li>
+                <li>• <strong>Seven Stones:</strong> called <em>Lagori</em> or <em>Pithoo</em>.</li>
+                <li>• <strong>Hide and Seek:</strong> called <em>Chhupan Chhupai</em>.</li>
+                <li>• <strong>Marbles:</strong> called <em>Kancha</em> or <em>Goli</em>.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-emerald-300">Joining Action Word Pairs with 'and'</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Join two related actions smoothly with <strong>and</strong>:</p>
+              <div class="grid grid-cols-2 gap-2 text-xs text-emerald-200">
+                <div class="p-2 rounded bg-slate-800/80">run <strong>and</strong> jump</div>
+                <div class="p-2 rounded bg-slate-800/80">bounce <strong>and</strong> catch</div>
+                <div class="p-2 rounded bg-slate-800/80">sing <strong>and</strong> dance</div>
+                <div class="p-2 rounded bg-slate-800/80">skip <strong>and</strong> hop</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Games & Action Pairs Lab (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Local Games &amp; Action Pairs
+            </span>
+            <span class="text-xs text-slate-400">Let us Speak &amp; Learn</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: Local Game Names &amp; Action Pairs with 'and'
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Craft: Paper Bag Puppet (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Do
+            </span>
+            <span class="text-xs text-slate-400">Craft Activity: Paper Bag Puppet</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Making a Friendly Paper Bag Puppet
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-sky-300">Materials Needed</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                <li>• One clean brown or white paper bag</li>
+                <li>• Coloured paper scraps &amp; safe child scissors</li>
+                <li>• Glue stick, crayons, or sketch pens</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-amber-300">4 Easy Steps</h3>
+              <ol class="text-xs sm:text-sm text-slate-300 space-y-1">
+                <li>1. Place the paper bag flat with the folded bottom flap facing up.</li>
+                <li>2. Draw or paste eyes and a nose on the top flap (head).</li>
+                <li>3. Paste a smiling tongue under the flap (mouth).</li>
+                <li>4. Slip your hand inside and make your puppet speak!</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Puppet Craft & Playtime Check (Exercise) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Paper Bag Puppet Check
+            </span>
+            <span class="text-xs text-slate-400">Let us Do</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Puppet Steps &amp; Creative Role-Play Check
+          </h2>
+
+          <div id="ex6-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Chapter 3
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-emerald-500/10 border-l-4 border-emerald-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "Out in the garden, each fine day, with my ball I like to play. I bounce my ball and catch it too; then fly my kite into the blue!"
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 10;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 6, 7, 8, 9, 10
+    const exerciseSlides = new Set([2, 4, 6, 7, 8, 9, 10]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 3 English, Chapter 3, Outdoor Play! Out in the garden, friends count people and pets, bounce a ball, fly a colourful kite, and enjoy safe open spaces away from busy roads!",
+      3: "Now let us learn traditional Indian games and their local names, like Stapu for hopscotch, Pithoo or Lagori for seven stones, and Chhupan Chhupai for hide and seek. We also join pairs of action words using and—like run and jump, bounce and catch, and sing and dance!",
+      5: "Finally, in Let us Do, let us make a cheerful Paper Bag Puppet! Place a paper bag flat with the bottom flap up, draw eyes and a nose on the flap, paste a smiling tongue underneath, and slip your hand inside to make your puppet talk!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, games, and craft lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-emerald-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-semibold border border-emerald-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "Name four playthings children use in the garden or park.", a: "Ball, kite, skipping rope, swing (or bat, slide)." },
+      { q: "Why should we fly kites in an open ground or park?", a: "To stay safe from busy traffic, trees, and overhead electric wires." },
+      { q: "Scene Question: Why is counting people and animals in a picture helpful?", a: "It builds careful observation and number skills." },
+      { q: "Safety Rule: What should you wear/check before playing outdoors?", a: "Proper shoes, a safe flat playground, and drinking water nearby." }
+    ]);
+
+    // Slide 4: Games & Action Pairs Lab
+    makeCards("ex4-cards", [
+      { q: "Give local Indian names for: (a) Hopscotch, (b) Hide and Seek.", a: "(a) Stapu / Kith-Kith, (b) Chhupan Chhupai." },
+      { q: "Join action words with 'and': (a) bounce / catch, (b) run / jump.", a: "(a) bounce and catch, (b) run and jump." },
+      { q: "Use 'sing and dance' in a short sentence.", a: "The children sing and dance happily in the garden." },
+      { q: "Name one traditional outdoor game you play with friends.", a: "Kho-Kho, Kabaddi, Lagori (Pithoo), or Stapu." }
+    ]);
+
+    // Slide 6: Puppet Craft Check
+    makeCards("ex6-cards", [
+      { q: "Which part of the paper bag becomes the puppet's head?", a: "The folded bottom flap facing up." },
+      { q: "Where do you paste the puppet's tongue?", a: "Under the folded flap so it peeks out when the mouth opens." },
+      { q: "What materials can you reuse to decorate your paper bag puppet?", a: "Coloured paper scraps, wool yarn for hair, and buttons or paper circles for eyes." },
+      { q: "Role-Play Prompt: What greeting can your puppet say to the class?", a: "'Hello friends! Let us go out and play together safely!'" }
+    ]);
+
+    // Slide 7: 10-MCQ Quiz
+    const quizData = [
+      { q: "Which toy flies high in the sky on a windy day?", opts: ["Ball", "Kite", "Bat", "Marble"], ans: 1 },
+      { q: "Where is it safest to fly a kite?", opts: ["Middle of a road", "Open park", "Near electric wires", "Inside a kitchen"], ans: 1 },
+      { q: "Which of these is a local name for Hopscotch?", opts: ["Stapu", "Chess", "Ludo", "Carrom"], ans: 0 },
+      { q: "What is Hide and Seek commonly called in Hindi?", opts: ["Pithoo", "Chhupan Chhupai", "Kancha", "Kabaddi"], ans: 1 },
+      { q: "Join the action pair: 'bounce and ______'", opts: ["sleep", "catch", "sit", "hide"], ans: 1 },
+      { q: "Which word joins two action words together?", opts: ["and", "in", "on", "under"], ans: 0 },
+      { q: "Which of these is an Action Word pair?", opts: ["bat and ball", "run and jump", "cup and saucer", "bread and butter"], ans: 1 },
+      { q: "What is the main base used to make a Paper Bag Puppet?", opts: ["Glass bottle", "Paper bag", "Brick", "Metal tin"], ans: 1 },
+      { q: "Which plaything do we bounce and throw?", opts: ["Kite", "Ball", "Swing", "See-saw"], ans: 1 },
+      { q: "Outdoor play helps children stay:", opts: ["Sleepy", "Active and healthy", "Lonely", "Angry"], ans: 1 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 8: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "Where does the child like to play?", a: "Out in the garden." },
+      { q: "Which two playthings are named in the extract?", a: "A ball and a kite." },
+      { q: "What action pair is joined with 'and' in the extract?", a: "bounce ... and catch." },
+      { q: "Write two rhyming pairs from the extract.", a: "day — play; too — blue." }
+    ]);
+
+    // Slide 9: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): Children should always play outdoor games in safe open spaces. | Reason (R): Busy roads and overhead wires can cause accidents.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): 'Bat and ball' is a pair of action words. | Reason (R): Action words (verbs) show actions like 'run and jump', whereas 'bat' and 'ball' are naming words (nouns).",
+        a: "(A) is false, but (R) is true."
+      },
+      {
+        q: "Assertion (A): Making a paper bag puppet is a fun craft activity. | Reason (R): It reuses simple paper materials and encourages speaking skills.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 10: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Name three traditional outdoor games and their local names.",
+        a: "(1) Hopscotch — Stapu / Kith-Kith, (2) Seven Stones — Lagori / Pithoo, (3) Hide and Seek — Chhupan Chhupai."
+      },
+      {
+        q: "[3 Marks] Join three pairs of action words using 'and' and use one pair in a sentence.",
+        a: "(1) run and jump, (2) bounce and catch, (3) sing and dance. Sentence: We run and jump happily in the park."
+      },
+      {
+        q: "[5 Marks] Write the materials and 4 steps to make a Paper Bag Puppet.",
+        a: "Materials: Clean paper bag, coloured paper scraps, glue, and crayons. Steps: (1) Lay the paper bag flat with the bottom flap facing up. (2) Draw or paste eyes and a nose on the top flap. (3) Paste a smiling tongue underneath the flap. (4) Slip your hand inside the bag and move the flap to make your puppet talk!"
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-emerald-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 4 English - Unit 4: Work and Play</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .spin-slow { transform-origin: 100px 100px; animation: spinSlow 24s linear infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-sky-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 4 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Unit 4: Work and Play
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 11
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-emerald-400 transition-all duration-300" style="width: 9.09%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Focus, Play & Rhymes (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Unit 4 — Focus, Leisure &amp; Rhymes</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                One Thing at a Time: Focus &amp; Leisure
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                A happy student balances <strong class="text-sky-300">work</strong> and <strong class="text-emerald-300">play</strong>! When it is time to study, give your full <strong class="text-amber-300">focus</strong>. When it is time for <strong class="text-white">leisure</strong>, enjoy games, hobbies, and rest cheerfully without mixing the two.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-sky-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">Core Idea</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Work time:</strong> read, write &amp; listen with focus</li>
+                    <li>• <strong>Play time:</strong> run, laugh &amp; refresh your mind</li>
+                    <li>• <strong>Golden habit:</strong> do one thing well at a time</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Rhyming Pairs</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <strong>play — day</strong> • <strong>might — right</strong> • <strong>well — tell</strong> • <strong>way — gay</strong>. Rhyming words share the same ending sound!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-sky-500/15 via-slate-900 to-amber-500/15 border border-sky-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <circle cx="100" cy="100" r="76" fill="#0f172a" stroke="#38bdf8" stroke-width="4" />
+                  <circle cx="100" cy="100" r="64" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 6" />
+                  <!-- Clock Hands -->
+                  <line x1="100" y1="100" x2="100" y2="50" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
+                  <line x1="100" y1="100" x2="138" y2="112" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" class="spin-slow" />
+                  <circle cx="100" cy="100" r="6" fill="#f8fafc" />
+                  <text x="100" y="38" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="bold">12</text>
+                  <text x="162" y="104" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="bold">3</text>
+                  <text x="100" y="170" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="bold">6</text>
+                  <text x="38" y="104" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="bold">9</text>
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-sky-200/90 tracking-wide">
+                  Time for Work • Time for Play
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think & Rhyme Check (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Comprehension &amp; Rhymes
+            </span>
+            <span class="text-xs text-slate-400">Let us Think</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Focus, Leisure &amp; Rhyming Words Check
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Words, Meanings & Present Continuous (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn &amp; Speak
+            </span>
+            <span class="text-xs text-slate-400">Vocabulary &amp; Present Continuous Tense</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Word Meanings &amp; Present Continuous (is/are + -ing)
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-amber-300">Vocabulary &amp; Sentence Framing</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• <strong>Might (strength):</strong> <em>Do your homework with all your might.</em></li>
+                <li>• <strong>Leisure (free time):</strong> <em>Reading storybooks is my favourite leisure activity.</em></li>
+                <li>• <strong>Trifles (small things):</strong> <em>Do not waste time on trifles during class.</em></li>
+                <li>• <strong>Moments (short time):</strong> <em>Every moment counts when we stay focused.</em></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-emerald-300">Picture Description: is / are + -ing</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Use <strong>Present Continuous Tense</strong> to describe actions happening right now in a picture:</p>
+              <ul class="text-xs sm:text-sm text-slate-200 space-y-1.5 bg-slate-800/70 p-3 rounded-lg">
+                <li>• <strong>Singular (is + -ing):</strong> A girl <em>is reading</em> under a tree.</li>
+                <li>• <strong>Singular (is + -ing):</strong> The boy <em>is kicking</em> a football.</li>
+                <li>• <strong>Plural (are + -ing):</strong> Two friends <em>are skipping</em> a rope.</li>
+                <li>• <strong>Plural (are + -ing):</strong> Birds <em>are flying</em> in the sky.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Silent 'l' Sounds & Daily Routine (Lecture) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Listen &amp; Write
+            </span>
+            <span class="text-xs text-slate-400">Silent 'l' Phonics &amp; Routine Table</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Silent 'l' Words &amp; Work vs. Play Routine
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-purple-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-purple-300">Phonics: Silent 'l' Sound</h3>
+              <p class="text-xs sm:text-sm text-slate-300">In many English words, the letter <strong>l</strong> is written but <strong>not pronounced</strong>:</p>
+              <div class="grid grid-cols-3 gap-2 text-xs sm:text-sm text-center">
+                <div class="p-2 rounded-lg bg-slate-800/80">wa<span class="text-rose-400 underline">l</span>k</div>
+                <div class="p-2 rounded-lg bg-slate-800/80">ta<span class="text-rose-400 underline">l</span>k</div>
+                <div class="p-2 rounded-lg bg-slate-800/80">cha<span class="text-rose-400 underline">l</span>k</div>
+                <div class="p-2 rounded-lg bg-slate-800/80">ha<span class="text-rose-400 underline">l</span>f</div>
+                <div class="p-2 rounded-lg bg-slate-800/80">ca<span class="text-rose-400 underline">l</span>m</div>
+                <div class="p-2 rounded-lg bg-slate-800/80">pa<span class="text-rose-400 underline">l</span>m</div>
+              </div>
+              <p class="text-xs text-slate-400">Also notice: <em>would, could, should, calf, yolk</em>.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-sky-300">Daily Routine Table (Work vs. Play)</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-700 text-sky-300">
+                      <th class="py-1.5">Time</th>
+                      <th class="py-1.5">Activity</th>
+                      <th class="py-1.5">Category</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-slate-300 divide-y divide-slate-800">
+                    <tr><td class="py-1.5">7:30 a.m.</td><td>Pack school bag</td><td class="text-amber-300 font-semibold">Work</td></tr>
+                    <tr><td class="py-1.5">8:00 a.m.</td><td>Attend classes</td><td class="text-amber-300 font-semibold">Work</td></tr>
+                    <tr><td class="py-1.5">5:00 p.m.</td><td>Play cricket / cycle</td><td class="text-emerald-300 font-semibold">Play</td></tr>
+                    <tr><td class="py-1.5">6:30 p.m.</td><td>Complete homework</td><td class="text-amber-300 font-semibold">Work</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Grammar, Phonics & Routine Lab (Exercise) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Words, -ing, Silent 'l' &amp; Routine
+            </span>
+            <span class="text-xs text-slate-400">Interactive Practice</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Grammar, Silent 'l' &amp; Routine Lab
+          </h2>
+
+          <div id="ex5-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Write & Do: Routine, Riddles & Holidays (Lecture) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Write &amp; Do
+            </span>
+            <span class="text-xs text-slate-400">a.m./p.m. Paragraph, Riddles &amp; Holidays</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Daily Routine Paragraph, Riddles &amp; Holiday Fun
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">1. Using a.m. &amp; p.m.</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <strong>a.m.</strong> = midnight (12:00) to noon (11:59 morning).<br>
+                <strong>p.m.</strong> = noon (12:00) to midnight (11:59 night).<br>
+                <em>Tip:</em> Sequence your paragraph from morning to bedtime!
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">2. Riddle Solving</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Riddles give playful clues about everyday objects. Read each clue carefully—look for shape, sound, or action words to guess the answer!
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">3. Holiday Activities</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Draw or paste pictures of your favourite holiday activities—gardening, painting, reading, cycling, or visiting grandparents—and label them neatly!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Routine Paragraph, Riddles & Holidays (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Riddles &amp; Routine Writing
+            </span>
+            <span class="text-xs text-slate-400">Let us Write &amp; Do</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Solve Riddles &amp; Check a.m. / p.m. Routine
+          </h2>
+
+          <div id="ex7-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Unit 4
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-sky-500/10 border-l-4 border-sky-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "Work while you work, play while you play; to be useful and happy, that is the way. All that you do, do with your might; things done by halves are never done right."
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 11;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 5, 7, 8, 9, 10, 11
+    const exerciseSlides = new Set([2, 5, 7, 8, 9, 10, 11]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 4 English, Unit 4, Work and Play! A wise student balances study and leisure. When it is time to work, give your full focus without getting distracted. When it is time to play, enjoy games joyfully. Also listen for rhyming word pairs like play and day, might and right, and well and tell!",
+      3: "Now let us learn vocabulary and Present Continuous Tense! Words like might, meaning strength, and leisure, meaning free time, enrich our sentences. When describing a picture, we use is or are plus a verb ending in i-n-g to show actions happening right now, such as a girl is reading, or two friends are skipping!",
+      4: "Let us listen carefully for silent l words and plan our daily routine! In words like walk, talk, chalk, half, calm, and palm, the letter l is written but stays silent when spoken. In our daily routine table, we separate work activities in the morning and evening from play activities using a.m. and p.m.!",
+      6: "Finally, in Let us Write and Do, we write a neat paragraph about our daily routine using a.m. for morning hours and p.m. for afternoon and evening hours. We also sharpen our thinking with fun riddles and celebrate our favourite holiday activities through drawing and creative collages!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, grammar, phonics, and writing lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-sky-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-xs font-semibold border border-sky-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Think & Rhyme Check
+    makeCards("ex2-cards", [
+      { q: "Why should we do only one thing at a time?", a: "Focusing on one task at a time helps us do it neatly, quickly, and without mistakes." },
+      { q: "How does leisure time help students?", a: "Play and rest refresh our body and mind so we can study better later." },
+      { q: "Identify two rhyming pairs from: play, right, day, might.", a: "play — day and right — might." },
+      { q: "Give a rhyming word for 'well' and 'time'.", a: "well — tell / bell; time — rhyme / chime." }
+    ]);
+
+    // Slide 5: Grammar, Phonics & Routine Lab
+    makeCards("ex5-cards", [
+      { q: "Frame a sentence using the word 'leisure'.", a: "During my leisure time, I love painting and reading storybooks." },
+      { q: "Fill in (Present Continuous): The children ______ (play) in the park.", a: "are playing" },
+      { q: "Fill in (Present Continuous): Rohan ______ (write) his daily routine.", a: "is writing" },
+      { q: "Spot the silent-'l' words: milk, walk, lamp, half, calm, lion.", a: "Silent 'l' words: walk, half, calm (in milk, lamp, and lion, 'l' is pronounced)." },
+      { q: "Categorize as Work or Play: (a) Solving maths sums (b) Playing badminton.", a: "(a) Work, (b) Play." },
+      { q: "Which is correct for 4:30 in the afternoon: 4:30 a.m. or 4:30 p.m.?", a: "4:30 p.m." }
+    ]);
+
+    // Slide 7: Riddles & Routine Writing
+    makeCards("ex7-cards", [
+      { q: "Riddle 1: I have a face and two hands, but no arms or legs. What am I?", a: "A clock!" },
+      { q: "Riddle 2: I am full of keys, yet I cannot open a single door. What am I?", a: "A piano (or keyboard)!" },
+      { q: "Write a 3-line daily routine using a.m. and p.m.", a: "I wake up at 6:30 a.m. and go to school at 8:00 a.m. In the evening, I play football at 5:00 p.m. and finish my homework by 7:30 p.m." },
+      { q: "Name two holiday activities you can draw or paste in your notebook.", a: "Gardening with family and cycling in the park (or painting, reading, visiting grandparents)." }
+    ]);
+
+    // Slide 8: 10-MCQ Quiz
+    const quizData = [
+      { q: "What is the best way to be useful and happy?", opts: ["Work & play together", "Do one thing at a time", "Skip all homework", "Never play"], ans: 1 },
+      { q: "Which word rhymes with 'might'?", opts: ["play", "right", "well", "calm"], ans: 1 },
+      { q: "What does 'leisure' mean?", opts: ["Hard labour", "Free time for rest/fun", "Anger", "Sleepiness"], ans: 1 },
+      { q: "Choose the Present Continuous form: 'She ______ a picture.'", opts: ["draw", "draws", "is drawing", "drew"], ans: 2 },
+      { q: "Choose the correct verb: 'The boys ______ football now.'", opts: ["is playing", "are playing", "was playing", "plays"], ans: 1 },
+      { q: "In which word is the letter 'l' SILENT?", opts: ["lion", "lamp", "chalk", "lake"], ans: 2 },
+      { q: "In which word is the letter 'l' PRONOUNCED?", opts: ["walk", "talk", "half", "leaf"], ans: 3 },
+      { q: "Which time label is used for 7:00 in the morning?", opts: ["7:00 p.m.", "7:00 a.m.", "7:00 noon", "7:00 night"], ans: 1 },
+      { q: "Which activity belongs to the 'Play' category?", opts: ["Doing homework", "Skipping a rope", "Packing school bag", "Reading a textbook"], ans: 1 },
+      { q: "Riddle: 'What has a face and two hands to tell time?'", opts: ["Mirror", "Clock", "Book", "Chair"], ans: 1 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 9: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "What should we do while we work and while we play?", a: "We should focus on work while working, and enjoy play while playing." },
+      { q: "What happens to things 'done by halves'?", a: "They are never done right." },
+      { q: "Write two pairs of rhyming words from the extract.", a: "play — way; might — right." },
+      { q: "What does the word 'might' mean here?", a: "Full strength, energy, and effort." }
+    ]);
+
+    // Slide 10: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): Doing homework while watching TV is a good habit. | Reason (R): Things done with divided attention are rarely done right.",
+        a: "(A) is false, but (R) is true. Focusing on one task at a time gives the best results."
+      },
+      {
+        q: "Assertion (A): In the word 'calm', the letter 'l' is silent. | Reason (R): We pronounce 'calm' as 'kaam' without sounding the 'l'.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): 'The children is playing' is grammatically correct. | Reason (R): Plural subjects take 'are + -ing' in Present Continuous Tense.",
+        a: "(A) is false, but (R) is true. The correct sentence is 'The children are playing'."
+      }
+    ]);
+
+    // Slide 11: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Explain why balancing work and leisure is important for a student.",
+        a: "Work helps us learn new skills and complete our duties on time, while leisure and play keep our body active and our mind fresh. Doing one thing at a time with full focus makes us both useful and happy."
+      },
+      {
+        q: "[3 Marks] Write three sentences describing a park scene using Present Continuous Tense (is/are + -ing).",
+        a: "(1) A little boy is riding a red bicycle. (2) Two girls are playing badminton near the bench. (3) An old man is reading a newspaper under a shady tree."
+      },
+      {
+        q: "[5 Marks] Write a short paragraph on your Daily Routine using a.m. and p.m. clearly.",
+        a: "I wake up at 6:30 a.m., brush my teeth, and get ready for school. At 8:00 a.m., I reach school and study with full focus. I return home at 2:30 p.m. and take a short rest. At 5:00 p.m., I go outside to play cricket with my friends. From 6:30 p.m. to 7:45 p.m., I complete my homework, eat dinner at 8:30 p.m., and go to sleep at 9:30 p.m."
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-sky-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

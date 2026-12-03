@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 4 English - Unit 10: The Swing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes swingArc {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(10px); }
+    }
+    .swing-arc { transform-origin: 100px 26px; animation: swingArc 2.8s ease-in-out infinite; }
+    .cloud-drift { animation: cloudDrift 4.5s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-sky-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 4 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Unit 10: The Swing
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 12
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 transition-all duration-300" style="width: 8.33%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Swings & Aerial Views (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Unit 10 — Swings &amp; Aerial Views</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Up in the Air: Swings &amp; Aerial Views
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Swinging high into the blue sky is one of childhood's purest joys! As the <strong class="text-sky-300">swing</strong> rises above the wall, you get a bird's-eye <strong class="text-emerald-300">aerial view</strong>—looking down at green gardens, winding rivers, rooftops, and grazing cattle far below.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-sky-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">Aerial View</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Seeing the world from above—like a bird or a drone—makes trees, roads, and houses look tiny and neat!
+                  </p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Poem Imagery</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <em>"Up in the air so blue..."</em> — notice how rhyming lines give the poem a gentle back-and-forth swing rhythm!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-sky-500/15 via-slate-900 to-emerald-500/15 border border-sky-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48">
+                  <!-- Clouds -->
+                  <ellipse cx="52" cy="44" rx="20" ry="10" fill="#bae6fd" opacity="0.55" class="cloud-drift" />
+                  <ellipse cx="148" cy="54" rx="22" ry="10" fill="#bae6fd" opacity="0.55" class="cloud-drift" />
+                  <!-- Top Branch / Bar -->
+                  <line x1="40" y1="26" x2="160" y2="26" stroke="#92400e" stroke-width="7" stroke-linecap="round" />
+                  <!-- Swinging Ropes & Seat -->
+                  <g class="swing-arc">
+                    <line x1="82" y1="26" x2="82" y2="132" stroke="#cbd5e1" stroke-width="2.5" />
+                    <line x1="118" y1="26" x2="118" y2="132" stroke="#cbd5e1" stroke-width="2.5" />
+                    <rect x="74" y="132" width="52" height="9" rx="4" fill="#f59e0b" />
+                    <circle cx="100" cy="112" r="12" fill="#38bdf8" />
+                  </g>
+                  <!-- Green Garden Below -->
+                  <path d="M20 175 Q100 155 180 175 L180 190 L20 190 Z" fill="#065f46" />
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-sky-200/90 tracking-wide">
+                  Soaring High Over Green Gardens
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Swings & Sky Views (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Comprehension &amp; Aerial Views</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Swings &amp; Aerial Views Check
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Sentence Expansion & Verbs/Nouns (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn &amp; Listen
+            </span>
+            <span class="text-xs text-slate-400">Sentence Expansion, Verbs/Nouns &amp; Rhymes</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Sentence Expansion, Verb-or-Noun Words &amp; Rhymes
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">1. Sentence Expansion</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Grow a short sentence step-by-step by adding <em>who, what, where, when</em>:</p>
+              <ul class="text-xs text-sky-200 space-y-1 bg-sky-500/10 p-2.5 rounded-lg">
+                <li>• Birds fly.</li>
+                <li>• Little birds fly.</li>
+                <li>• Little birds fly high.</li>
+                <li>• Little birds fly high over the green garden.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">2. Words as Verbs &amp; Nouns</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Some words act as both <strong>actions (verbs)</strong> and <strong>names (nouns)</strong>:</p>
+              <ul class="text-xs text-slate-200 space-y-1">
+                <li>• <strong>swing:</strong> I <em>swing</em> (V) on a wooden <em>swing</em> (N).</li>
+                <li>• <strong>play:</strong> We <em>play</em> (V) after a school <em>play</em> (N).</li>
+                <li>• <strong>walk:</strong> Let us <em>walk</em> (V) on a morning <em>walk</em> (N).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">3. Listening for Rhymes</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Spot poem rhymes and add your own:</p>
+              <p class="text-xs text-emerald-200 bg-emerald-500/10 p-2.5 rounded-lg">
+                swing — thing (+ <em>ring, sing</em>)<br>
+                blue — do (+ <em>true, flew</em>)<br>
+                wall — all (+ <em>tall, ball</em>)
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Expansion, Verbs/Nouns & Rhymes Lab (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Expansion, Verbs/Nouns &amp; Rhymes
+            </span>
+            <span class="text-xs text-slate-400">Interactive Practice</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Sentence Expansion, Verb vs. Noun &amp; Rhyme Check
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Speak & Write: /w/ vs. /v/ & Prepositions (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Speak &amp; Write
+            </span>
+            <span class="text-xs text-slate-400">/w/ vs. /v/ Sounds, Prepositions &amp; Free-Time</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            /w/ vs. /v/ Pronunciation, Prepositions &amp; Free-Time Writing
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-purple-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-purple-300">1. /w/ vs. /v/ &amp; Tongue Twister</h3>
+              <p class="text-xs text-slate-300"><strong>/w/</strong> rounds both lips (<em>west, wet, wine</em>). <strong>/v/</strong> touches upper teeth to lower lip (<em>vest, vet, vine</em>).</p>
+              <p class="text-xs text-purple-200 bg-purple-500/10 p-2 rounded-lg italic">"Victor's white van went very fast westwards!"</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">2. Prepositions of Place</h3>
+              <p class="text-xs text-slate-300">Describe picture positions clearly using:</p>
+              <p class="text-xs text-sky-200 bg-sky-500/10 p-2.5 rounded-lg">
+                <strong>on</strong>, <strong>under</strong>, <strong>above</strong>, <strong>beside</strong>, <strong>between</strong>, <strong>in front of</strong>, <strong>behind</strong>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">3. Free-Time Paragraph</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Write 4–5 lively sentences about what you enjoy in your free time—swinging, reading, cycling, or painting—and how it makes you feel!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: /w/ vs. /v/, Prepositions & Free-Time Lab (Exercise) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • /w/ vs. /v/ &amp; Prepositions Lab
+            </span>
+            <span class="text-xs text-slate-400">Let us Speak &amp; Write</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: /w/ vs. /v/, Prepositions &amp; Free-Time Writing
+          </h2>
+
+          <div id="ex6-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Do & Explore: Adventure Swing & Festivals (Lecture) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Do &amp; Explore
+            </span>
+            <span class="text-xs text-slate-400">Adventure Swing &amp; Swinging Festivals</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Imaginative Adventure Swing &amp; Festivals of Swinging
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">Do: Adventure Swing Drawing &amp; Story</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Imagine a magical swing tied to a rainbow, a giant banyan tree, or a friendly cloud! Draw it colourfully and write a short paragraph describing where it takes you and what you see below.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">Explore: Festivals &amp; Seasons of Swinging</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• <strong>Teej &amp; Sawan (Monsoon):</strong> Decorated swings tied to neem/mango trees in North India.</li>
+                <li>• <strong>Raja Parba (Odisha):</strong> Three-day monsoon festival celebrating nature with decorated swings.</li>
+                <li>• <strong>Jhulan Yatra:</strong> Traditional monsoon swing festival with devotional songs.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Adventure Swing & Festivals Check (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Adventure Swing &amp; Festivals
+            </span>
+            <span class="text-xs text-slate-400">Let us Do &amp; Explore</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Adventure Swing &amp; Swinging Festivals Check
+          </h2>
+
+          <div id="ex8-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Unit 10
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-sky-500/10 border-l-4 border-sky-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "Up in the air and over the wall, till I can see so wide—rivers and trees and cattle and all, over the countryside!"
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="12">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 12;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 6, 8, 9, 10, 11, 12
+    const exerciseSlides = new Set([2, 4, 6, 8, 9, 10, 11, 12]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 4 English, Unit 10, The Swing! Swinging high into the blue sky gives us a magical aerial view—looking down over garden walls at rivers, green trees, rooftops, and cattle below!",
+      3: "Now let us learn sentence expansion, words that act as both verbs and nouns, and rhyming pairs! Expand a short sentence step-by-step by adding details. Notice how words like swing, play, and walk can be actions or naming words, and listen for rhymes like swing and thing, blue and do, wall and all!",
+      5: "In Let us Speak and Write, practise contrasting the rounded w sound in west with the lip-and-teeth v sound in vest! Use Prepositions of Place—on, under, above, beside, between, in front of, and behind—to describe pictures, and write a lively paragraph on your favourite free-time activity!",
+      7: "Finally, in Let us Do and Explore, draw your own imaginative Adventure Swing and write a short story about it! Also explore Indian festivals and seasons of swinging, such as Teej and Sawan in the monsoon, Raja Parba in Odisha, and Jhulan Yatra!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all poetry, grammar, pronunciation, and festival lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-sky-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-xs font-semibold border border-sky-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "What things can the child see when the swing goes up over the wall?", a: "Rivers, trees, cattle, green gardens, and roofs across the countryside." },
+      { q: "What is an 'aerial view'?", a: "A view of the ground or landscape seen from high above, like a bird flying in the sky." },
+      { q: "Why does the child love going up in a swing?", a: "Because it feels like flying in the pleasant fresh air and seeing far-off places." },
+      { q: "Discussion: What would you see from a high swing above your school?", a: "Open response: playground, classrooms, trees, buses, and nearby rooftops." }
+    ]);
+
+    // Slide 4: Expansion, Verbs/Nouns & Rhymes Lab
+    makeCards("ex4-cards", [
+      { q: "Expand step-by-step: 'The girl swings.' (Add adjective + place)", a: "The happy girl swings high in the sunny park." },
+      { q: "Identify Verb or Noun for 'swing': (a) 'Push the swing!' (b) 'Birds swing on branches.'", a: "(a) Noun (naming thing), (b) Verb (action)." },
+      { q: "Identify Verb or Noun for 'fly': (a) 'Kites fly high.' (b) 'A tiny fly sat on the leaf.'", a: "(a) Verb, (b) Noun." },
+      { q: "Add two rhyming words for 'wide' and 'green'.", a: "wide — side, ride; green — seen, queen." }
+    ]);
+
+    // Slide 6: /w/ vs /v/, Prepositions & Free-Time Lab
+    makeCards("ex6-cards", [
+      { q: "Choose /w/ or /v/: 'An animal doctor is a ______ (wet/vet), and rain makes us ______ (wet/vet).'", a: "vet; wet" },
+      { q: "Fill in preposition: 'The swing hangs ______ (under/above) the thick branch.'", a: "under (or below the branch; above the grass)." },
+      { q: "Fill in preposition: 'The bench is ______ (between/on) two tall trees.'", a: "between" },
+      { q: "Write 3 lines about your favourite free-time activity.", a: "In my free time, I love cycling in the park. The cool breeze makes me feel fresh and happy. Sometimes I also draw colourful pictures." }
+    ]);
+
+    // Slide 8: Adventure Swing & Festivals Check
+    makeCards("ex8-cards", [
+      { q: "Describe an imaginative Adventure Swing in 2 sentences.", a: "My adventure swing hangs from a fluffy white cloud. When I swing high, I can wave to rainbow birds and see sparkling rivers below!" },
+      { q: "Which season is mainly associated with Teej and Sawan swings in India?", a: "The Monsoon (rainy) season." },
+      { q: "Which Odisha festival celebrates nature and girls playing on decorated swings?", a: "Raja Parba." },
+      { q: "Name another traditional swing festival celebrated in India.", a: "Jhulan Yatra (or Teej)." }
+    ]);
+
+    // Slide 9: 10-MCQ Quiz
+    const quizData = [
+      { q: "What view do we get from high up on a swing?", opts: ["Underground view", "Aerial view", "Dark view", "Microscopic view"], ans: 1 },
+      { q: "Which word rhymes with 'wall'?", opts: ["blue", "all", "wide", "tree"], ans: 1 },
+      { q: "In 'The swing is wooden', the word 'swing' is used as a:", opts: ["Verb", "Noun", "Preposition", "Adverb"], ans: 1 },
+      { q: "In 'Children swing happily', 'swing' is used as a:", opts: ["Verb", "Noun", "Adjective", "Pronoun"], ans: 0 },
+      { q: "Which word starts with the /v/ sound (upper teeth on lower lip)?", opts: ["west", "wet", "vest", "wheel"], ans: 2 },
+      { q: "Choose the right preposition: 'The cat is hiding ______ the sofa.'", opts: ["above", "behind", "between", "into"], ans: 1 },
+      { q: "Choose the right preposition: 'The lamp is hanging ______ the table.'", opts: ["under", "above", "inside", "between"], ans: 1 },
+      { q: "Which preposition is used when something is in the middle of TWO objects?", opts: ["on", "between", "behind", "under"], ans: 1 },
+      { q: "Which Indian season is famous for swinging on decorated trees?", opts: ["Winter", "Monsoon (Sawan)", "Peak Summer", "Autumn"], ans: 1 },
+      { q: "Raja Parba, a festival of swings, is celebrated in:", opts: ["Odisha", "Punjab", "Goa", "Rajasthan"], ans: 0 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 10: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "Where does the swing go?", a: "Up in the air and over the wall." },
+      { q: "Name four things the speaker can see from high up.", a: "Rivers, trees, cattle, and the countryside." },
+      { q: "Write two rhyming pairs from the extract.", a: "wall — all; wide — countryside." },
+      { q: "Pick out two prepositions from the extract.", a: "in, over." }
+    ]);
+
+    // Slide 11: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): The word 'play' can be used as both a noun and a verb. | Reason (R): In 'We play cricket', it is an action verb, while in 'We watched a school play', it is a naming noun.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): The /w/ and /v/ sounds are pronounced with the exact same lip position. | Reason (R): /w/ uses rounded lips, whereas /v/ uses upper teeth touching the lower lip.",
+        a: "(A) is false, but (R) is true."
+      },
+      {
+        q: "Assertion (A): Prepositions of place help us describe pictures accurately. | Reason (R): Words like 'on', 'beside', 'between', and 'under' show exact positions.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 12: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Use the words 'swing', 'walk', and 'smile' as BOTH a Verb and a Noun in sentences.",
+        a: "(1) Swing: I swing high (V). / The swing is red (N). (2) Walk: We walk daily (V). / Let us go for a walk (N). (3) Smile: Always smile kindly (V). / She has a bright smile (N)."
+      },
+      {
+        q: "[3 Marks] Name two Indian festivals associated with swinging and the season they occur in.",
+        a: "Teej (North India) and Raja Parba (Odisha) are famous swinging festivals celebrated during the Monsoon (Sawan) season, when people tie decorated swings to trees."
+      },
+      {
+        q: "[5 Marks] Write a short paragraph describing an Imaginative Adventure Swing and use at least 3 Prepositions of Place.",
+        a: "My imaginative Adventure Swing hangs from a giant silver cloud high above the blue ocean. I sit on a soft golden seat between two colourful ropes. Whenever I swing forward, friendly dolphins leap under my feet and seagulls fly beside me! Looking down at tiny islands in front of me makes me feel as free as a bird."
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-sky-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

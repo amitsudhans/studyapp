@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 3 English - Chapter 1: Colours</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes crayonBob {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .crayon-bob { animation: crayonBob 2.6s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-pink-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-pink-500/20 border border-pink-400/40 text-pink-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 3 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Chapter 1: Colours
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 11
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-pink-400 via-amber-400 to-sky-400 transition-all duration-300" style="width: 9.09%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Crossing the Stream & Baby Animals (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Picture Story &amp; Baby Animals
+            </span>
+            <span class="text-xs text-slate-400">Chapter 1 — Fun with Friends</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Crossing the Stream &amp; Animal Young Ones
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                In the picture story, little animal friends help each other <strong class="text-sky-300">cross a stream</strong> safely using stepping stones and teamwork! Just like friends help one another, baby animals also stay close to their parents.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-sky-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">Animal Young Ones</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• Duck → <strong>Duckling</strong></li>
+                    <li>• Frog → <strong>Tadpole</strong></li>
+                    <li>• Dog → <strong>Puppy</strong></li>
+                    <li>• Cat → <strong>Kitten</strong></li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">More Young Ones</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• Cow → <strong>Calf</strong></li>
+                    <li>• Goat → <strong>Kid</strong></li>
+                    <li>• Hen → <strong>Chick</strong></li>
+                    <li>• Lion → <strong>Cub</strong></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-pink-500/15 via-slate-900 to-sky-500/15 border border-pink-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <!-- Animated Crayons -->
+                  <g class="crayon-bob">
+                    <rect x="44" y="64" width="22" height="92" rx="4" fill="#ef4444" />
+                    <polygon points="44,64 55,40 66,64" fill="#fca5a5" />
+                    <rect x="76" y="54" width="22" height="102" rx="4" fill="#3b82f6" />
+                    <polygon points="76,54 87,30 98,54" fill="#93c5fd" />
+                    <rect x="108" y="60" width="22" height="96" rx="4" fill="#10b981" />
+                    <polygon points="108,60 119,36 130,60" fill="#6ee7b7" />
+                    <rect x="140" y="68" width="22" height="88" rx="4" fill="#f59e0b" />
+                    <polygon points="140,68 151,44 162,68" fill="#fde68a" />
+                  </g>
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-pink-200/90 tracking-wide">
+                  Share Crayons • Help Friends!
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Sharing Crayons Poem & Colour Anagrams (Lecture) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Poem &amp; Recitation
+            </span>
+            <span class="text-xs text-slate-400">Sharing Crayons &amp; Colour Anagrams</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Sharing Crayons Poem &amp; Colour Name Anagrams
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-pink-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-pink-300">The Joy of Sharing</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                When friends share their <strong class="text-rose-300">red</strong>, <strong class="text-amber-300">yellow</strong>, <strong class="text-sky-300">blue</strong>, and <strong class="text-emerald-300">green</strong> crayons, everyone gets all the colours needed to draw a bright rainbow! Sharing doubles our happiness.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-amber-300">Colour Name Anagrams</h3>
+              <p class="text-xs sm:text-sm text-slate-300">An <strong>anagram</strong> rearranges jumbled letters to make a real word:</p>
+              <div class="grid grid-cols-2 gap-2 text-xs text-amber-200 font-mono">
+                <div class="p-2 rounded bg-slate-800/80">DER → <strong>RED</strong></div>
+                <div class="p-2 rounded bg-slate-800/80">ULBE → <strong>BLUE</strong></div>
+                <div class="p-2 rounded bg-slate-800/80">NEERG → <strong>GREEN</strong></div>
+                <div class="p-2 rounded bg-slate-800/80">KNIP → <strong>PINK</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Think: Stream, Crayons & Anagrams (Exercise) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Comprehension, Young Ones &amp; Anagrams</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Stream Story, Sharing &amp; Anagrams Check
+          </h2>
+
+          <div id="ex3-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Speak: Blends (gr-, cr-, dr-, pr-) & Colour Game (Lecture) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Speak
+            </span>
+            <span class="text-xs text-slate-400">Consonant Blends &amp; Stroop Colour Game</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Blends (gr-, cr-, dr-, pr-) &amp; Colour-Naming Game
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">Consonant Blends</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• <strong>gr-:</strong> <em>green, grass, grapes</em> — "Green grass grows fast."</li>
+                <li>• <strong>cr-:</strong> <em>crayon, crow, crab</em> — "She drew with a crayon."</li>
+                <li>• <strong>dr-:</strong> <em>draw, drum, dress</em> — "I draw a bright sun."</li>
+                <li>• <strong>pr-:</strong> <em>pretty, prize, proud</em> — "What a pretty picture!"</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">Stroop Colour-Naming Game</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Look closely at the <strong>INK COLOUR</strong> of the word, NOT what the word spells! For example, if the word <span class="text-sky-400 font-extrabold">RED</span> is written in blue ink, you must say <strong>"Blue!"</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Blends & Stroop Colour Game (Exercise) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Blends &amp; Stroop Game
+            </span>
+            <span class="text-xs text-slate-400">Let us Speak</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice Blends &amp; Play the Colour-Naming Game
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div id="ex5-cards" class="space-y-2.5"></div>
+
+            <div class="p-4 rounded-xl bg-slate-900/85 border border-pink-500/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-pink-300">Stroop Colour Challenge</h3>
+                <button onclick="document.getElementById('stroopAns').classList.toggle('hidden')"
+                  class="px-2.5 py-1 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 text-pink-200 text-xs font-semibold border border-pink-400/40">
+                  Show Ink Colours
+                </button>
+              </div>
+              <p class="text-xs text-slate-400">Say the <strong>INK COLOUR</strong> aloud fast (don't read the word!):</p>
+              <div class="grid grid-cols-2 gap-2 text-center font-extrabold text-lg bg-slate-950/70 p-3 rounded-xl">
+                <span class="text-emerald-400">YELLOW</span>
+                <span class="text-rose-400">BLUE</span>
+                <span class="text-amber-400">GREEN</span>
+                <span class="text-sky-400">PINK</span>
+              </div>
+              <p id="stroopAns" class="hidden text-xs text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+                Ink colours in order: <strong>Green, Red, Yellow, Blue!</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Learn & Do: Verbs, A-Z & Compound Words (Lecture) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn &amp; Do
+            </span>
+            <span class="text-xs text-slate-400">Verbs, A–Z Order &amp; Compound Words</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Action Words (Verbs), Alphabet Order &amp; Compound Words
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">1. Action Words (Verbs)</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Words that show an action: <em>run, jump, draw, share, swim, read, clap, sing</em>.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">2. A–Z Alliteration &amp; Order</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Arrange words in A-to-Z alphabetical order by their first letter: <strong>A</strong>pple, <strong>B</strong>lue, <strong>C</strong>rayon, <strong>D</strong>uck.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">3. Compound Words</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Join two small words to make one new word:</p>
+              <ul class="text-xs text-emerald-200 space-y-1">
+                <li>• sun + flower = <strong>sunflower</strong></li>
+                <li>• rain + bow = <strong>rainbow</strong></li>
+                <li>• butter + fly = <strong>butterfly</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Verbs Grid, Alphabet Order & Compounds (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Verbs Grid, A–Z &amp; Compounds
+            </span>
+            <span class="text-xs text-slate-400">Let us Learn &amp; Do</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Action Words Grid, Alphabet Order &amp; Compound Words
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/85 border border-sky-500/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300">Action Words Grid Search</h3>
+                <button onclick="highlightVerbWords()" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-xs font-semibold border border-sky-400/40">
+                  Highlight Verbs
+                </button>
+              </div>
+              <p class="text-xs text-slate-400">Find 4 verbs: <strong>DRAW</strong>, <strong>SHARE</strong>, <strong>JUMP</strong>, <strong>SING</strong>.</p>
+              <div id="wordGrid" class="grid grid-cols-6 gap-1.5 font-mono text-xs sm:text-sm text-center"></div>
+              <p id="wordGridStatus" class="text-xs text-emerald-300 hidden">Found: DRAW (Row 1), SHARE (Row 2), JUMP (Row 3), SING (Row 4)!</p>
+            </div>
+
+            <div id="ex7-cards" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Chapter 1
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-pink-500/10 border-l-4 border-pink-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "You have some crayons, and I have some too. If we share all our colours, we can draw a rainbow for both of us!"
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 11;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 3, 5, 7, 8, 9, 10, 11
+    const exerciseSlides = new Set([3, 5, 7, 8, 9, 10, 11]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 3 English, Chapter 1, Colours! In our picture story, animal friends help each other cross a stream using stepping stones and teamwork. Let us also learn the names of animal young ones: a duck has a duckling, a frog has a tadpole, a dog has a puppy, and a cat has a kitten!",
+      2: "Now let us enjoy the poem on Sharing Crayons! When friends share red, yellow, blue, and green crayons, everyone can draw a bright rainbow. Also play with colour name anagrams—for example, D-E-R becomes RED, and U-L-B-E becomes BLUE!",
+      4: "In Let us Speak, practise consonant blends g-r as in green, c-r as in crayon, d-r as in draw, and p-r as in pretty! Then try the fun Stroop Colour-Naming Game: say the ink colour of each word aloud, not what the word spells!",
+      6: "Finally, in Let us Learn and Do, spot action words or verbs like draw, share, jump, and sing. Arrange words in A-to-Z alphabetical order, and join two small words to form compound words like sunflower, rainbow, and butterfly!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, poem, blend, and grammar lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-pink-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 text-pink-200 text-xs font-semibold border border-pink-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 3: Let us Think
+    makeCards("ex3-cards", [
+      { q: "Match young ones: (a) Duck, (b) Frog, (c) Cow.", a: "(a) Duckling, (b) Tadpole, (c) Calf." },
+      { q: "Why should we share crayons and toys with friends?", a: "Sharing helps everyone join in, builds kindness, and makes drawing and playing more fun." },
+      { q: "Solve colour anagrams: (a) WLOLEY, (b) NEGROA.", a: "(a) YELLOW, (b) ORANGE." },
+      { q: "Drawing Prompt: What colourful things can you draw using shared crayons?", a: "A rainbow, flowers, butterflies, kites, and a sunny park!" }
+    ]);
+
+    // Slide 5: Blends Check
+    makeCards("ex5-cards", [
+      { q: "Give two words each starting with gr- and cr-.", a: "gr-: green, grass / grapes; cr-: crayon, crow / crab." },
+      { q: "Give two words each starting with dr- and pr-.", a: "dr-: draw, drum / dress; pr-: pretty, prize / proud." },
+      { q: "Make one sentence using a 'gr-' word.", a: "The green frog hopped onto the grass." }
+    ]);
+
+    // Slide 7: Verbs Grid + Alphabetical Order + Compounds
+    const gridRows = [
+      ["D","R","A","W","X","P"],
+      ["S","H","A","R","E","Q"],
+      ["J","U","M","P","Z","M"],
+      ["S","I","N","G","K","L"]
+    ];
+    const wordPositions = new Set([
+      "0-0","0-1","0-2","0-3",
+      "1-0","1-1","1-2","1-3","1-4",
+      "2-0","2-1","2-2","2-3",
+      "3-0","3-1","3-2","3-3"
+    ]);
+    function renderWordGrid(highlight = false) {
+      const wg = document.getElementById("wordGrid");
+      wg.innerHTML = gridRows.map((row, r) =>
+        row.map((ch, c) => {
+          const hit = highlight && wordPositions.has(`${r}-${c}`);
+          return `<div class="py-1.5 rounded-md border ${hit ? 'bg-emerald-500/30 border-emerald-400 text-emerald-200 font-bold' : 'bg-slate-800/80 border-slate-700 text-slate-300'}">${ch}</div>`;
+        }).join("")
+      ).join("");
+    }
+    renderWordGrid(false);
+    function highlightVerbWords() {
+      renderWordGrid(true);
+      document.getElementById("wordGridStatus").classList.remove("hidden");
+    }
+
+    makeCards("ex7-cards", [
+      { q: "Arrange in A–Z alphabetical order: Yellow, Blue, Red, Green.", a: "Blue, Green, Red, Yellow (B → G → R → Y)." },
+      { q: "Form compound words: (a) rain + bow, (b) foot + ball, (c) sun + light.", a: "(a) rainbow, (b) football, (c) sunlight." },
+      { q: "Spot the verb in: 'The little duckling swims in the pond.'", a: "swims (action word)." }
+    ]);
+
+    // Slide 8: 10-MCQ Quiz
+    const quizData = [
+      { q: "What is the young one of a frog called?", opts: ["Puppy", "Tadpole", "Duckling", "Calf"], ans: 1 },
+      { q: "What is the young one of a goat called?", opts: ["Kid", "Kitten", "Chick", "Cub"], ans: 0 },
+      { q: "Unscramble the colour anagram 'NEERG':", opts: ["ORANGE", "GREEN", "GREY", "PINK"], ans: 1 },
+      { q: "Which word starts with the 'cr-' blend?", opts: ["grass", "crayon", "drum", "prize"], ans: 1 },
+      { q: "Which word starts with the 'dr-' blend?", opts: ["pretty", "grapes", "draw", "crow"], ans: 2 },
+      { q: "Which of these is an Action Word (Verb)?", opts: ["crayon", "rainbow", "jump", "flower"], ans: 2 },
+      { q: "Which word comes FIRST in A–Z alphabetical order?", opts: ["Pink", "Blue", "Red", "Yellow"], ans: 1 },
+      { q: "Join 'sun' + 'flower' to make a compound word:", opts: ["flowersun", "sunflower", "sunny", "flowerpot"], ans: 1 },
+      { q: "Join 'butter' + 'fly' to make a compound word:", opts: ["flybutter", "buttercup", "butterfly", "butterflies"], ans: 2 },
+      { q: "In the Stroop Colour Game, if 'RED' is printed in GREEN ink, you say:", opts: ["Red", "Green", "Blue", "Yellow"], ans: 1 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 9: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "What do the two friends have?", a: "They each have some crayons." },
+      { q: "What can they draw if they share their colours?", a: "A rainbow for both of them." },
+      { q: "Pick out a compound word from the extract.", a: "rainbow (rain + bow)." },
+      { q: "Pick out two action words (verbs) from the extract.", a: "share, draw." }
+    ]);
+
+    // Slide 10: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): 'Rainbow' is a compound word. | Reason (R): It is formed by joining two meaningful words, 'rain' and 'bow'.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): In A–Z order, 'Yellow' comes before 'Blue'. | Reason (R): In the English alphabet, 'B' comes before 'Y'.",
+        a: "(A) is false, but (R) is true. 'Blue' comes before 'Yellow'."
+      },
+      {
+        q: "Assertion (A): Helping friends cross a stream and sharing crayons show kindness. | Reason (R): Working and sharing together makes everyone happy.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 11: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Write the young ones of: (a) Duck, (b) Frog, (c) Cat, (d) Cow, (e) Dog, (f) Lion.",
+        a: "(a) Duckling, (b) Tadpole, (c) Kitten, (d) Calf, (e) Puppy, (f) Cub."
+      },
+      {
+        q: "[3 Marks] What are Compound Words? Give three examples by splitting them.",
+        a: "Compound words are formed by joining two smaller words together to make a new word. Examples: (1) sun + flower = sunflower, (2) rain + bow = rainbow, (3) foot + ball = football."
+      },
+      {
+        q: "[5 Marks] Write one sentence each using the consonant blends gr-, cr-, dr-, pr-, and arrange 'Green, Crayon, Draw, Pretty' in alphabetical order.",
+        a: "Sentences: (1) Green: The green frog hopped on a leaf. (2) Crayon: I coloured the sun with a yellow crayon. (3) Draw: Let us draw a big rainbow. (4) Pretty: That is a pretty butterfly. Alphabetical order: Crayon, Draw, Green, Pretty."
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-pink-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

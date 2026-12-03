@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 4 English - Unit 6: Louis Braille</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes dotGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .dot-glow { animation: dotGlow 2.2s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 4 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Unit 6: Louis Braille
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 12
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400 transition-all duration-300" style="width: 8.33%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Louis Braille & Braille Dots (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Reading &amp; Vocabulary
+            </span>
+            <span class="text-xs text-slate-400">Unit 6 — Biography &amp; Braille Alphabet</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Louis Braille: Lighting Up the World by Touch
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Born in France, <strong class="text-indigo-300">Louis Braille</strong> lost his eyesight as a young boy, yet his determination never faded. At just fifteen, he invented the <strong class="text-amber-300">6-dot Braille system</strong>—raised dots on paper that people with blindness read with their fingertips!
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-indigo-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">Key Vocabulary</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Tactile:</strong> felt by touching with fingers</li>
+                    <li>• <strong>Braille:</strong> raised-dot reading &amp; writing system</li>
+                    <li>• <strong>White Cane:</strong> walking stick guiding blind people safely</li>
+                    <li>• <strong>Determination:</strong> firm willpower to succeed</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">6-Dot Cell</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Every Braille letter is made from combinations of <strong>6 raised dots</strong> arranged in 2 columns of 3 dots each!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-indigo-500/15 via-slate-900 to-sky-500/15 border border-indigo-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <rect x="42" y="24" width="116" height="148" rx="16" fill="#0f172a" stroke="#818cf8" stroke-width="3" />
+                  <!-- 6-dot Braille cell -->
+                  <circle cx="78" cy="58" r="11" fill="#fbbf24" class="dot-glow" />
+                  <circle cx="122" cy="58" r="11" fill="#334155" stroke="#64748b" stroke-width="2" />
+                  <circle cx="78" cy="98" r="11" fill="#fbbf24" class="dot-glow" />
+                  <circle cx="122" cy="98" r="11" fill="#334155" stroke="#64748b" stroke-width="2" />
+                  <circle cx="78" cy="138" r="11" fill="#334155" stroke="#64748b" stroke-width="2" />
+                  <circle cx="122" cy="138" r="11" fill="#334155" stroke="#64748b" stroke-width="2" />
+                  <text x="100" y="190" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="bold">Dots 1 &amp; 2 = Letter 'B'</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Braille & White Canes (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">White Canes &amp; Living Without Light</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Louis Braille &amp; White Canes Check
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Tactile Touch & spl- Phonics (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Speak &amp; Listen
+            </span>
+            <span class="text-xs text-slate-400">Tactile Touch &amp; spl- Consonant Cluster</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Tactile Object Description &amp; 'spl-' Words
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-sky-300">Tactile Identification (Let us Speak)</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Close your eyes and feel an object in a bag! Describe it orally using <strong>texture, shape, size, and hardness</strong>:</p>
+              <ul class="text-xs sm:text-sm text-slate-200 space-y-1 bg-slate-800/70 p-3 rounded-lg">
+                <li>• <em>"It is smooth, round, and hard — it is a marble!"</em></li>
+                <li>• <em>"It is soft, flat, and rectangular — it is an eraser!"</em></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-amber-300">Phonics: Consonant Cluster 'spl-'</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Blend <strong>s + p + l</strong> smoothly at the start of words:</p>
+              <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+                <div class="p-2 rounded-lg bg-slate-800/80"><strong class="text-amber-300">spl</strong>ash</div>
+                <div class="p-2 rounded-lg bg-slate-800/80"><strong class="text-amber-300">spl</strong>it</div>
+                <div class="p-2 rounded-lg bg-slate-800/80"><strong class="text-amber-300">spl</strong>endid</div>
+                <div class="p-2 rounded-lg bg-slate-800/80"><strong class="text-amber-300">spl</strong>inter</div>
+                <div class="p-2 rounded-lg bg-slate-800/80"><strong class="text-amber-300">spl</strong>utter</div>
+                <div class="p-2 rounded-lg bg-slate-800/80"><strong class="text-amber-300">spl</strong>endour</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Write: Braille Name & Eye Safety (Lecture) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Write
+            </span>
+            <span class="text-xs text-slate-400">Braille Alphabet &amp; Eye Safety</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Writing in Braille &amp; Eye Safety Precautions
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-indigo-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-indigo-300">Writing Words &amp; Your Name in Braille</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Look at the Braille chart (A = dot 1, B = dots 1-2, C = dots 1-4, D = dots 1-4-5, E = dots 1-5). You can spell your own name or short words like <strong>CAT</strong> and <strong>SUN</strong> using dot patterns!</p>
+              <div class="p-2.5 rounded-lg bg-slate-800/80 text-xs text-indigo-200 font-mono">
+                A: ⠁ • B: ⠃ • C: ⠉ • D: ⠙ • E: ⠑ • L: ⠇ • S: ⠎
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-rose-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-rose-300">Eye Safety &amp; Firecracker Precautions</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• Never rub eyes with dirty hands; wash gently with clean water.</li>
+                <li>• Read in bright light; keep screens at a safe distance.</li>
+                <li>• <strong>Firecrackers:</strong> Never light crackers without an adult; wear protective glasses, keep water nearby, and never hold lit crackers in your hand!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Past Continuous (was/were + -ing) (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Write (Grammar)
+            </span>
+            <span class="text-xs text-slate-400">Past Continuous Tense &amp; Picture Story</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Past Continuous Tense (was / were + -ing)
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-sky-300">Converting Present → Past Continuous</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• <strong>is / am + -ing</strong> changes to <strong>was + -ing</strong> (I, he, she, it, singular).</li>
+                <li>• <strong>are + -ing</strong> changes to <strong>were + -ing</strong> (we, you, they, plural).</li>
+              </ul>
+              <div class="p-3 rounded-lg bg-slate-800/80 text-xs text-emerald-200 space-y-1">
+                <div>Present: Louis <em>is reading</em>. → Past: Louis <strong>was reading</strong>.</div>
+                <div>Present: Kids <em>are playing</em>. → Past: Kids <strong>were playing</strong>.</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-amber-300">Picture Story Completion</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                When completing a story from pictures, look at what each character was doing at that moment in the past: <em>"It was raining. Meera <strong>was holding</strong> an umbrella, and two puppies <strong>were splashing</strong> in a puddle."</em>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Grammar, spl- & Braille Lab (Exercise) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Phonics, Braille &amp; Past Continuous
+            </span>
+            <span class="text-xs text-slate-400">Interactive Practice</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: 'spl-' Words, Braille &amp; was/were + -ing
+          </h2>
+
+          <div id="ex6-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Do & Explore: Tactile Shapes & Support (Lecture) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Do &amp; Explore
+            </span>
+            <span class="text-xs text-slate-400">Empathy, Inclusion &amp; Local Centres</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Tactile Shapes, Supporting Classmates &amp; Resource Centres
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">1. Tactile Shape Activity</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Glue thick thread or matchsticks along cardboard outlines of a circle, triangle, and star so anyone can trace and recognise shapes by touch!</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">2. Supporting Low Vision</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                <li>• Keep classroom walkways clear of bags.</li>
+                <li>• Read board notes aloud clearly.</li>
+                <li>• Offer your elbow gently when guiding—never pull!</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">3. Local Resource Centres</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Find local blind schools, Braille libraries, or NGOs (like the National Association for the Blind) that provide Braille books, talking software, and white canes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Self-Assessment 1 & Support Check (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Self Assessment 1 &amp; Support
+            </span>
+            <span class="text-xs text-slate-400">Learner Self-Reflection</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Self-Assessment 1 Checklist &amp; Inclusion Check
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Tick What You Can Do Confidently</h3>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can narrate Louis Braille's story in my own words.</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can pronounce 'spl-' words like splash and splendid.</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can convert Present Continuous to Past Continuous (was/were + -ing).</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I know how to support classmates with low vision kindly.</label>
+            </div>
+
+            <div id="ex8-cards" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Unit 6
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-indigo-500/10 border-l-4 border-indigo-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "Louis Braille worked patiently day and night. Using just six raised dots in different patterns, he created a simple code that opened the world of books to millions of people."
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="12">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 12;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 6, 8, 9, 10, 11, 12
+    const exerciseSlides = new Set([2, 6, 8, 9, 10, 11, 12]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 4 English, Unit 6, Louis Braille! Born in France, Louis Braille lost his eyesight as a child, yet he invented the six-dot Braille system at just fifteen years old. Raised dots allow people with blindness to read and write by touch, and white canes help them walk safely and independently!",
+      3: "Now let us practise tactile identification and s-p-l consonant cluster phonics! When you feel an object with your eyes closed, describe its shape, size, and texture—smooth, rough, soft, or hard. In phonics, blend s-p-l smoothly in words like splash, split, splendid, splinter, and splutter!",
+      4: "In Let us Write, we learn to write our own name and short words using the Braille alphabet dots. We also learn important eye safety and firecracker precautions: never rub eyes with dirty hands, always light crackers only with an adult present, and wear protective glasses!",
+      5: "Next, let us learn Past Continuous Tense using was or were plus verb-i-n-g! When converting Present Continuous to Past Continuous, change is or am to was, and change are to were. For example, Louis is reading becomes Louis was reading, and children are playing becomes children were playing!",
+      7: "Finally, in Let us Do and Explore, we create tactile shapes with thread on cardboard, learn how to support classmates with low vision by keeping walkways clear and reading board notes aloud, and discover local resource centres that provide Braille books and white canes!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all biography, phonics, grammar, and inclusion lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-indigo-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 text-xs font-semibold border border-indigo-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "How many raised dots form a single Braille cell?", a: "Six raised dots arranged in two columns of three dots." },
+      { q: "How does a white cane help a person with blindness?", a: "It helps them sense obstacles, steps, and curbs ahead so they can walk safely." },
+      { q: "What qualities helped Louis Braille succeed?", a: "Patience, curiosity, hard work, and strong determination." },
+      { q: "Discussion: How do people with blindness read books today?", a: "Through Braille books, audiobooks, and screen-reading software." }
+    ]);
+
+    // Slide 6: Grammar, spl- & Braille Lab
+    makeCards("ex6-cards", [
+      { q: "Fill in with a 'spl-' word: 'Raindrops ______ into the puddle.'", a: "splash (or splashed)" },
+      { q: "Fill in with a 'spl-' word: 'The rainbow looked ______ in the sky.'", a: "splendid" },
+      { q: "Convert to Past Continuous: 'Aarav is writing his name in Braille.'", a: "Aarav was writing his name in Braille." },
+      { q: "Convert to Past Continuous: 'The students are listening to the story.'", a: "The students were listening to the story." },
+      { q: "Picture Story Completion: 'Yesterday at 5 p.m., birds ______ (fly) home and kids ______ (cycle).'", a: "were flying; were cycling" },
+      { q: "Name two firecracker safety rules for protecting your eyes.", a: "Never light crackers without an adult, and stand at a safe distance wearing protective glasses." }
+    ]);
+
+    // Slide 8: Support & Resource Centre Q&A
+    makeCards("ex8-cards", [
+      { q: "How can you help a classmate with low vision in the classroom?", a: "Keep aisles free of school bags, read board text aloud, and offer your elbow gently if they need guiding." },
+      { q: "Name one way to make shapes easy to feel by touch.", a: "Glue thick yarn or thread onto cardboard shape outlines." },
+      { q: "What help do Braille resource centres provide?", a: "Braille books, white canes, audio lessons, and mobility training." }
+    ]);
+
+    // Slide 9: 10-MCQ Quiz
+    const quizData = [
+      { q: "Which country was Louis Braille born in?", opts: ["India", "France", "Japan", "Egypt"], ans: 1 },
+      { q: "How many dots are in a standard Braille cell?", opts: ["4", "6", "8", "10"], ans: 1 },
+      { q: "Which sense do readers use to read Braille?", opts: ["Sight", "Touch", "Taste", "Smell"], ans: 1 },
+      { q: "What does a white cane help a blind person detect?", opts: ["Colours", "Obstacles & steps", "Radio signals", "Book titles"], ans: 1 },
+      { q: "Which word starts with the 'spl-' consonant cluster?", opts: ["spark", "splash", "spring", "stand"], ans: 1 },
+      { q: "Choose Past Continuous: 'She ______ a tactile map yesterday.'", opts: ["is making", "was making", "were making", "makes"], ans: 1 },
+      { q: "Choose Past Continuous: 'The boys ______ in the garden.'", opts: ["was running", "were running", "is running", "runs"], ans: 1 },
+      { q: "Which is a safe habit during festivals with firecrackers?", opts: ["Hold lit crackers", "Wear eye protection with an adult", "Lean over crackers", "Rub eyes with soot"], ans: 1 },
+      { q: "How should you guide a person with low vision?", opts: ["Pull their bag", "Offer your elbow gently", "Push from behind", "Shout from afar"], ans: 1 },
+      { q: "What does 'tactile' mean?", opts: ["Related to touch", "Related to sound", "Related to light", "Related to speed"], ans: 0 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 10: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "How did Louis Braille work on his invention?", a: "He worked patiently day and night." },
+      { q: "How many raised dots did his code use?", a: "Six raised dots in different patterns." },
+      { q: "Whom did his code help?", a: "Millions of people with blindness, opening the world of books to them." },
+      { q: "Pick out an Adverb of Manner from the extract.", a: "patiently" }
+    ]);
+
+    // Slide 11: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): Louis Braille's 6-dot system changed the lives of blind readers. | Reason (R): Raised dots can be read easily by moving fingertips across paper.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): 'They was reading Braille' is correct Past Continuous Tense. | Reason (R): Plural subjects like 'they' take 'were + -ing'.",
+        a: "(A) is false, but (R) is true. The correct sentence is 'They were reading Braille'."
+      },
+      {
+        q: "Assertion (A): Keeping school aisles free of bags helps classmates with low vision. | Reason (R): Clear pathways prevent tripping and injuries.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 12: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] How did Louis Braille invent the Braille script and why is it special?",
+        a: "After losing his eyesight in childhood, Louis Braille worked patiently and, at age 15, created a 6-dot raised pattern system. It is special because people with blindness can read and write any word using their sense of touch."
+      },
+      {
+        q: "[3 Marks] State three eye safety and firecracker precautions every child should follow.",
+        a: "(1) Never rub eyes with dirty hands; rinse gently with clean water. (2) Always read in good light. (3) Never light firecrackers without an adult, keep water nearby, and wear protective glasses."
+      },
+      {
+        q: "[5 Marks] Explain Past Continuous Tense with rules and convert 4 Present Continuous sentences into Past Continuous.",
+        a: "Past Continuous Tense (was/were + verb + -ing) shows an action that was going on in the past. Use 'was' with singular subjects (I, he, she, it) and 'were' with plural subjects (we, you, they). Conversions: (1) She is drawing → She was drawing. (2) I am reading → I was reading. (3) They are walking → They were walking. (4) We are helping → We were helping."
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-indigo-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 4 English - Unit 7: Talents and Games</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.65; transform: scale(0.97); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .pulse-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 4 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Unit 7: Talents and Games
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 11
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 via-rose-400 to-emerald-400 transition-all duration-300" style="width: 9.09%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Talents, Alliteration & Arts (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Unit 7 — Alliteration, Games, Music &amp; Dance</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Celebrating Every Child's Unique Talent
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Every student shines in a special way—playing outdoor <strong class="text-emerald-300">games</strong>, learning <strong class="text-amber-300">musical instruments</strong>, or performing <strong class="text-sky-300">regional dances</strong>! We can also celebrate our strengths using <strong class="text-white">name-based alliteration</strong>, where a positive quality starts with the same sound as your name.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Alliterative Qualities</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>A</strong>ctive <strong>A</strong>arav</li>
+                    <li>• <strong>K</strong>ind <strong>K</strong>avya</li>
+                    <li>• <strong>C</strong>heerful <strong>C</strong>hinna</li>
+                    <li>• <strong>B</strong>rave <strong>B</strong>harat</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Music &amp; Regional Dance</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Instruments: <em>Tabla, Flute, Sitar, Guitar</em>. Regional Dances: <em>Bhangra (Punjab), Garba (Gujarat), Bharatanatyam (Tamil Nadu), Bihu (Assam)</em>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-amber-500/15 via-slate-900 to-rose-500/15 border border-amber-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <circle cx="100" cy="100" r="80" fill="rgba(251,191,36,0.08)" stroke="rgba(251,191,36,0.3)" stroke-width="2" />
+                  <!-- Trophy / Star -->
+                  <polygon points="100,32 115,72 158,72 123,97 136,138 100,113 64,138 77,97 42,72 85,72" fill="#f59e0b" stroke="#fde68a" stroke-width="3" class="pulse-glow" />
+                  <!-- Musical Note -->
+                  <circle cx="152" cy="144" r="8" fill="#38bdf8" />
+                  <line x1="159" y1="144" x2="159" y2="114" stroke="#38bdf8" stroke-width="3" />
+                  <line x1="159" y1="114" x2="173" y2="118" stroke="#38bdf8" stroke-width="3" />
+                  <!-- Ball -->
+                  <circle cx="48" cy="144" r="12" fill="#10b981" stroke="#a7f3d0" stroke-width="2" />
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-amber-200/90 tracking-wide">
+                  Sports • Music • Dance
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Talents, Games & Arts (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Alliteration, Comprehension &amp; Arts</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Alliteration, Games &amp; Regional Arts Check
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Adjectives: Describing Words (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn
+            </span>
+            <span class="text-xs text-slate-400">Adjectives (Describing Words)</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Adjectives: Adding Colour &amp; Detail to Nouns
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">What Are Adjectives?</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Words that describe a <strong>noun</strong> (person, place, animal, or thing) by telling its quality, colour, size, shape, or number.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">Matching Nouns + Adjectives</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                <li>• <strong>melodious</strong> flute</li>
+                <li>• <strong>colourful</strong> costume</li>
+                <li>• <strong>crispy</strong> vegetable</li>
+                <li>• <strong>courageous</strong> athlete</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">In Sentences</h3>
+              <ul class="text-xs sm:text-sm text-slate-200 space-y-1 bg-slate-800/70 p-2.5 rounded-lg">
+                <li>• She played a <strong>sweet</strong> tune.</li>
+                <li>• We ate <strong>fresh</strong> fruit salad.</li>
+                <li>• He wore a <strong>bright</strong> jersey.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: No-Fire Dish & Double Letters (Lecture) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Do &amp; Write
+            </span>
+            <span class="text-xs text-slate-400">Fireless Dish, Double-Letter Words &amp; Rhymes</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Cooking Without Fire, Double Letters &amp; Rhymes
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-emerald-300">Preparing a Dish Without Fire</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Make a healthy <strong>Sprout Salad</strong> or <strong>Fruit Chaat</strong> safely in class without a stove:</p>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>1. Wash and chop cucumber, tomato, and apple.</li>
+                <li>2. Mix with boiled sprouts or sweet corn in a bowl.</li>
+                <li>3. Add a pinch of salt, pepper, and lemon juice!</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-amber-300">Double-Letter Kitchen Words &amp; Rhymes</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Spot the repeated letters in kitchen items:</p>
+              <div class="grid grid-cols-3 gap-2 text-xs text-center">
+                <div class="p-2 rounded-lg bg-slate-800/80">sp<strong class="text-amber-300">oo</strong>n</div>
+                <div class="p-2 rounded-lg bg-slate-800/80">bu<strong class="text-amber-300">tt</strong>er</div>
+                <div class="p-2 rounded-lg bg-slate-800/80">ke<strong class="text-amber-300">tt</strong>le</div>
+                <div class="p-2 rounded-lg bg-slate-800/80">pe<strong class="text-amber-300">pp</strong>er</div>
+                <div class="p-2 rounded-lg bg-slate-800/80">a<strong class="text-amber-300">pp</strong>le</div>
+                <div class="p-2 rounded-lg bg-slate-800/80">ca<strong class="text-amber-300">rr</strong>ot</div>
+              </div>
+              <p class="text-xs text-slate-400">Also match poem rhymes (e.g., <em>play — day, sing — ring</em>) and word meanings!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Adjectives, Double Letters & Rhymes Lab (Exercise) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Grammar, Double Letters &amp; Meanings
+            </span>
+            <span class="text-xs text-slate-400">Interactive Practice</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Adjectives, Double-Letter Clues &amp; Vocabulary Lab
+          </h2>
+
+          <div id="ex5-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Explore: Paralympic Games (Lecture) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Explore
+            </span>
+            <span class="text-xs text-slate-400">The Paralympic Games</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            The Paralympic Games: Courage &amp; Determination
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">What Are the Paralympics?</h3>
+              <p class="text-xs sm:text-sm text-slate-300">An international multi-sport event held right after the Olympics for athletes with physical, visual, or intellectual disabilities.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">Popular Paralympic Sports</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                <li>• Wheelchair Basketball &amp; Tennis</li>
+                <li>• Para-Athletics (Running &amp; Javelin)</li>
+                <li>• Para-Swimming &amp; Para-Badminton</li>
+                <li>• Blind Football &amp; Para-Archery</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">Inspiring Message</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Indian champions like <strong>Avani Lekhara</strong>, <strong>Sumit Antil</strong>, and <strong>Devendra Jhajharia</strong> prove that willpower conquers every barrier!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: No-Fire Dish & Paralympics Check (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Fireless Dish &amp; Paralympics
+            </span>
+            <span class="text-xs text-slate-400">Let us Do &amp; Explore Check</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            No-Fire Cooking &amp; Paralympic Games Check
+          </h2>
+
+          <div id="ex7-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Unit 7
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-amber-500/10 border-l-4 border-amber-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "In our lively classroom, Priya plays the melodious flute, Kabir taps the round tabla, and everyone cheers happily during the colourful regional dance!"
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 11;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 5, 7, 8, 9, 10, 11
+    const exerciseSlides = new Set([2, 5, 7, 8, 9, 10, 11]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 4 English, Unit 7, Talents and Games! Every child has unique gifts—outdoor games, musical instruments like tabla and flute, or regional dances like Bhangra, Garba, and Bharatanatyam. Try naming a positive quality starting with the same sound as your name, like Active Aarav or Kind Kavya!",
+      3: "Now let us learn Adjectives, also called describing words! Adjectives describe nouns by telling their colour, size, shape, quality, or number—such as a melodious flute, a colourful costume, or a fresh salad. Adding adjectives makes our sentences vivid and lively!",
+      4: "In Let us Do and Write, we prepare a healthy dish without fire, like sprout salad or fruit chaat, safely in class. We also spot double-letter kitchen words like spoon, butter, kettle, pepper, apple, and carrot, match rhyming words from the poem, and learn new word meanings!",
+      6: "Finally, in Let us Explore, let us learn about the Paralympic Games—an inspiring global sports festival for athletes with physical or visual disabilities. Champions like Avani Lekhara and Sumit Antil show us that courage and practice can overcome any obstacle!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, grammar, cooking, and exploration lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-amber-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-semibold border border-amber-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "Create a name-based alliterative quality for 'Rohan' and 'Meera'.", a: "Respectful Rohan; Musical / Merry Meera." },
+      { q: "Name two musical instruments and two regional dances of India.", a: "Instruments: Tabla, Flute. Regional Dances: Bhangra (Punjab), Garba (Gujarat) or Bharatanatyam." },
+      { q: "Why are outdoor games and creative arts both important?", a: "Games keep our body fit and teach teamwork, while music and dance express joy and culture." },
+      { q: "What is your favourite game or talent, and why?", a: "Open response: e.g., 'I love playing badminton because it builds speed and focus.'" }
+    ]);
+
+    // Slide 5: Adjectives, Double Letters & Vocabulary Lab
+    makeCards("ex5-cards", [
+      { q: "Fill in with a suitable adjective: 'She drank ______ lemon juice.'", a: "fresh / cool / tangy" },
+      { q: "Add an adjective to each noun: (a) ______ drum, (b) ______ dancer.", a: "(a) loud / round drum, (b) graceful / joyful dancer." },
+      { q: "Guess the double-letter kitchen word: 'Used to eat soup or stir tea (5 letters, oo).'", a: "spoon" },
+      { q: "Guess the double-letter kitchen word: 'A black spice that makes food tangy/spicy (6 letters, pp).'", a: "pepper" },
+      { q: "Give a rhyming word for 'sing' and 'beat'.", a: "sing — ring / wing; beat — feet / sweet." },
+      { q: "Match meaning: 'melodious' means...", a: "Pleasant-sounding and sweet to hear." }
+    ]);
+
+    // Slide 7: No-Fire Dish & Paralympics Check
+    makeCards("ex7-cards", [
+      { q: "Name two dishes you can prepare in class without fire.", a: "Fruit chaat / Sprout salad / Veg sandwich / Lemonade." },
+      { q: "Who participates in the Paralympic Games?", a: "Athletes with physical, visual, or intellectual disabilities from around the world." },
+      { q: "Name two sports played at the Paralympics.", a: "Wheelchair Basketball, Para-Athletics, Para-Badminton, Blind Football." },
+      { q: "What value do Paralympic athletes teach us?", a: "Determination, courage, and never giving up." }
+    ]);
+
+    // Slide 8: 10-MCQ Quiz
+    const quizData = [
+      { q: "Which pair is an example of name-based alliteration?", opts: ["Happy Rohan", "Brave Bharat", "Kind Amit", "Tall Meera"], ans: 1 },
+      { q: "Which of these is a traditional Indian musical instrument?", opts: ["Tabla", "Cricket bat", "Whistle", "Skipping rope"], ans: 0 },
+      { q: "Garba is a famous regional dance of which state?", opts: ["Punjab", "Gujarat", "Assam", "Kerala"], ans: 1 },
+      { q: "What do Adjectives describe?", opts: ["Verbs", "Nouns", "Punctuation", "Prepositions"], ans: 1 },
+      { q: "Choose the adjective in: 'He wore a bright jersey.'", opts: ["He", "wore", "bright", "jersey"], ans: 2 },
+      { q: "Which dish can be prepared WITHOUT fire?", opts: ["Sprout salad", "Fried puri", "Boiled rice", "Roasted roti"], ans: 0 },
+      { q: "Which kitchen item has double letters?", opts: ["fork", "plate", "kettle", "knife"], ans: 2 },
+      { q: "Spot the double-letter fruit:", opts: ["mango", "apple", "pear", "plum"], ans: 1 },
+      { q: "When are the Paralympic Games held?", opts: ["Right after the Olympics", "Only in winter", "Every 10 years", "Once in a century"], ans: 0 },
+      { q: "Which Indian para-athlete is famous for shooting gold medals?", opts: ["Avani Lekhara", "Virat Kohli", "P.V. Sindhu", "Neeraj Chopra"], ans: 0 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 9: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "Which musical instrument does Priya play?", a: "The melodious flute." },
+      { q: "Who taps the round tabla?", a: "Kabir." },
+      { q: "Pick out three adjectives from the extract.", a: "lively, melodious, round, colourful, regional (any three)." },
+      { q: "Pick out an adverb of manner from the extract.", a: "happily" }
+    ]);
+
+    // Slide 10: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): 'Cheerful Chinna' is an example of alliteration. | Reason (R): Both words start with the same 'ch' sound.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): Adjectives describe actions like 'quickly'. | Reason (R): Words that describe nouns (e.g., sweet, tall, blue) are adjectives.",
+        a: "(A) is false, but (R) is true. Adverbs describe actions, while adjectives describe nouns."
+      },
+      {
+        q: "Assertion (A): Preparing a sprout salad without fire is safe for a classroom activity. | Reason (R): No stove, gas, or open flame is required.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 11: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] What are Adjectives? Add suitable adjectives to: 'garden', 'flute', and 'dish'.",
+        a: "Adjectives are describing words that tell us more about nouns. Examples: a green/beautiful garden, a melodious/bamboo flute, a tasty/healthy dish."
+      },
+      {
+        q: "[3 Marks] Write three points about the Paralympic Games.",
+        a: "(1) The Paralympics are international games held after the Olympics for athletes with physical or visual disabilities. (2) Sports include wheelchair basketball, para-athletics, and para-badminton. (3) Indian athletes like Avani Lekhara and Sumit Antil have won gold medals."
+      },
+      {
+        q: "[5 Marks] Write the ingredients and 4 simple steps to prepare a No-Fire Fruit Chaat in class.",
+        a: "Ingredients: 1 apple, 1 banana, a handful of grapes, lemon juice, and a pinch of black salt. Steps: (1) Wash all fruits cleanly. (2) Cut the apple and banana into small cubes with an adult's or teacher's help. (3) Mix the fruits in a clean bowl and squeeze lemon juice over them. (4) Sprinkle a pinch of black salt, toss gently with a spoon, and serve fresh!"
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-amber-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

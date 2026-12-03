@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 3 English - Chapter 7: The Big Laddoo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes waveFlow {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(8px); }
+    }
+    .float-slow { animation: floatSlow 3.2s ease-in-out infinite; }
+    .wave-flow { animation: waveFlow 2.8s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 3 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Chapter 7: The Big Laddoo
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 11
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-sky-400 transition-all duration-300" style="width: 9.09%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Grain-to-Food & The Big Laddoo (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Picture Reading &amp; Poem
+            </span>
+            <span class="text-xs text-slate-400">Chapter 7 — Grain-to-Food &amp; The Big Laddoo</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                From Golden Fields to The Big Laddoo
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Every grain on our plate begins in sunny <strong class="text-emerald-300">fields</strong>: farmers sow seeds, water crops, harvest grain, and grind it into <strong class="text-amber-300">flour</strong> for rotis and sweets! Then enjoy the playful poem imagining a giant <strong class="text-orange-300">Big Laddoo</strong> splashing into a <strong class="text-sky-300">Big Sea</strong>!
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Grain-to-Food Steps</h3>
+                  <ol class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>1. Plough &amp; sow seeds in fields</li>
+                    <li>2. Water &amp; harvest golden crops</li>
+                    <li>3. Grind grain into fine flour</li>
+                    <li>4. Cook rotis, khichdi &amp; laddoos!</li>
+                  </ol>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Describing the Laddoo</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <strong>round, sweet, golden, soft, tasty</strong>—five describing words for a delicious laddoo!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-amber-500/15 via-slate-900 to-sky-500/15 border border-amber-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48">
+                  <!-- Big Laddoo -->
+                  <g class="float-slow">
+                    <circle cx="100" cy="86" r="42" fill="#f59e0b" stroke="#fde68a" stroke-width="3" />
+                    <circle cx="84" cy="74" r="4" fill="#fef3c7" opacity="0.8" />
+                    <circle cx="112" cy="70" r="3.5" fill="#b45309" opacity="0.6" />
+                    <circle cx="96" cy="98" r="4" fill="#fef3c7" opacity="0.8" />
+                    <circle cx="116" cy="96" r="3.5" fill="#b45309" opacity="0.6" />
+                  </g>
+                  <!-- Big Sea -->
+                  <path d="M18 152 Q58 140 100 152 T182 152" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" class="wave-flow" />
+                  <path d="M26 168 Q68 156 110 168 T176 168" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round" class="wave-flow" />
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-amber-200/90 tracking-wide">
+                  Big Laddoo &amp; Big Sea!
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Food Process & Round Sorting (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Eatable vs. Non-Eatable Round Objects</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Food Sequence, Round Sorting &amp; Prediction
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Sick Elephant, Blends (cl-, pl-, bl-) & Gender (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Speak &amp; Learn
+            </span>
+            <span class="text-xs text-slate-400">Elephant Food, Blends &amp; Animal Gender</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Sick Elephant Dialogue, Blends (cl-, pl-, bl-) &amp; Gender
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">1. Food for a Sick Elephant</h3>
+              <p class="text-xs sm:text-sm text-slate-300">A sick elephant needs soft, healthy food—like <strong>bananas, sugarcane, fresh leaves, and warm rice porridge</strong>—never junk food!</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">2. Blends: cl-, pl-, bl-</h3>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• <strong>cl-:</strong> <em>clap, cloud, clean, clock</em></li>
+                <li>• <strong>pl-:</strong> <em>plate, play, plant, plum</em></li>
+                <li>• <strong>bl-:</strong> <em>blue, blow, black, block</em></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">3. Animal Gender Pairs</h3>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• Bull ↔ <strong>Cow</strong></li>
+                <li>• Lion ↔ <strong>Lioness</strong></li>
+                <li>• Peacock ↔ <strong>Peahen</strong></li>
+                <li>• Cock ↔ <strong>Hen</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Blends, Gender & Laddoo Words Lab (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Blends, Gender &amp; Dialogue Lab
+            </span>
+            <span class="text-xs text-slate-400">Let us Speak &amp; Learn</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: cl-/pl-/bl- Blends, Animal Gender &amp; Elephant Care
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Harvest Festivals & Floating vs. Sinking (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn &amp; Explore
+            </span>
+            <span class="text-xs text-slate-400">Harvest Festivals &amp; Floating vs. Sinking</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Harvest Festivals Across India &amp; Float vs. Sink Science
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">Khichdi &amp; Harvest Festivals</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• <strong>Makar Sankranti / Khichdi:</strong> North India (sesame laddoos, khichdi, kite flying).</li>
+                <li>• <strong>Pongal:</strong> Tamil Nadu (sweet rice dish boiled in clay pots).</li>
+                <li>• <strong>Lohri:</strong> Punjab (bonfire, popcorn, peanuts &amp; gajak).</li>
+                <li>• <strong>Bihu:</strong> Assam (feasts, pitha sweets &amp; folk dance).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">Explore: Floating vs. Sinking in Water</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Drop objects gently into a bowl of water! Light/hollow things like a <strong>leaf, plastic spoon, cork, or paper boat</strong> <em>float</em> on top, while heavy/solid things like a <strong>stone, coin, or iron nail</strong> <em>sink</em> to the bottom!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Write: Favourite Festival & Sweets (Lecture) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Write
+            </span>
+            <span class="text-xs text-slate-400">Favourite Festival &amp; Traditional Sweets</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Writing About Your Favourite Festival &amp; Sweets
+          </h2>
+
+          <div class="p-5 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-3">
+            <p class="text-xs sm:text-sm text-slate-300">Include these 4 points when writing your festival paragraph:</p>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-200">
+              <div class="p-3 rounded-lg bg-slate-800/80">1. <strong>Festival Name &amp; Season:</strong> e.g., Pongal, Diwali, Eid, or Christmas.</div>
+              <div class="p-3 rounded-lg bg-slate-800/80">2. <strong>Special Sweets / Dishes:</strong> e.g., til laddoo, sweet pongal, kheer, or cake.</div>
+              <div class="p-3 rounded-lg bg-slate-800/80">3. <strong>Decorations &amp; Clothes:</strong> Rangoli, diyas, new clothes.</div>
+              <div class="p-3 rounded-lg bg-slate-800/80">4. <strong>Sharing Joy:</strong> Sharing sweets with neighbours and friends!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Harvest, Float/Sink & Festival Lab (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Harvest, Science &amp; Festival Writing
+            </span>
+            <span class="text-xs text-slate-400">Let us Explore &amp; Write</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Harvest Festivals, Float vs. Sink &amp; Festival Writing Check
+          </h2>
+
+          <div id="ex7-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Chapter 7
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-amber-500/10 border-l-4 border-amber-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "If all the seas were one big sea, and all the laddoos were one big laddoo—what a big splash that golden round laddoo would make in the blue water!"
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 11;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 7, 8, 9, 10, 11
+    const exerciseSlides = new Set([2, 4, 7, 8, 9, 10, 11]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 3 English, Chapter 7, The Big Laddoo! First, trace how food reaches our plate—from sowing seeds in sunny fields and harvesting crops, to grinding grain into flour for tasty laddoos! Then enjoy the imaginative poem about a giant Big Laddoo splashing into a Big Sea!",
+      3: "Now let us practise speaking and grammar! Suggest healthy, soft foods like bananas and sugarcane for a sick elephant, frame sentences using consonant blends c-l, p-l, and b-l, and match animal gender pairs like bull and cow, lion and lioness, and peacock and peahen!",
+      5: "Next, let us celebrate India's harvest festivals—Makar Sankranti, Pongal, Lohri, and Bihu—with khichdi and sesame sweets! Also test science at home: light items like leaves and paper boats float on water, while heavy items like coins and stones sink!",
+      6: "Finally, in Let us Write, write four or five cheerful sentences about your favourite festival, describing its traditional sweets, decorations, and the joy of sharing with friends and neighbours!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, grammar, festival, and writing lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-amber-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-semibold border border-amber-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "Sequence Grain-to-Food: (A) Grind into flour (B) Harvest crops (C) Sow seeds (D) Cook rotis.", a: "Order: (C) Sow seeds → (B) Harvest crops → (A) Grind into flour → (D) Cook rotis." },
+      { q: "Sort Round Objects (Eatable vs. Non-Eatable): laddoo, marble, orange, football, chapati, coin.", a: "Eatable: laddoo, orange, chapati | Non-Eatable: marble, football, coin." },
+      { q: "Prediction: What would happen if a giant laddoo fell into the sea?", a: "It would make a huge splash and crumble/dissolve in the water!" },
+      { q: "Name two crops grown in Indian fields.", a: "Wheat, rice (paddy), maize, or sugarcane." }
+    ]);
+
+    // Slide 4: Blends, Gender & Elephant Care Lab
+    makeCards("ex4-cards", [
+      { q: "Complete dialogue: Doctor: 'What should we feed the sick elephant?' Caretaker: '______'", a: "'Let us give him soft bananas, fresh leaves, and warm rice porridge!'" },
+      { q: "Make a sentence using a 'cl-' or 'pl-' word.", a: "cl-: 'Dark clouds bring cool rain.' / pl-: 'Serve the laddoo on a clean plate.'" },
+      { q: "Match Animal Gender: (a) Bull → ______, (b) Peacock → ______, (c) Lion → ______.", a: "(a) Cow, (b) Peahen, (c) Lioness." },
+      { q: "Write three describing words for a laddoo.", a: "sweet, round, golden (or soft, tasty)." }
+    ]);
+
+    // Slide 7: Harvest, Science & Festival Check
+    makeCards("ex7-cards", [
+      { q: "Match Harvest Festival to State: (a) Pongal, (b) Lohri, (c) Bihu.", a: "(a) Tamil Nadu, (b) Punjab, (c) Assam." },
+      { q: "Float vs. Sink: Sort leaf, stone, coin, paper boat, cork, iron nail.", a: "Float: leaf, paper boat, cork | Sink: stone, coin, iron nail." },
+      { q: "Name one traditional sweet/dish made during Makar Sankranti or Pongal.", a: "Sesame (til) laddoo, khichdi, or sweet Pongal." },
+      { q: "Write 2 sentences about your favourite festival.", a: "My favourite festival is Makar Sankranti. We fly colourful kites and eat sweet sesame laddoos with family!" }
+    ]);
+
+    // Slide 8: 10-MCQ Quiz
+    const quizData = [
+      { q: "Where do wheat and rice grains grow?", opts: ["In factories", "In fields", "Under the sea", "On rooftops"], ans: 1 },
+      { q: "Which round object is EATABLE?", opts: ["Marble", "Laddoo", "Coin", "Football"], ans: 1 },
+      { q: "Which word starts with the 'pl-' blend?", opts: ["cloud", "plate", "blue", "clap"], ans: 1 },
+      { q: "Which word starts with the 'bl-' blend?", opts: ["black", "clean", "plant", "clock"], ans: 0 },
+      { q: "What is the female pair for 'Peacock'?", opts: ["Lioness", "Peahen", "Hen", "Cow"], ans: 1 },
+      { q: "What is the male pair for 'Cow'?", opts: ["Bull", "Cock", "Tiger", "Lion"], ans: 0 },
+      { q: "Which harvest festival is celebrated in Tamil Nadu?", opts: ["Lohri", "Pongal", "Bihu", "Onam"], ans: 1 },
+      { q: "Which harvest festival is celebrated in Punjab with a bonfire?", opts: ["Pongal", "Lohri", "Bihu", "Christmas"], ans: 1 },
+      { q: "Which object will FLOAT in a bowl of water?", opts: ["Iron nail", "Stone", "Dry leaf", "Metal coin"], ans: 2 },
+      { q: "Which object will SINK in water?", opts: ["Paper boat", "Plastic cork", "Heavy stone", "Dry leaf"], ans: 2 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 9: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "What two giant things are imagined in the extract?", a: "One big sea and one big laddoo." },
+      { q: "Pick out three describing words from the extract.", a: "big, golden, round, blue (any three)." },
+      { q: "Pick out a 'bl-' consonant blend word from the extract.", a: "blue" },
+      { q: "What sound would the big laddoo make in the water?", a: "A big splash." }
+    ]);
+
+    // Slide 10: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): A heavy metal coin sinks in water while a dry leaf floats. | Reason (R): Heavy, dense objects sink whereas light objects float.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): 'Peahen' is the male pair of 'Peacock'. | Reason (R): 'Peacock' is male and 'Peahen' is female.",
+        a: "(A) is false, but (R) is true."
+      },
+      {
+        q: "Assertion (A): Pongal, Lohri, Bihu, and Makar Sankranti are harvest festivals of India. | Reason (R): They celebrate fresh crops and sharing traditional food across different states.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 11: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Write three Animal Gender pairs and three Consonant Blend words (one each for cl-, pl-, bl-).",
+        a: "Gender pairs: Bull–Cow, Lion–Lioness, Peacock–Peahen. Blends: cl- (cloud), pl- (plate), bl- (blue)."
+      },
+      {
+        q: "[3 Marks] Name three Indian harvest festivals and one special dish/sweet linked to them.",
+        a: "(1) Makar Sankranti — Khichdi & Til Laddoo, (2) Pongal — Sweet Pongal, (3) Lohri — Gajak & Popcorn (or Bihu — Pitha)."
+      },
+      {
+        q: "[5 Marks] Write a short paragraph (5 sentences) about your Favourite Festival and its Traditional Sweets/Dishes.",
+        a: "My favourite festival is Makar Sankranti, which we celebrate in January to welcome the harvest season. On this joyful morning, my family prepares warm khichdi and sweet sesame laddoos. We wear bright new clothes and go to the open terrace to fly colourful kites. In the afternoon, we share plates of til laddoos with our neighbours and friends. It is a wonderful festival of sunshine, tasty food, and togetherness!"
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-amber-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

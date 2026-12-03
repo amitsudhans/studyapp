@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 4 English - Unit 5: The Old Stag</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes leafSway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .leaf-sway { transform-origin: 100px 140px; animation: leafSway 3.5s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 4 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Unit 5: The Old Stag
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 11
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-amber-400 transition-all duration-300" style="width: 9.09%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Story & Words: The Old Stag (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Reading &amp; Vocabulary
+            </span>
+            <span class="text-xs text-slate-400">Unit 5 — Greed, Sharing &amp; Nature</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                The Old Stag: Sharing &amp; Responsibility
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                When an <strong class="text-amber-300">old stag</strong> grows weak, kind forest friends bring him fresh grass and leaves. A <strong class="text-rose-300">greedy</strong> visitor eats everything without caring for others. The story teaches us <strong class="text-emerald-300">self-control</strong>, <strong class="text-sky-300">responsibility</strong>, and <strong class="text-white">resource conservation</strong>.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Key Vocabulary</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Stag:</strong> an adult male deer</li>
+                    <li>• <strong>Feeble:</strong> very weak or lacking strength</li>
+                    <li>• <strong>Greed:</strong> selfish desire to take more than needed</li>
+                    <li>• <strong>Conserve:</strong> protect and use resources wisely</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Core Lesson</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Nature has enough for everyone's need, not for everyone's greed. Take only what you need and leave enough for others!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-slate-900 to-amber-500/15 border border-emerald-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <circle cx="100" cy="100" r="80" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.3)" stroke-width="2" />
+                  <!-- Forest Hill -->
+                  <path d="M25 155 Q100 120 175 155 Z" fill="#065f46" />
+                  <!-- Stag Silhouette -->
+                  <g fill="#d97706">
+                    <ellipse cx="96" cy="122" rx="28" ry="15" />
+                    <rect x="76" y="130" width="6" height="24" rx="2" />
+                    <rect x="110" y="130" width="6" height="24" rx="2" />
+                    <path d="M114 114 L126 88 L136 90 L124 120 Z" />
+                    <circle cx="132" cy="88" r="9" />
+                    <!-- Antlers -->
+                    <path d="M128 80 L120 60 M124 68 L114 66 M134 80 L144 60 M139 68 L149 66" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" fill="none" />
+                  </g>
+                  <!-- Leaves -->
+                  <g class="leaf-sway">
+                    <ellipse cx="52" cy="82" rx="14" ry="7" fill="#34d399" transform="rotate(-25 52 82)" />
+                    <ellipse cx="64" cy="96" rx="12" ry="6" fill="#10b981" transform="rotate(15 64 96)" />
+                  </g>
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-emerald-200/90 tracking-wide">
+                  Share Kindly • Conserve Nature
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Greed & Sharing Check (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Comprehension, Greed &amp; Conservation</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Greed, Responsibility &amp; Conservation Check
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Phrases, Imagery & Adverbs of Manner (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn
+            </span>
+            <span class="text-xs text-slate-400">Phrases, Imagery &amp; Adverbs of Manner</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Phrase Meanings, Imagery &amp; Adverbs of Manner
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">1. Phrases &amp; Meanings</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• <strong>In great pain:</strong> suffering badly</li>
+                <li>• <strong>Out of breath:</strong> panting after running</li>
+                <li>• <strong>Take care of:</strong> look after kindly</li>
+                <li>• <strong>In no time:</strong> very quickly</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">2. Descriptive Imagery</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Descriptive words paint a picture in the reader's mind: <em>lush green meadow</em>, <em>sparkling stream</em>, <em>gentle old stag</em>, <em>tall shady trees</em>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">3. Adverbs of Manner</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Tell us <strong>how</strong> an action happens (often end in <strong>-ly</strong>):</p>
+              <ul class="text-xs text-slate-200 space-y-1 bg-slate-800/70 p-2.5 rounded-lg">
+                <li>• Friends helped <strong>kindly</strong>.</li>
+                <li>• The stag rested <strong>peacefully</strong>.</li>
+                <li>• The greedy deer ate <strong>quickly</strong>.</li>
+                <li>• Irregular: ran <strong>fast</strong>, sang <strong>well</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Words & Adverbs Lab (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Phrases, Imagery &amp; Adverbs Lab
+            </span>
+            <span class="text-xs text-slate-400">Interactive Practice</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: Phrase Matching &amp; Adverbs of Manner
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Write: Comic Dialogue & Best Friend (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Write
+            </span>
+            <span class="text-xs text-slate-400">Comic Strip &amp; Personal Pronouns Paragraph</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Comic Dialogue &amp; Best Friend Paragraph
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-sky-300">Comic Strip Dialogue Completion</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Read the character's expression and scene clues to write short, natural speech-bubble lines:</p>
+              <div class="p-3 rounded-lg bg-slate-800/80 text-xs text-slate-200 space-y-1">
+                <div><strong>Rabbit:</strong> "Look! The old stag is too weak to walk."</div>
+                <div><strong>Deer:</strong> "Let us bring him fresh grass every morning!"</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-emerald-300">Best Friend Paragraph (Personal Pronouns)</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Avoid repeating your friend's name! Use pronouns: <strong>he, she, we, us, him, her, they</strong>:</p>
+              <p class="text-xs text-emerald-200 bg-emerald-500/10 p-3 rounded-lg border border-emerald-500/20">
+                "Aarav is my best friend. <strong>He</strong> sits beside me in class. <strong>We</strong> share our lunch and help each other happily."
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Speak & Do: Fairness & Thank-You Card (Lecture) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Speak &amp; Do
+            </span>
+            <span class="text-xs text-slate-400">Sharing, Fairness &amp; Thank-You Card</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Sharing, Self-Control &amp; Old Stag's Thank-You Card
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-amber-300">Classroom Discussion: Sharing &amp; Fairness</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• <strong>Sharing:</strong> Offering food, pencils, or turns to someone in need.</li>
+                <li>• <strong>Self-Control:</strong> Stopping yourself from taking everything when others haven't eaten.</li>
+                <li>• <strong>Fairness:</strong> Making sure everyone gets an equal share.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-emerald-300">Craft: Thank-You Card from the Old Stag</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Fold coloured paper into a greeting card, draw green leaves and forest flowers on the front, and write a warm note inside from the Old Stag thanking his friends for their care and kindness!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Comic, Pronouns & Card Lab (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Comic, Pronouns &amp; Thank-You Card
+            </span>
+            <span class="text-xs text-slate-400">Writing &amp; Craft Check</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Dialogue, Pronouns &amp; Thank-You Card Practice
+          </h2>
+
+          <div id="ex7-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Unit 5
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-emerald-500/10 border-l-4 border-emerald-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "The gentle old stag could no longer walk far to graze. His kind forest neighbours quietly carried soft green grass to his resting place, taking only what they needed for themselves."
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 11;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 7, 8, 9, 10, 11
+    const exerciseSlides = new Set([2, 4, 7, 8, 9, 10, 11]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 4 English, Unit 5, The Old Stag! When the old stag grows weak, his kind forest friends share fresh grass with him. But greed destroys resources for everyone. This story teaches us responsibility, self-control, and conserving nature's gifts so all living beings have enough!",
+      3: "Now let us learn phrase meanings, descriptive imagery, and Adverbs of Manner! Phrases like take care of and in no time enrich our expression. Descriptive words help us picture a lush green meadow. Adverbs of Manner tell us how an action is done—such as kindly, peacefully, and quickly!",
+      5: "In Let us Write, we complete comic strip dialogues by reading picture clues and character feelings. We also write a guided paragraph about our best friend using personal pronouns like he, she, we, us, and they so our writing flows smoothly without repeating names!",
+      6: "Finally, in Let us Speak and Do, we discuss sharing, self-control, and fairness in daily life. Then we create a colourful Thank-You Card from the Old Stag, decorated with forest leaves, thanking his friends for their kindness and care!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, grammar, writing, and craft lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-emerald-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-semibold border border-emerald-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "Why could the old stag not search for food on his own?", a: "Because he had grown old and feeble (weak)." },
+      { q: "How did the forest friends show responsibility towards the old stag?", a: "They kindly brought fresh grass and leaves to him every day." },
+      { q: "What problem does greed cause in a community or forest?", a: "Greed wastes resources and leaves nothing for others who truly need them." },
+      { q: "Give one way students can practise resource conservation at school.", a: "Turning off taps after washing hands, saving paper, and switching off unused lights." }
+    ]);
+
+    // Slide 4: Words & Adverbs Lab
+    makeCards("ex4-cards", [
+      { q: "Match phrase: 'in no time' means...", a: "Very quickly / immediately." },
+      { q: "Choose two descriptive words for a forest stream.", a: "sparkling, cool, clear, gentle (e.g., 'a sparkling cool stream')." },
+      { q: "Fill in with Adverb of Manner: 'The friends spoke ______ (gentle) to the stag.'", a: "gently" },
+      { q: "Fill in with Adverb of Manner: 'She completed her drawing ______ (neat).'", a: "neatly" },
+      { q: "Identify the adverb of manner in: 'The deer ran swiftly across the meadow.'", a: "swiftly (tells how the deer ran)." },
+      { q: "Frame a sentence using the adverb 'kindly'.", a: "The children kindly shared their lunch with the new student." }
+    ]);
+
+    // Slide 7: Comic, Pronouns & Thank-You Card Lab
+    makeCards("ex7-cards", [
+      { q: "Complete the comic dialogue: Stag: 'I feel too weak today.' Friend: '______'", a: "'Don't worry, dear friend! We will bring fresh grass for you.'" },
+      { q: "Replace the repeated noun with a pronoun: 'Riya is kind. Riya helps everyone.'", a: "Riya is kind. She helps everyone." },
+      { q: "Choose the right pronouns: 'Meera and I are friends. ______ play together, and teachers praise ______.'", a: "We play together, and teachers praise us." },
+      { q: "Write a 2-line message for the Old Stag's Thank-You Card.", a: "'Dear Forest Friends, Thank you for caring for me and sharing fresh grass every day. Your kindness kept me strong! — With love, Old Stag.'" }
+    ]);
+
+    // Slide 8: 10-MCQ Quiz
+    const quizData = [
+      { q: "What does the word 'feeble' mean?", opts: ["Very strong", "Very weak", "Very angry", "Very fast"], ans: 1 },
+      { q: "Which lesson does 'The Old Stag' teach us?", opts: ["Greed is good", "Share and conserve resources", "Never help elders", "Waste food"], ans: 1 },
+      { q: "What does the phrase 'take care of' mean?", opts: ["Ignore", "Look after kindly", "Run away from", "Break"], ans: 1 },
+      { q: "Which word is an Adverb of Manner?", opts: ["forest", "green", "peacefully", "they"], ans: 2 },
+      { q: "Adverbs of Manner tell us ______ an action is done.", opts: ["when", "where", "how", "who"], ans: 2 },
+      { q: "Choose the correct adverb: 'The boy wrote ______ in his notebook.'", opts: ["neat", "neatly", "neatness", "neater"], ans: 1 },
+      { q: "Choose the personal pronoun for 'my friend and I':", opts: ["He", "She", "We", "It"], ans: 2 },
+      { q: "Choose the right pronoun: 'Give the book to ______.'", opts: ["she", "he", "her", "we"], ans: 2 },
+      { q: "Stopping yourself from taking more than your fair share shows:", opts: ["Self-control", "Laziness", "Anger", "Fear"], ans: 0 },
+      { q: "Who is the Thank-You Card written by in the Let us Do activity?", opts: ["The Hunter", "The Old Stag", "The Lion", "The Shopkeeper"], ans: 1 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 9: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "Why could the old stag not walk far to graze?", a: "Because he was old and gentle/weak." },
+      { q: "What did his forest neighbours carry to him?", a: "Soft green grass." },
+      { q: "Pick out an Adverb of Manner from the extract.", a: "quietly" },
+      { q: "How did the neighbours show conservation?", a: "They took only what they needed for themselves." }
+    ]);
+
+    // Slide 10: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): Sharing resources fairly helps everyone survive happily. | Reason (R): Taking only what we need prevents waste and shortage.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): In 'He ran fast', 'fast' is a noun. | Reason (R): Adverbs of Manner describe how an action is performed.",
+        a: "(A) is false, but (R) is true. 'Fast' is an adverb of manner telling how he ran."
+      },
+      {
+        q: "Assertion (A): Personal pronouns like 'he', 'she', and 'they' improve paragraph writing. | Reason (R): They prevent repeating the same noun in every sentence.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 11: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] What are Adverbs of Manner? Give three examples in sentences.",
+        a: "Adverbs of Manner tell us how an action is done. Examples: (1) The friends helped the stag kindly. (2) She wrote the note neatly. (3) The deer ran swiftly."
+      },
+      {
+        q: "[3 Marks] Why are sharing and self-control important in a classroom or community?",
+        a: "Sharing helps those in need, while self-control stops us from being greedy. Together, they build fairness, friendship, and ensure resources last for everyone."
+      },
+      {
+        q: "[5 Marks] Write a guided paragraph about your Best Friend using Personal Pronouns (he/she, we, us, him/her).",
+        a: "My best friend is Ananya. She is cheerful, honest, and helpful. We sit together in Class 4 and share our books and tiffin. When I find a sum difficult, she explains it to me patiently. Both teachers and classmates like her for her polite manners. I feel lucky to have her as my friend."
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-emerald-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

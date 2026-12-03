@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 4 English - Unit 11: Mountains and Mentors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes birdGlide {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(14px, -6px); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .bird-glide { animation: birdGlide 3.2s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-teal-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-teal-500/20 border border-teal-400/40 text-teal-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 4 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Unit 11: Mountains and Mentors
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 12
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-teal-400 via-sky-400 to-amber-400 transition-all duration-300" style="width: 8.33%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Mountain Story, Mentors & Nature (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Reading &amp; Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Unit 11 — Mentors, Nature &amp; Mountain Life</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Mountain Journeys: Mentors &amp; Protecting Nature
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                High in the mountains, <strong class="text-teal-300">mentors</strong> (wise guides and elders) teach young learners how to respect <strong class="text-emerald-300">nature</strong>, care for useful mountain <strong class="text-amber-300">animals</strong> like yaks and ponies, and keep peaks and valleys clean and green.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-teal-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-teal-300 mb-1">Key Vocabulary</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Mentor:</strong> trusted guide or teacher</li>
+                    <li>• <strong>Peak:</strong> pointed top of a mountain</li>
+                    <li>• <strong>Valley:</strong> low land between hills</li>
+                    <li>• <strong>Preserve:</strong> protect from harm or waste</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Caring for Nature</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Never litter on trails, protect mountain wildlife, plant trees, and value every helpful creature!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-teal-500/15 via-slate-900 to-sky-500/15 border border-teal-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <circle cx="150" cy="46" r="16" fill="#fbbf24" opacity="0.85" />
+                  <!-- Mountain Peaks -->
+                  <polygon points="18,165 78,62 138,165" fill="#0f766e" />
+                  <polygon points="82,165 135,76 186,165" fill="#115e59" />
+                  <!-- Snow Caps -->
+                  <polygon points="78,62 62,89 76,84 88,92 94,89" fill="#f8fafc" />
+                  <polygon points="135,76 121,100 133,96 144,102 149,100" fill="#f8fafc" />
+                  <!-- Bird Gliding -->
+                  <path d="M44 58 Q54 48 64 58 Q74 48 84 58" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round" class="bird-glide" />
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-teal-200/90 tracking-wide">
+                  Protect Peaks, Valleys &amp; Wildlife
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Story & Matching Check (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Comprehension, Mentors &amp; Matching</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Story Check: Mentors, Animals &amp; Nature
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Mountain Words, Crossword & Body Metaphors (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn
+            </span>
+            <span class="text-xs text-slate-400">Mountain Wildlife &amp; Body-Part Metaphors</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Mountain Geography, Wildlife &amp; Body-Part Metaphors
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-sky-300">Mountain Geography &amp; Wildlife</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• <strong>Glacier:</strong> slow-moving river of thick ice</li>
+                <li>• <strong>Meadow:</strong> grassy field in the hills</li>
+                <li>• <strong>Yak:</strong> long-haired mountain ox carrying loads</li>
+                <li>• <strong>Snow Leopard:</strong> rare spotted mountain cat</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2.5">
+              <h3 class="text-sm font-bold text-amber-300">Metaphorical Body-Part Names for Objects</h3>
+              <p class="text-xs sm:text-sm text-slate-300">We often borrow human body-part names for everyday objects and landforms:</p>
+              <div class="grid grid-cols-2 gap-2 text-xs text-amber-200">
+                <div class="p-2 rounded bg-slate-800/80"><strong>foot</strong> of a mountain</div>
+                <div class="p-2 rounded bg-slate-800/80"><strong>mouth</strong> of a river</div>
+                <div class="p-2 rounded bg-slate-800/80"><strong>hands</strong> of a clock</div>
+                <div class="p-2 rounded bg-slate-800/80"><strong>eye</strong> of a needle</div>
+                <div class="p-2 rounded bg-slate-800/80"><strong>legs</strong> of a table</div>
+                <div class="p-2 rounded bg-slate-800/80"><strong>teeth</strong> of a comb</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Crossword & Metaphors Lab (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Crossword Clues &amp; Metaphors
+            </span>
+            <span class="text-xs text-slate-400">Let us Learn</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Mountain Crossword Clues, Meanings &amp; Body Metaphors
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Write & Speak: Landscape & Conjunctions (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Write &amp; Speak
+            </span>
+            <span class="text-xs text-slate-400">Dictionary, Landscape &amp; Conjunctions</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Landscape Labeling, Conjunctions &amp; Group Sentence Game
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-teal-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-teal-300">1. Dictionary &amp; Landscape</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Use a dictionary in alphabetical order to check spellings and label a mountain scene: <em>peak, slope, valley, glacier, stream, pine forest</em>.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">2. Conjunctions (Joining Words)</h3>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• <strong>and:</strong> adds similar ideas</li>
+                <li>• <strong>or:</strong> shows a choice</li>
+                <li>• <strong>but:</strong> shows contrast/opposite</li>
+                <li>• <strong>because:</strong> gives a reason</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">3. Speak: Collaborative Game</h3>
+              <p class="text-xs sm:text-sm text-slate-300">One student starts: <em>"I climbed the mountain because..."</em> and a teammate completes it: <em>"...I wanted to see the sunrise!"</em></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Landscape & Conjunctions Lab (Exercise) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Landscape &amp; Conjunctions Lab
+            </span>
+            <span class="text-xs text-slate-400">Let us Write &amp; Speak</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Join Sentences with and, or, but, because
+          </h2>
+
+          <div id="ex6-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Do & Explore: Mountain Wildlife & Santosh Yadav (Lecture) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Do &amp; Explore
+            </span>
+            <span class="text-xs text-slate-400">Mountain Animal Chart &amp; Everest Pioneer</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Mountain Animal Chart &amp; Santosh Yadav (Mount Everest)
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">Do: Mountain Animal / Bird Chart</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Make a colourful chart on a mountain creature like the <strong>Yak</strong>, <strong>Snow Leopard</strong>, or <strong>Himalayan Monal</strong>. Include: (1) Habitat, (2) Food, (3) Special body features for cold weather, and (4) How to protect it!
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">Explore: Santosh Yadav</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <li>• Born in Haryana, India; trained in mountaineering at Nehru Institute of Mountaineering.</li>
+                <li>• Became the <strong>first woman in the world to climb Mount Everest twice</strong> (1992 &amp; 1993)!</li>
+                <li>• Known for helping fellow climbers and collecting waste from the Himalayas.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Wildlife Chart & Santosh Yadav Check (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Wildlife &amp; Everest Pioneer
+            </span>
+            <span class="text-xs text-slate-400">Let us Do &amp; Explore</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Mountain Wildlife &amp; Santosh Yadav Check
+          </h2>
+
+          <div id="ex8-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Unit 11
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-teal-500/10 border-l-4 border-teal-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "From the foot of the mountain, we looked up at the snowy peak. Our mentor smiled and reminded us to walk slowly, protect every plant, and respect the quiet valley."
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="12">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 12;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 6, 8, 9, 10, 11, 12
+    const exerciseSlides = new Set([2, 4, 6, 8, 9, 10, 11, 12]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 4 English, Unit 11, Mountains and Mentors! Wise mentors guide us to respect nature, value helpful mountain animals like yaks and ponies, and keep peaks and valleys clean. Remember key words like mentor, peak, valley, and preserve!",
+      3: "Now let us learn mountain geography, wildlife, and metaphorical body-part names! Words like glacier, meadow, yak, and snow leopard describe mountain life. Also notice how we use human body-part names for objects—like the foot of a mountain, mouth of a river, hands of a clock, and teeth of a comb!",
+      5: "In Let us Write and Speak, use a dictionary to check meanings and label mountain landforms. Join sentences cleanly using conjunctions—and for adding, or for choice, but for contrast, and because for a reason. In class, play the collaborative sentence completion game!",
+      7: "Finally, in Let us Do and Explore, prepare a colourful chart on a mountain animal or bird like the Snow Leopard or Yak. Also celebrate Santosh Yadav from Haryana—the first woman in the world to climb Mount Everest twice—who inspires us with courage and care for the Himalayas!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, vocabulary, grammar, and exploration lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-teal-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 text-teal-200 text-xs font-semibold border border-teal-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "Who is a mentor and how do mentors help us?", a: "A mentor is a wise, trusted guide who teaches us useful skills, good values, and how to overcome challenges." },
+      { q: "Name two useful mountain animals and how they help people.", a: "Yaks (give milk/wool and carry loads) and ponies/mules (carry goods on steep trails)." },
+      { q: "How can we protect nature when visiting hills or forests?", a: "Carry back all plastic waste, do not pluck plants or disturb wildlife, and plant more trees." },
+      { q: "Story Matching: Match 'Peak' and 'Valley' to their meanings.", a: "Peak → pointed top of a mountain; Valley → low land between hills or mountains." }
+    ]);
+
+    // Slide 4: Crossword & Metaphors Lab
+    makeCards("ex4-cards", [
+      { q: "Crossword Clue (7 letters, G _ A _ I E R): A slow-moving river of ice in high mountains.", a: "GLACIER" },
+      { q: "Crossword Clue (3 letters, Y _ K): A furry mountain ox that lives in cold heights.", a: "YAK" },
+      { q: "Fill in body-part metaphor: 'We rested at the ______ of the mountain.'", a: "foot" },
+      { q: "Fill in body-part metaphor: 'The ______ of the clock pointed to twelve.'", a: "hands" },
+      { q: "Fill in body-part metaphor: 'Thread passed through the ______ of the needle.'", a: "eye" },
+      { q: "Match meaning: 'preserve' means...", a: "To protect and keep safe from harm or damage." }
+    ]);
+
+    // Slide 6: Landscape & Conjunctions Lab
+    makeCards("ex6-cards", [
+      { q: "Join with 'and': 'We saw tall pine trees. We saw a clear stream.'", a: "We saw tall pine trees and a clear stream." },
+      { q: "Join with 'but': 'The trail was steep. The hikers did not give up.'", a: "The trail was steep, but the hikers did not give up." },
+      { q: "Join with 'because': 'She wore a warm jacket. It was freezing on the peak.'", a: "She wore a warm jacket because it was freezing on the peak." },
+      { q: "Join with 'or': 'Would you like to hike the valley? Would you like to rest by the stream?'", a: "Would you like to hike the valley or rest by the stream?" }
+    ]);
+
+    // Slide 8: Wildlife & Santosh Yadav Check
+    makeCards("ex8-cards", [
+      { q: "Who is the first woman in the world to climb Mount Everest twice?", a: "Santosh Yadav (in 1992 and 1993)." },
+      { q: "How did Santosh Yadav show care for the mountain environment?", a: "She collected and brought down hundreds of kilograms of garbage from the Himalayas." },
+      { q: "Name two special features of a Yak or Snow Leopard for cold mountains.", a: "Thick furry coat to stay warm and strong hooves/paws to grip rocky snow." },
+      { q: "Collaborative Speak Prompt: Complete 'We must protect mountain forests because...'", a: "'...they give us clean water, fresh air, and shelter for rare wildlife.'" }
+    ]);
+
+    // Slide 9: 10-MCQ Quiz
+    const quizData = [
+      { q: "What is the pointed top of a mountain called?", opts: ["Valley", "Peak", "Glacier", "Meadow"], ans: 1 },
+      { q: "What is a slow-moving river of ice in high mountains?", opts: ["Stream", "Glacier", "Lake", "Pond"], ans: 1 },
+      { q: "Which body-part metaphor fits: 'the ______ of a river'?", opts: ["mouth", "teeth", "hands", "legs"], ans: 0 },
+      { q: "Which body-part metaphor fits: 'the ______ of a comb'?", opts: ["eyes", "teeth", "arms", "feet"], ans: 1 },
+      { q: "Choose the conjunction for giving a REASON:", opts: ["and", "or", "but", "because"], ans: 3 },
+      { q: "Choose the conjunction for CONTRAST: 'It was cold, ______ we enjoyed the trek.'", opts: ["and", "or", "but", "because"], ans: 2 },
+      { q: "Which word comes FIRST in a dictionary?", opts: ["Valley", "Glacier", "Peak", "Meadow"], ans: 1 },
+      { q: "Who is the first woman in the world to climb Mount Everest twice?", opts: ["Bachendri Pal", "Santosh Yadav", "Kalpana Chawla", "Arunima Sinha"], ans: 1 },
+      { q: "Which animal is known as a sturdy load-carrier in high Himalayan regions?", opts: ["Camel", "Yak", "Crocodile", "Giraffe"], ans: 1 },
+      { q: "What does a 'mentor' do?", opts: ["Guides and teaches wisely", "Wastes resources", "Ignores learners", "Breaks rules"], ans: 0 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 10: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "Where did they stand when looking up at the peak?", a: "At the foot of the mountain." },
+      { q: "What three things did the mentor remind them to do?", a: "Walk slowly, protect every plant, and respect the quiet valley." },
+      { q: "Pick out a body-part metaphor from the extract.", a: "foot (of the mountain)." },
+      { q: "Pick out an Adverb of Manner from the extract.", a: "slowly" }
+    ]);
+
+    // Slide 11: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): 'The legs of the table are strong' uses a body-part metaphor. | Reason (R): 'Legs' is a human/animal body part borrowed to name the supports of a table.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): We use 'but' to give a reason in a sentence. | Reason (R): 'Because' gives a reason, whereas 'but' shows contrast.",
+        a: "(A) is false, but (R) is true."
+      },
+      {
+        q: "Assertion (A): Santosh Yadav is an inspiring role model for students. | Reason (R): She climbed Mount Everest twice and worked to keep the mountains clean.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 12: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Write three facts about Santosh Yadav's achievement on Mount Everest.",
+        a: "(1) Santosh Yadav was born in Haryana and trained at the Nehru Institute of Mountaineering. (2) She became the first woman in the world to climb Mount Everest twice (in 1992 and 1993). (3) She helped fellow climbers and brought down garbage to protect the Himalayas."
+      },
+      {
+        q: "[3 Marks] Give three examples of metaphorical body-part names used for objects and landforms.",
+        a: "(1) Foot of a mountain (the base), (2) Hands of a clock (the pointers), (3) Eye of a needle (the tiny hole for thread)."
+      },
+      {
+        q: "[5 Marks] Explain the four conjunctions (and, or, but, because) and write one sentence using each.",
+        a: "'And' joins similar ideas (We saw peaks and valleys). 'Or' shows a choice (Do you want tea or milk?). 'But' shows contrast (The hill was steep, but we climbed it). 'Because' gives a reason (We wore coats because it was snowing)."
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-teal-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>
