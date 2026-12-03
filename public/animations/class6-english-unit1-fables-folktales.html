@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 6 English - Unit 1: A Bottle of Dew, The Raven and the Fox &amp; Rama to the Rescue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @keyframes dewDrop {
+            0%, 100% { transform: translateY(0px); opacity: 0.7; }
+            50% { transform: translateY(10px); opacity: 1; }
+        }
+        @keyframes cheeseFall {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(18px) rotate(12deg); }
+        }
+        @keyframes alertPulse {
+            0%, 100% { transform: scale(1); opacity: 0.75; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        .anim-dew { animation: dewDrop 2.4s ease-in-out infinite; }
+        .anim-cheese { animation: cheeseFall 2.6s ease-in-out infinite; transform-origin: center; }
+        .anim-alert { animation: alertPulse 2.2s ease-in-out infinite; transform-origin: center; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-400 selection:text-slate-950">
+
+    <!-- Top Fixed Header -->
+    <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-30 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-2xl sm:text-3xl">💧</span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NCERT Class 6</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">English • Unit 1</span>
+                        <span class="text-xs text-slate-400 font-medium">Fables &amp; Folk Tales</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">A Bottle of Dew • The Raven and the Fox • Rama to the Rescue</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+                    <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+                        <option value="">Detecting Male Voice...</option>
+                    </select>
+                </div>
+                <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+                    <span id="audioPlayIcon">🔊</span>
+                    <span id="audioButtonText">Teacher Sound Lecture</span>
+                </button>
+                <span class="text-xs font-bold text-emerald-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+                    Slide <span id="slideCounter">1 / 18</span>
+                </span>
+            </div>
+        </div>
+        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-emerald-400 via-amber-400 to-sky-500 h-1 w-[6%] transition-all duration-300"></div>
+        </div>
+    </header>
+
+    <!-- Main Slides Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+        <!-- SLIDE 1: Text 1 — A Bottle of Dew -->
+        <section id="slide-1" class="slide-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Hard Work Magic: A Bottle of Dew</h2>
+                        <p class="text-xs text-slate-400">Rama Natha, Sage Mahipati &amp; the Banana Plantation</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+                        <h3 class="text-sm font-bold text-emerald-300 uppercase tracking-wider mb-1">1. Looking for a Magic Potion</h3>
+                        <p class="text-xs sm:text-sm text-slate-200"><strong>Rama Natha</strong> wastes years searching for a magic potion to turn things into gold. Wise <strong>Sage Mahipati</strong> tells him to plant banana trees himself and collect <strong>five litres of morning dew</strong> from their leaves!</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">2. The Real Secret of Gold</h3>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">While Rama Natha tends the plants for six years and his wife <strong>Madhumati</strong> sells the bananas, they grow rich! The sage smiles and reveals: <em>hard work itself is the real magic potion!</em></p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#020617"/>
+                        <path d="M90,90 Q180,35 270,95 Q180,125 90,90 Z" fill="#10b981"/>
+                        <path d="M180,45 Q196,68 180,82 Q164,68 180,45 Z" fill="#38bdf8" class="anim-dew"/>
+                        <rect x="155" y="118" width="50" height="54" rx="10" fill="#0ea5e9" opacity="0.7" stroke="#7dd3fc" stroke-width="2"/>
+                        <rect x="168" y="104" width="24" height="14" rx="3" fill="#f59e0b"/>
+                        <text x="64" y="198" fill="#6ee7b7" font-size="12" font-weight="bold">Hard Work Turns Sweat into Gold</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Bottle of Dew Check (EXERCISE) -->
+        <section id="slide-2" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Bottle of Dew Check</h2>
+                        <p class="text-xs text-slate-400">Sequence, True/False, Before–After &amp; Reflections</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="dewQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 3: Dew Wordcraft & Connectors -->
+        <section id="slide-3" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Dew Wordcraft &amp; Connectors</h2>
+                        <p class="text-xs text-slate-400">Homophones, Connecting Words &amp; Letter "b" Tongue Twisters</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Homophones</span>
+                    <p class="text-xs text-slate-200 leading-relaxed">Same sound, different spelling &amp; meaning: <em>dew / due</em>, <em>son / sun</em>, <em>flower / flour</em>, <em>see / sea</em>.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Connecting Words</span>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>because / as</strong> (reason), <strong>before</strong> (earlier time), <strong>as soon as</strong> (immediate next action).</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Letter "b" Tongue Twisters</span>
+                    <p class="text-xs text-slate-200 leading-relaxed"><em>"Busy bees buzzed beside big bright banana bunches."</em> Great for crisp /b/ pronunciation!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Dew Grammar Lab (EXERCISE) -->
+        <section id="slide-4" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Dew Grammar Lab</h2>
+                        <p class="text-xs text-slate-400">Homophones, Connecting Words &amp; Vocabulary Practice</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="dewLabBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 5: Banana Craft, /s/ vs. /z/ & Dialogue -->
+        <section id="slide-5" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">5</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Banana Craft, /s/ vs. /z/ &amp; Dialogue</h2>
+                        <p class="text-xs text-slate-400">Madhumati's Distribution, Letter "s" Sounds &amp; Indian Banana Varieties</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Listening, /s/ vs. /z/ &amp; Writing</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Listening:</strong> Sequence Madhumati's banana distribution steps.</li>
+                        <li><strong>Letter "s" Sounds:</strong> Soft /s/ in <em>sun, sweet</em> vs. buzzed /z/ in <em>bananas, trees, wise</em>.</li>
+                        <li><strong>Writing:</strong> Write a <strong>Descriptive Paragraph on a Banana</strong> &amp; a lively Dialogue script!</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Exploration: Banana Varieties</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Indian Varieties:</strong> <em>Elaichi (Yelakki), Robusta, Nendran, Poovan, Red Banana</em>.</li>
+                        <li><strong>Blue Java Banana:</strong> Famous ice-cream-like vanilla-tasting banana with silvery-blue peel!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Poem — The Raven and the Fox -->
+        <section id="slide-6" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">6</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Poem: The Raven and the Fox</h2>
+                        <p class="text-xs text-slate-400">By Jean de La Fontaine • Beware of Sweet Flattery</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">1. A Clever Fox &amp; a Proud Raven</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Mr. Raven perches proudly on a branch holding a morsel of food in his beak. Cunning <strong>Reynard the Fox</strong> flatters his shiny feathers and begs to hear his "sweet voice" so he can call him King!</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-rose-300 mb-1">2. Pride Leads to a Fall</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Blinded by pride, the Raven opens his beak to croak—and down drops the prize right into the Fox's paws! Moral: <em>Pride and foolishness let flatterers trick us.</em></p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#020617"/>
+                        <line x1="40" y1="68" x2="240" y2="68" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+                        <circle cx="155" cy="48" r="14" fill="#334155"/>
+                        <polygon points="168,46 184,50 168,54" fill="#94a3b8"/>
+                        <polygon points="175,68 195,68 188,86 172,82" fill="#facc15" class="anim-cheese"/>
+                        <polygon points="150,165 205,165 186,130 166,130" fill="#ea580c"/>
+                        <text x="64" y="196" fill="#fcd34d" font-size="12" font-weight="bold">Don't Let Flattery Cloud Your Wisdom</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Poetic Craft — Raven & Fox -->
+        <section id="slide-7" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">7</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Poetic Craft: Raven &amp; Fox</h2>
+                        <p class="text-xs text-slate-400">Rhyming Words, Alliteration, Antonyms &amp; Fable Moral</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Rhyming Words</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Crisp rhyming pairs like <em>limb / him</em>, <em>sing / king</em>, <em>glow / know</em> make the fable musical and easy to remember.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">Alliteration</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Repeated starting consonant sounds: <em>"<u>f</u>oolish <u>f</u>eathers"</em>, <em>"<u>s</u>weet <u>s</u>ong"</em>, <em>"<u>b</u>ird's <u>b</u>eak"</em>.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Antonyms in Context</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><em>proud ↔ humble</em>, <em>foolish ↔ wise</em>, <em>sweet ↔ harsh</em>, <em>laughed ↔ wept</em>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Raven & Fox Check (EXERCISE) -->
+        <section id="slide-8" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">8</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Raven &amp; Fox Check</h2>
+                        <p class="text-xs text-slate-400">Picture Sequence, Antonyms &amp; Poem Q&amp;A</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="ravenQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 9: Puppetry, Alternate Ending & Dialogue -->
+        <section id="slide-9" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">9</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Puppetry, Alternate Ending &amp; Dialogue</h2>
+                        <p class="text-xs text-slate-400">Aftermath Listening, Story Retelling, Dialogue &amp; Stick Puppets</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Listening &amp; Alternate Ending</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Listening:</strong> Verify True/False facts about the Raven's aftermath.</li>
+                        <li><strong>Speaking:</strong> Imagine a clever alternate ending—what if the Raven held the food with his claw before singing?</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-rose-300">Dialogue &amp; Stick Puppets</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Writing:</strong> Convert story narration into crisp speaker dialogues (<em>Fox: "..." / Raven: "..."</em>).</li>
+                        <li><strong>Exploration:</strong> Craft paper-cutout stick puppets of the Raven and Fox and enact the fable!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Text 3 — Rama to the Rescue -->
+        <section id="slide-10" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">10</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Quick Wit: Rama to the Rescue</h2>
+                        <p class="text-xs text-slate-400">Community Helpers • Graphic Folktale • Outsmarting a Thief</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-indigo-950/30 border border-indigo-500/30">
+                        <h3 class="text-sm font-bold text-indigo-300 mb-1">1. A Thief in the House!</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Late at night, a husband and wife hear a <strong>thief</strong> breaking into their home! Staying calm, they hatch a clever plan to alert <strong>Rama</strong>, the watchful village kotwal (police officer) patrolling outside.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">2. Calling "Rama!" Without Suspicion</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Pretending to discuss what to name their future baby, the couple loudly shouts <strong>"Rama! Rama!"</strong>—bringing Officer Rama rushing in to arrest the thief!</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#020617"/>
+                        <polygon points="180,45 100,105 260,105" fill="#4f46e5"/>
+                        <rect x="115" y="105" width="130" height="65" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+                        <circle cx="180" cy="136" r="18" fill="#fbbf24" class="anim-alert"/>
+                        <text x="175" y="142" fill="#0f172a" font-size="16" font-weight="bold">!</text>
+                        <text x="64" y="198" fill="#a5b4fc" font-size="12" font-weight="bold">Presence of Mind Saves the Day</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: Rama Rescue Check (EXERCISE) -->
+        <section id="slide-11" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">11</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Rama Rescue Check</h2>
+                        <p class="text-xs text-slate-400">Odd-One-Out, True/False &amp; Story Elements Map</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="ramaQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 12: Rescue Grammar & Contractions -->
+        <section id="slide-12" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">12</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Rescue Grammar &amp; Contractions</h2>
+                        <p class="text-xs text-slate-400">Contractions, Present Progressive, Adverbs &amp; ! vs. ?</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-indigo-300">Contractions &amp; Apostrophe</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>I'm</strong> (I am), <strong>don't</strong> (do not), <strong>we'll</strong> (we will), <strong>what's</strong> (what is). Apostrophe replaces omitted letters.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Present Progressive &amp; Adverbs</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>is/am/are + -ing:</strong> <em>"The thief <u>is hiding</u>."</em><br><strong>Adverbs (-ly):</strong> <em>quietly, loudly, cleverly</em>.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Exclamatory (!) vs. Interrogative (?)</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>Exclamatory (!):</strong> <em>"What a clever plan!"</em><br><strong>Interrogative (?):</strong> <em>"Who is at the door?"</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 13: Rescue Grammar Lab (EXERCISE) -->
+        <section id="slide-13" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">13</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Rescue Grammar Lab</h2>
+                        <p class="text-xs text-slate-400">Contractions, Adverbs &amp; Punctuation Practice</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="ramaLabBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 14: Home Safety, Narrative & Emergency -->
+        <section id="slide-14" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">14</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Home Safety, Narrative &amp; Emergency</h2>
+                        <p class="text-xs text-slate-400">Security Guard Audio, Safety Talk, First-Person Account &amp; 112 Helplines</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-cyan-300">Listening, Speaking &amp; First-Person Account</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Listening:</strong> Security guard safety announcement fill-in-the-blanks.</li>
+                        <li><strong>Speaking:</strong> Use natural contractions in speech; discuss locking doors &amp; home safety.</li>
+                        <li><strong>Writing:</strong> Write a <strong>First-Person Account</strong> to a neighbour describing how Rama caught the thief!</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Exploration: Emergency Response</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>India Emergency Number:</strong> Dial <strong>112</strong> (Police, Fire, Ambulance).</li>
+                        <li><strong>Golden Rule:</strong> Stay calm, observe details, and seek trusted adults or community helpers!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 15: CBSE Mastery Quiz (EXERCISE) -->
+        <section id="slide-15" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">15</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Mastery Quiz (10 MCQs)</h2>
+                        <p class="text-xs text-slate-400">Complete Unit 1 Exam Practice</p>
+                    </div>
+                </div>
+                <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">Score: 0 / 10</span>
+            </div>
+            <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- SLIDE 16: CBSE Extract-Based RTC (EXERCISE) -->
+        <section id="slide-16" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">16</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Extract-Based RTC</h2>
+                        <p class="text-xs text-slate-400">Reference to Context from All 3 Texts</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseRtcBox" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 17: CBSE Assertion & Reason (EXERCISE) -->
+        <section id="slide-17" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">17</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Assertion &amp; Reason</h2>
+                        <p class="text-xs text-slate-400">Competency-Based Reasoning Questions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseArBox" class="space-y-4"></div>
+        </section>
+
+        <!-- SLIDE 18: CBSE 3M & 6M Exam Answers (EXERCISE) -->
+        <section id="slide-18" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">18</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE 3M &amp; 6M Exam Answers</h2>
+                        <p class="text-xs text-slate-400">Short, Long, Paragraph &amp; Narrative Solutions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseWrittenBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sticky bottom-0 z-20">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer disabled:opacity-40">
+                ← Prev
+            </button>
+            <div id="slideDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer disabled:opacity-40">
+                Next →
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 18;
+        let currentSlide = 1;
+        const exerciseSlides = new Set([2, 4, 8, 11, 13, 15, 16, 17, 18]);
+
+        const synth = window.speechSynthesis;
+        let allVoices = [];
+        let selectedVoice = null;
+        let isAudioPlaying = false;
+        let lectureAutoMode = false;
+        let currentUtterance = null;
+        let speechKeepAliveTimer = null;
+        let slideSpeechTimer = null;
+
+        const slideLectures = {
+            1: "Welcome students, to NCERT Class 6 English Unit 1, Fables and Folk Tales. We begin with A Bottle of Dew. Rama Natha searches for a magic potion to make gold, until wise Sage Mahipati tells him to grow bananas and collect five litres of morning dew. After six years of hard work with his wife Madhumati, they grow rich—learning that hard work itself is the real magic!",
+            3: "Let us explore Dew Wordcraft and Connectors. Homophones sound alike but differ in spelling and meaning, such as dew and due, or son and sun. Use connecting words like because for reason, before for earlier time, and as soon as for immediate action. And practise letter b tongue twisters for crisp speech!",
+            5: "Now let us learn about Indian banana varieties and pronunciation. Notice how letter s sounds soft in sweet and sun, but buzzes like z in bananas and trees. Write a descriptive paragraph on a banana, and discover the creamy Blue Java Banana!",
+            6: "Welcome to the classic poem, The Raven and the Fox. Proud Mr. Raven sits on a branch with a tasty morsel in his beak. Cunning Reynard the Fox flatters his voice, tricking the Raven into opening his beak to sing—dropping his prize right into the Fox's paws!",
+            7: "Let us appreciate the poetic craft of The Raven and the Fox. Notice crisp rhyming pairs like sing and king, alliteration like sweet song and foolish feathers, and opposite pairs such as proud and humble. Never let sweet flattery cloud your good sense!",
+            9: "Let us turn this fable into creative drama! Listen to the Raven's aftermath, invent a smart alternate ending where the Raven keeps his food safe, rewrite the story as crisp speaker dialogues, and craft stick puppets to perform it!",
+            10: "Now we read the clever folktale, Rama to the Rescue. When a thief breaks into a couple's home at night, they stay calm and pretend to argue about naming their baby Rama—shouting Officer Rama's name loudly enough to bring the kotwal rushing in to catch the thief!",
+            12: "Let us review Rescue Grammar and Contractions. Contractions like I'm and don't use an apostrophe to join words. Present Progressive uses is, am, or are plus -ing for actions happening right now, adverbs describe how actions happen, and exclamation marks show strong surprise while question marks ask questions.",
+            14: "Finally, let us practise home safety and narrative writing. Listen to a security guard's safety announcement, write a first-person account to your neighbour describing the rescue, and remember India's emergency helpline number one-one-two!"
+        };
+
+        const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+        const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+        function isIndianMaleVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (femaleBlockList.some(f => name.includes(f))) return false;
+            return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+        }
+
+        function initSpeechEngine() {
+            if (!synth) return;
+            function populateVoices() {
+                allVoices = synth.getVoices() || [];
+                const voiceSelect = document.getElementById('voiceSelect');
+                if (!voiceSelect) return;
+                voiceSelect.innerHTML = '';
+
+                const indianMales = [];
+                const otherMales = [];
+                const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+                allVoices.forEach((v, idx) => {
+                    const name = (v.name || '').toLowerCase();
+                    if (femaleBlockList.some(f => name.includes(f))) return;
+                    if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+                    else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+                });
+
+                const list = indianMales.length > 0 ? indianMales : otherMales;
+                if (list.length === 0) {
+                    allVoices.forEach((v, idx) => {
+                        if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+                            list.push({ v, idx, indian: false });
+                        }
+                    });
+                }
+
+                list.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.idx;
+                    opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+                    voiceSelect.appendChild(opt);
+                });
+
+                if (list.length > 0) {
+                    selectedVoice = list[0].v;
+                    voiceSelect.value = list[0].idx;
+                } else {
+                    selectedVoice = null;
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '👨‍🏫 Male Teacher (Default)';
+                    voiceSelect.appendChild(opt);
+                }
+            }
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+        }
+
+        function onVoiceChange() {
+            const sel = document.getElementById('voiceSelect');
+            const idx = parseInt(sel?.value);
+            if (!isNaN(idx) && allVoices[idx]) {
+                selectedVoice = allVoices[idx];
+                if (isAudioPlaying) speakLecture();
+            }
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying || lectureAutoMode) {
+                lectureAutoMode = false;
+                stopSpeaking();
+            } else {
+                lectureAutoMode = true;
+                speakLecture();
+            }
+        }
+
+        function stopSpeaking() {
+            if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+            currentUtterance = null;
+            if (synth) synth.cancel();
+            if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+            isAudioPlaying = false;
+            updateAudioBtn(false);
+        }
+
+        function updateAudioBtn(playing) {
+            const btn = document.getElementById('audioLectureBtn');
+            const icon = document.getElementById('audioPlayIcon');
+            const txt = document.getElementById('audioButtonText');
+            if (!btn || !icon || !txt) return;
+            if (playing) {
+                btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Stop Lecture';
+            } else {
+                btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+                icon.textContent = '🔊';
+                txt.textContent = 'Teacher Sound Lecture';
+            }
+        }
+
+        function speakLecture() {
+            if (!synth) return;
+            stopSpeaking();
+            if (exerciseSlides.has(currentSlide)) {
+                if (!lectureAutoMode) {
+                    alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, poem, folktale, and skills slides.');
+                }
+                return;
+            }
+            const text = slideLectures[currentSlide];
+            if (!text) return;
+
+            const utt = new SpeechSynthesisUtterance(text);
+            currentUtterance = utt;
+            if (selectedVoice) {
+                utt.voice = selectedVoice;
+                utt.lang = selectedVoice.lang || 'en-IN';
+                utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+            } else {
+                utt.lang = 'en-IN';
+                utt.pitch = 0.72;
+            }
+            utt.rate = 0.90;
+
+            isAudioPlaying = true;
+            updateAudioBtn(true);
+
+            utt.onstart = () => {
+                if (currentUtterance !== utt) return;
+                isAudioPlaying = true;
+                updateAudioBtn(true);
+                speechKeepAliveTimer = setInterval(() => {
+                    if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+                }, 8000);
+            };
+            utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+            utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+            synth.speak(utt);
+        }
+
+        function showSlide(n) {
+            stopSpeaking();
+            currentSlide = Math.max(1, Math.min(totalSlides, n));
+            document.querySelectorAll('.slide-panel').forEach(el => el.classList.add('hidden'));
+            const active = document.getElementById('slide-' + currentSlide);
+            if (active) active.classList.remove('hidden');
+
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${Math.round((currentSlide / totalSlides) * 100)}%`;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 1;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides;
+
+            const audioBtn = document.getElementById('audioLectureBtn');
+            if (audioBtn) audioBtn.classList.toggle('opacity-50', exerciseSlides.has(currentSlide));
+            renderDots();
+
+            if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+                slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+            }
+        }
+
+        function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+        function renderDots() {
+            const box = document.getElementById('slideDots');
+            if (!box) return;
+            box.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.onclick = () => showSlide(i);
+                btn.className = i === currentSlide
+                    ? 'w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs cursor-pointer'
+                    : 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer';
+                box.appendChild(btn);
+            }
+        }
+
+        function makeCards(id, list, btnCls, pfx) {
+            document.getElementById(id).innerHTML = list.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('${pfx}-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg ${btnCls} text-white text-[11px] font-bold shrink-0 cursor-pointer">Answer</button>
+                    </div>
+                    <p id="${pfx}-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800">${item.a}</p>
+                </div>
+            `).join('');
+        }
+
+        const quizQuestions = [
+            { q: 'What did Sage Mahipati ask Rama Natha to collect from banana leaves?', opts: ['Honey', 'Five litres of morning dew', 'Rainwater', 'Rose petals'], ans: 1 },
+            { q: 'Who sold the bananas at the market while Rama Natha tended the crop?', opts: ['His brother', 'Madhumati, his wife', 'Sage Mahipati', 'Rama'], ans: 1 },
+            { q: 'Choose the correct homophone: "Morning ___ glistens on the leaves."', opts: ['due', 'dew', 'do', 'doo'], ans: 1 },
+            { q: 'Join with a connector: "They grew rich ___ they worked hard."', opts: ['before', 'because', 'unless', 'until'], ans: 1 },
+            { q: 'Why did the Raven drop his food in "The Raven and the Fox"?', opts: ['He was sleepy', 'He opened his beak to sing after flattery', 'The branch broke', 'He threw it'], ans: 1 },
+            { q: 'Identify the poetic device in "sweet song" and "foolish feathers":', opts: ['Simile', 'Alliteration', 'Metaphor', 'Personification'], ans: 1 },
+            { q: 'In "Rama to the Rescue", who was Rama?', opts: ['A thief', 'The village kotwal (police officer)', 'A sage', 'A farmer'], ans: 1 },
+            { q: 'How did the couple call Officer Rama without alerting the thief?', opts: ['By ringing a bell', 'By pretending to choose "Rama" as their baby\'s name', 'By throwing stones', 'By whispering'], ans: 1 },
+            { q: 'What is the expanded form of "we\'ll"?', opts: ['we all', 'we will', 'we well', 'were all'], ans: 1 },
+            { q: 'Punctuate: "What a brilliant idea ___"', opts: ['.', '?', '!', ','], ans: 2 }
+        ];
+
+        let quizAnswered = new Set();
+        let quizScore = 0;
+
+        function renderAll() {
+            makeCards('dewQaBox', [
+                { q: 'True/False: Sage Mahipati gave Rama Natha a bottle of magic potion.', a: 'False—he guided Rama Natha to work hard on a banana plantation.' },
+                { q: 'Before-and-After: How did Rama Natha change after six years?', a: 'Before: lazy and chasing shortcuts. After: hardworking, wise, and prosperous.' },
+                { q: 'Sequence: (a) Madhumati sells bananas, (b) Sage gives task, (c) Rama Natha sees real gold.', a: '(b) Sage gives task → (a) Madhumati sells bananas → (c) Rama Natha sees real gold.' },
+                { q: 'What is the moral of "A Bottle of Dew"?', a: 'Honest hard work is the true secret of wealth and success.' }
+            ], 'bg-emerald-600', 'dq');
+
+            makeCards('dewLabBox', [
+                { q: 'Homophone: "The library book is ___ (dew / due) tomorrow."', a: 'due' },
+                { q: 'Homophone: "The baker used fresh ___ (flower / flour) for bread."', a: 'flour' },
+                { q: 'Connector: "___ (As soon as / Before) the sun rose, he gathered dew."', a: 'As soon as' },
+                { q: 'Letter "s" sound: Does "trees" end with /s/ or /z/?', a: '/z/ sound' }
+            ], 'bg-teal-600', 'dl');
+
+            makeCards('ravenQaBox', [
+                { q: 'Why did the Fox praise the Raven\'s feathers and voice?', a: 'To flatter him into opening his beak so the food would fall.' },
+                { q: 'Sequence: (a) Fox eats prize, (b) Raven perches with food, (c) Raven croaks.', a: '(b) Raven perches with food → (c) Raven croaks → (a) Fox eats prize.' },
+                { q: 'Antonyms of "proud" and "foolish":', a: 'humble; wise.' },
+                { q: 'What lesson does the Raven learn?', a: 'Never trust false praise from flatterers.' }
+            ], 'bg-amber-600', 'rq');
+
+            makeCards('ramaQaBox', [
+                { q: 'Odd-One-Out: thief, burglar, robber, kotwal', a: 'kotwal (he is the protector/police officer, not a criminal).' },
+                { q: 'True/False: The couple panicked and screamed "Thief!" immediately.', a: 'False—they stayed calm and used a clever code name "Rama".' },
+                { q: 'Story Elements: Setting & Main Problem of "Rama to the Rescue"?', a: 'Setting: A quiet village house at night. Problem: A thief hides inside.' },
+                { q: 'What quality helped the couple win?', a: 'Presence of mind and calm teamwork.' }
+            ], 'bg-indigo-600', 'mq');
+
+            makeCards('ramaLabBox', [
+                { q: 'Contraction: "do not" → / "I am" →', a: "don't; I'm" },
+                { q: 'Present Progressive: "Officer Rama ___ (patrol) the street now."', a: 'is patrolling' },
+                { q: 'Adverb: "The couple spoke ___ (loud) so Rama could hear."', a: 'loudly' },
+                { q: 'Sentence Type: "Where is the thief hiding?"', a: 'Interrogative sentence (?)' }
+            ], 'bg-purple-600', 'ml');
+
+            document.getElementById('quizGrid').innerHTML = quizQuestions.map((item, qi) => `
+                <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.opts.map((opt, oi) => `
+                            <button type="button" onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-emerald-500 text-[11px] text-slate-200 cursor-pointer">${String.fromCharCode(65 + oi)}. ${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const rtc = [
+                { t: 'RTC 1 — A Bottle of Dew', q: '"There is no magic potion that can turn things into gold. You worked hard on your land..."', a: 'Speaker: Sage Mahipati. Lesson: Effort and diligence create real prosperity.' },
+                { t: 'RTC 2 — The Raven and the Fox', q: '"If you\'d only sing, the birds would call you the King!"', a: 'Speaker: The Fox. Motive: To trick the Raven into dropping his food.' },
+                { t: 'RTC 3 — Rama to the Rescue', q: '"What if our son is in the yard? Let\'s call out: Rama! Rama!"', a: 'Speaker: The clever husband/wife. Result: Kotwal Rama hears and catches the thief.' }
+            ];
+            document.getElementById('cbseRtcBox').innerHTML = rtc.map(r => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-xs font-bold text-amber-300 uppercase">${r.t}</h3>
+                    <blockquote class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">${r.q}</blockquote>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-2.5 py-1 rounded bg-indigo-600 text-xs font-bold cursor-pointer">Show Answer</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">${r.a}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('cbseArBox').innerHTML = `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> Rama Natha finally gained a box full of gold coins. <br><strong>Reason (R):</strong> He and Madhumati worked tirelessly for six years growing and selling bananas.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> The couple in "Rama to the Rescue" outsmarted the burglar without fighting him. <br><strong>Reason (R):</strong> Their calm presence of mind alerted Kotwal Rama silently in code.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+            `;
+
+            const written = [
+                { q: 'Why did Sage Mahipati ask Rama Natha to plant bananas himself? (3M)', a: 'To teach him that honest labour—not magic shortcuts—creates lasting wealth and happiness.' },
+                { q: 'Write a 4-line Dialogue between the Raven and the Fox. (3M)', a: 'Fox: "Good morning, handsome Raven! Surely your voice is sweet as gold?" / Raven: "Caw!" (drops food) / Fox: "Thank you for breakfast—and beware of flatterers!"' },
+                { q: 'Write a Descriptive Paragraph on a Banana. (6M)', a: 'Topic sentence (popular, nutritious fruit) → Appearance (curved, bright yellow peel) → Taste & texture (soft, creamy, sweet) → Varieties & uses (Elaichi, Nendran chips, milkshakes) → Conclusion (energy-packed fruit).' },
+                { q: 'Write a First-Person Narrative Account to a neighbour about catching the thief. (6M)', a: '"Dear Neighbour, last night we heard footsteps inside! Instead of panicking, we pretended to choose our baby\'s name and shouted \'Rama!\' Officer Rama heard us, rushed in, and caught the thief safely."' }
+            ];
+            document.getElementById('cbseWrittenBox').innerHTML = written.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cw-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cw-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            if (quizAnswered.has(qi)) return;
+            quizAnswered.add(qi);
+            const correct = quizQuestions[qi].ans;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qi}-o-${i}`);
+                if (!b) continue;
+                b.disabled = true;
+                if (i === correct) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500 text-[11px] text-emerald-200 font-bold';
+                else if (i === oi) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-rose-600/30 border border-rose-500 text-[11px] text-rose-200 font-bold';
+            }
+            if (oi === correct) quizScore++;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechEngine();
+            renderAll();
+            showSlide(1);
+        });
+    </script>
+</body>
+</html>

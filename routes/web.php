@@ -8,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExamController;
 use App\Http\Controllers\MultimediaController;
 use App\Http\Controllers\QuestionController;
+use App\Http\Controllers\SchoolController;
 use App\Http\Controllers\StandardController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\StudentExamController;
@@ -37,6 +38,12 @@ Route::middleware('auth')->group(function () {
     Route::put('/admin/users/{user}/curriculum', [AdminUserController::class, 'updateCurriculum'])->name('admin.users.curriculum.update');
     Route::delete('/admin/users/{user}', [AdminUserController::class, 'destroy'])->name('admin.users.destroy');
     Route::post('/admin/change-password', [AuthController::class, 'changePassword'])->name('admin.change-password');
+
+    // Admin Schools Management Routes
+    Route::get('/schools', [SchoolController::class, 'index'])->name('schools.index');
+    Route::post('/schools', [SchoolController::class, 'store'])->name('schools.store');
+    Route::put('/schools/{school}', [SchoolController::class, 'update'])->name('schools.update');
+    Route::delete('/schools/{school}', [SchoolController::class, 'destroy'])->name('schools.destroy');
 
     // Standards Management Routes
     Route::get('/standards', [StandardController::class, 'index'])->name('standards.index');

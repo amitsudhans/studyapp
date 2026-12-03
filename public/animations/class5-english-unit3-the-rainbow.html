@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 5 English - Unit 3: The Rainbow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @keyframes sailBoat {
+            0%, 100% { transform: translateX(-8px) rotate(-2deg); }
+            50% { transform: translateX(10px) rotate(2deg); }
+        }
+        @keyframes rainbowGlow {
+            0%, 100% { opacity: 0.72; }
+            50% { opacity: 1; }
+        }
+        .anim-boat { animation: sailBoat 3s ease-in-out infinite; transform-origin: center; }
+        .anim-rainbow { animation: rainbowGlow 2.6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-violet-400 selection:text-slate-950">
+
+    <!-- Top Fixed Header -->
+    <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-30 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-2xl sm:text-3xl">🌈</span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NCERT Class 5 (Santoor)</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30">English • Unit 3</span>
+                        <span class="text-xs text-slate-400 font-medium">Nature's Wonder</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Unit 3: The Rainbow</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+                    <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-violet-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+                        <option value="">Detecting Male Voice...</option>
+                    </select>
+                </div>
+                <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+                    <span id="audioPlayIcon">🔊</span>
+                    <span id="audioButtonText">Teacher Sound Lecture</span>
+                </button>
+                <span class="text-xs font-bold text-violet-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+                    Slide <span id="slideCounter">1 / 14</span>
+                </span>
+            </div>
+        </div>
+        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-rose-400 via-amber-400 to-violet-500 h-1 w-[7%] transition-all duration-300"></div>
+        </div>
+    </header>
+
+    <!-- Main Slides Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+        <!-- SLIDE 1: Poem & Recitation — The Rainbow -->
+        <section id="slide-1" class="slide-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-violet-500/20 text-violet-300 border border-violet-500/30 flex items-center justify-center font-bold text-xs">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Poem &amp; Recitation: The Rainbow</h2>
+                        <p class="text-xs text-slate-400">By Christina Rossetti • Nature's Beauty Above Human Craft</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-300 border border-violet-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-violet-950/30 border border-violet-500/30">
+                        <h3 class="text-sm font-bold text-violet-300 uppercase tracking-wider mb-1">1. Boats, Ships &amp; Sailing Clouds</h3>
+                        <p class="text-xs sm:text-sm text-slate-200"><strong>Boats</strong> sail on rivers and <strong>ships</strong> sail on seas, yet the <strong>clouds</strong> sailing across the sky are far prettier than both!</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">2. A Bridge From Earth to Sky</h3>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">There are bridges on rivers as pretty as you please—but the <strong>rainbow</strong> that bridges heaven, overtops the trees, and builds a road from earth to sky is prettier far than these!</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#020617"/>
+                        <g class="anim-rainbow">
+                            <path d="M55,140 A125,105 0 0,1 305,140" fill="none" stroke="#ef4444" stroke-width="6"/>
+                            <path d="M63,140 A117,97 0 0,1 297,140" fill="none" stroke="#f59e0b" stroke-width="6"/>
+                            <path d="M71,140 A109,89 0 0,1 289,140" fill="none" stroke="#22c55e" stroke-width="6"/>
+                            <path d="M79,140 A101,81 0 0,1 281,140" fill="none" stroke="#38bdf8" stroke-width="6"/>
+                            <path d="M87,140 A93,73 0 0,1 273,140" fill="none" stroke="#a855f7" stroke-width="6"/>
+                        </g>
+                        <path d="M0 155 Q90 144 180 155 T360 155 L360 220 L0 220 Z" fill="#0284c7" opacity="0.55"/>
+                        <g class="anim-boat" transform="translate(155, 134)">
+                            <polygon points="0,12 52,12 42,24 10,24" fill="#d97706"/>
+                            <polygon points="26,-14 44,8 26,10" fill="#fef3c7"/>
+                        </g>
+                        <text x="64" y="198" fill="#d8b4fe" font-size="12" font-weight="bold">Nature's Road From Earth to Sky</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Let Us Think — Bridges & Rainbows -->
+        <section id="slide-2" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Let Us Think: Bridges &amp; Rainbows</h2>
+                        <p class="text-xs text-slate-400">River Crossings • Natural vs. Human-Made Beauty</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">River Crossings &amp; Bridges</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">People cross rivers using wooden bridges, stone bridges, bamboo bridges, ferries, or boats. Bridges connect towns—just as the rainbow connects Earth and Sky in the poet's imagination!</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">When Do We See a Rainbow?</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">We spot a rainbow when <strong>sunlight shines through falling raindrops</strong>! Always look opposite the sun right after a rain shower.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: The Rainbow Check (EXERCISE) -->
+        <section id="slide-3" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">The Rainbow Check</h2>
+                        <p class="text-xs text-slate-400">True/False, Comprehension Q&amp;A &amp; Imagery</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="poemQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 4: Anagrams & Spin-the-Wheel Craft -->
+        <section id="slide-4" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Anagrams &amp; Spin-the-Wheel Craft</h2>
+                        <p class="text-xs text-slate-400">Word Unscrambling • Rhymes, Repetition &amp; Imagery</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Anagrams (Word Unscrambling)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Rearrange all letters of a word to form a new word! Examples: <strong>earth ↔ heart</strong>, <strong>listen ↔ silent</strong>, <strong>flow ↔ wolf</strong>, <strong>boats ↔ boast</strong>.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Poetic Craft (Spin-the-Wheel)</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Rhymes:</strong> <em>seas / please / these</em>.</li>
+                        <li><strong>Repetition:</strong> <em>"sail", "prettier"</em> emphasise wonder.</li>
+                        <li><strong>Imagery:</strong> Picture-painting lines like <em>"bridges heaven"</em> and <em>"overtops the trees"</em>!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Compounds, Noun/Verb Words & "S" Antonyms -->
+        <section id="slide-5" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">5</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Compounds, Noun/Verb Words &amp; "S" Antonyms</h2>
+                        <p class="text-xs text-slate-400">"Friend Words" • Dual Noun/Verb Usage • Antonyms Starting with S</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-purple-300">Compound "Friend Words"</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><em>rain + bow = rainbow</em>, <em>flower + pot = flowerpot</em>, <em>sun + shine = sunshine</em>.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Both Noun &amp; Verb</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>sail:</strong> <em>"The <u>sail</u> (N) is white." / "Boats <u>sail</u> (V) smoothly."</em><br>Also: <em>bridge, colour, rain, water</em>.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Antonyms Beginning with "S"</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><em>big ↔ <u>s</u>mall</em>, <em>fast ↔ <u>s</u>low</em>, <em>happy ↔ <u>s</u>ad</em>, <em>sweet ↔ <u>s</u>our</em>, <em>noisy ↔ <u>s</u>ilent</em>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Grammar & Vocabulary Lab (EXERCISE) -->
+        <section id="slide-6" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">6</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Grammar &amp; Vocabulary Lab</h2>
+                        <p class="text-xs text-slate-400">Anagrams, Dual Noun/Verb &amp; "S" Antonyms Practice</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="grammarLabBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 7: Listen & Speak — Rhymes & Voice Moods -->
+        <section id="slide-7" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">7</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Listen &amp; Speak: Rhymes &amp; Voice Moods</h2>
+                        <p class="text-xs text-slate-400">Sound Rhyming Words &amp; Happy, Angry, Surprised Recitation</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-cyan-300">Let Us Listen: Sound Rhymes</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Generate rhymes by ear: <em>sky / fly / high</em>, <em>boat / coat / float</em>, <em>tree / bee / see</em>, <em>rain / train / brain</em>!</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Let Us Speak: Expressive Voices</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Recite a stanza in three fun moods: <strong>Happy 😊</strong> (bright, bouncy), <strong>Angry 😠</strong> (firm, loud), and <strong>Surprised 😲</strong> (wide-eyed, rising pitch)!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Travel Essay, VIBGYOR & Kitchen Colours -->
+        <section id="slide-8" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">8</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Travel Essay, VIBGYOR &amp; Kitchen Colours</h2>
+                        <p class="text-xs text-slate-400">Travel Paragraph, 7 Rainbow Colours, Kitchen Ingredients &amp; Flowerpot Friend</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-rose-300">Travel Paragraph &amp; VIBGYOR</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Travel Paragraph:</strong> Write where you went, how you travelled (boat/train), and what amazed you.</li>
+                        <li><strong>VIBGYOR:</strong> <strong>V</strong>iolet, <strong>I</strong>ndigo, <strong>B</strong>lue, <strong>G</strong>reen, <strong>Y</strong>ellow, <strong>O</strong>range, <strong>R</strong>ed!</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Kitchen Colours &amp; Flowerpot Friend</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Kitchen hues: <em>Haldi</em> (yellow), <em>Palak</em> (green), <em>Chukandar/Beetroot</em> (red-purple), <em>Mirch</em> (red). Paint and smile on your <strong>Flowerpot Friend</strong>!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Colour Mixing, Boats & Newton's Disc -->
+        <section id="slide-9" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">9</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Colour Mixing, Boats &amp; Newton's Disc</h2>
+                        <p class="text-xs text-slate-400">Mixing Colours, Boat Types, Natural vs. Human-Made &amp; Science Fact</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Colour Mixing</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Red + Yellow = <strong>Orange</strong><br>Blue + Yellow = <strong>Green</strong><br>Red + Blue = <strong>Purple</strong>!</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">Types of Boats</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed"><em>Shikara</em> (Kashmir), <em>Kettuvallam</em> houseboat (Kerala), sailboat, canoe, ferry, and cargo ship.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Newton's Colour Disc</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Spin a disc painted with all 7 VIBGYOR colours fast—and they blend into <strong>white light</strong>!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Colours, Boats & Science Check (EXERCISE) -->
+        <section id="slide-10" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">10</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Colours, Boats &amp; Science Check</h2>
+                        <p class="text-xs text-slate-400">VIBGYOR, Colour Mixing, Boats &amp; Newton's Disc</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="exploreQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 11: CBSE Mastery Quiz (EXERCISE) -->
+        <section id="slide-11" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">11</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Mastery Quiz (10 MCQs)</h2>
+                        <p class="text-xs text-slate-400">Complete Unit 3 Exam Practice</p>
+                    </div>
+                </div>
+                <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">Score: 0 / 10</span>
+            </div>
+            <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- SLIDE 12: CBSE Extract-Based RTC (EXERCISE) -->
+        <section id="slide-12" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">12</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Extract-Based RTC</h2>
+                        <p class="text-xs text-slate-400">Reference to Context from The Rainbow</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseRtcBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 13: CBSE Assertion & Reason (EXERCISE) -->
+        <section id="slide-13" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">13</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Assertion &amp; Reason</h2>
+                        <p class="text-xs text-slate-400">Competency-Based Reasoning Questions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseArBox" class="space-y-4"></div>
+        </section>
+
+        <!-- SLIDE 14: CBSE 3M & 5M Exam Answers (EXERCISE) -->
+        <section id="slide-14" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">14</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE 3M &amp; 5M Exam Answers</h2>
+                        <p class="text-xs text-slate-400">Short, Travel Paragraph &amp; Newton's Disc Solutions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseWrittenBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sticky bottom-0 z-20">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer disabled:opacity-40">
+                ← Prev
+            </button>
+            <div id="slideDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition cursor-pointer disabled:opacity-40">
+                Next →
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 14;
+        let currentSlide = 1;
+        const exerciseSlides = new Set([3, 6, 10, 11, 12, 13, 14]);
+
+        const synth = window.speechSynthesis;
+        let allVoices = [];
+        let selectedVoice = null;
+        let isAudioPlaying = false;
+        let lectureAutoMode = false;
+        let currentUtterance = null;
+        let speechKeepAliveTimer = null;
+        let slideSpeechTimer = null;
+
+        const slideLectures = {
+            1: "Welcome students, to NCERT Class 5 English Santoor, Unit 3, The Rainbow! Christina Rossetti compares human-made wonders with nature's beauty: boats sail on rivers and ships sail on seas, yet clouds sailing across the sky are far prettier—and the rainbow bridging earth to sky is prettier than every river bridge!",
+            2: "Let us think about how people cross rivers using wooden, stone, or bamboo bridges and ferries, and remember when rainbows appear: whenever bright sunlight shines through falling raindrops opposite the sun!",
+            4: "Now let us learn Anagrams and Spin-the-Wheel poetic craft! Anagrams rearrange all letters of a word to form another, like earth and heart, or listen and silent. In the poem, notice crisp rhymes like seas and please, repetition of prettier, and vivid imagery.",
+            5: "Let us study Compound Friend Words, dual Noun-Verb words, and Antonyms starting with S! Words like sail and bridge can work as both nouns and verbs. And look at S-antonyms: big versus small, fast versus slow, and noisy versus silent!",
+            7: "Let us listen and speak together! Generate rhyming words by ear like sky, fly, and high, and try reciting the poem in three expressive voices—happy, angry, and surprised!",
+            8: "Now let us write a short paragraph on a memorable travel experience, chant the seven rainbow colours—VIBGYOR—spot natural colours in our kitchen like yellow haldi and green palak, and design a cheerful Flowerpot Friend!",
+            9: "Finally, let us explore colour mixing, Indian boats like Kashmir's Shikara and Kerala's Kettuvallam, and Sir Isaac Newton's Colour Disc—spin all seven VIBGYOR colours fast and watch them blend into pure white light!"
+        };
+
+        const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+        const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+        function isIndianMaleVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (femaleBlockList.some(f => name.includes(f))) return false;
+            return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+        }
+
+        function initSpeechEngine() {
+            if (!synth) return;
+            function populateVoices() {
+                allVoices = synth.getVoices() || [];
+                const voiceSelect = document.getElementById('voiceSelect');
+                if (!voiceSelect) return;
+                voiceSelect.innerHTML = '';
+
+                const indianMales = [];
+                const otherMales = [];
+                const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+                allVoices.forEach((v, idx) => {
+                    const name = (v.name || '').toLowerCase();
+                    if (femaleBlockList.some(f => name.includes(f))) return;
+                    if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+                    else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+                });
+
+                const list = indianMales.length > 0 ? indianMales : otherMales;
+                if (list.length === 0) {
+                    allVoices.forEach((v, idx) => {
+                        if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+                            list.push({ v, idx, indian: false });
+                        }
+                    });
+                }
+
+                list.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.idx;
+                    opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+                    voiceSelect.appendChild(opt);
+                });
+
+                if (list.length > 0) {
+                    selectedVoice = list[0].v;
+                    voiceSelect.value = list[0].idx;
+                } else {
+                    selectedVoice = null;
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '👨‍🏫 Male Teacher (Default)';
+                    voiceSelect.appendChild(opt);
+                }
+            }
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+        }
+
+        function onVoiceChange() {
+            const sel = document.getElementById('voiceSelect');
+            const idx = parseInt(sel?.value);
+            if (!isNaN(idx) && allVoices[idx]) {
+                selectedVoice = allVoices[idx];
+                if (isAudioPlaying) speakLecture();
+            }
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying || lectureAutoMode) {
+                lectureAutoMode = false;
+                stopSpeaking();
+            } else {
+                lectureAutoMode = true;
+                speakLecture();
+            }
+        }
+
+        function stopSpeaking() {
+            if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+            currentUtterance = null;
+            if (synth) synth.cancel();
+            if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+            isAudioPlaying = false;
+            updateAudioBtn(false);
+        }
+
+        function updateAudioBtn(playing) {
+            const btn = document.getElementById('audioLectureBtn');
+            const icon = document.getElementById('audioPlayIcon');
+            const txt = document.getElementById('audioButtonText');
+            if (!btn || !icon || !txt) return;
+            if (playing) {
+                btn.classList.add('ring-2', 'ring-violet-300', 'animate-pulse');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Stop Lecture';
+            } else {
+                btn.classList.remove('ring-2', 'ring-violet-300', 'animate-pulse');
+                icon.textContent = '🔊';
+                txt.textContent = 'Teacher Sound Lecture';
+            }
+        }
+
+        function speakLecture() {
+            if (!synth) return;
+            stopSpeaking();
+            if (exerciseSlides.has(currentSlide)) {
+                if (!lectureAutoMode) {
+                    alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all poem, grammar, and skills lecture slides.');
+                }
+                return;
+            }
+            const text = slideLectures[currentSlide];
+            if (!text) return;
+
+            const utt = new SpeechSynthesisUtterance(text);
+            currentUtterance = utt;
+            if (selectedVoice) {
+                utt.voice = selectedVoice;
+                utt.lang = selectedVoice.lang || 'en-IN';
+                utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+            } else {
+                utt.lang = 'en-IN';
+                utt.pitch = 0.72;
+            }
+            utt.rate = 0.90;
+
+            isAudioPlaying = true;
+            updateAudioBtn(true);
+
+            utt.onstart = () => {
+                if (currentUtterance !== utt) return;
+                isAudioPlaying = true;
+                updateAudioBtn(true);
+                speechKeepAliveTimer = setInterval(() => {
+                    if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+                }, 8000);
+            };
+            utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+            utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+            synth.speak(utt);
+        }
+
+        function showSlide(n) {
+            stopSpeaking();
+            currentSlide = Math.max(1, Math.min(totalSlides, n));
+            document.querySelectorAll('.slide-panel').forEach(el => el.classList.add('hidden'));
+            const active = document.getElementById('slide-' + currentSlide);
+            if (active) active.classList.remove('hidden');
+
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${Math.round((currentSlide / totalSlides) * 100)}%`;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 1;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides;
+
+            const audioBtn = document.getElementById('audioLectureBtn');
+            if (audioBtn) audioBtn.classList.toggle('opacity-50', exerciseSlides.has(currentSlide));
+            renderDots();
+
+            if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+                slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+            }
+        }
+
+        function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+        function renderDots() {
+            const box = document.getElementById('slideDots');
+            if (!box) return;
+            box.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.onclick = () => showSlide(i);
+                btn.className = i === currentSlide
+                    ? 'w-7 h-7 rounded-lg bg-violet-500 text-slate-950 font-black text-xs cursor-pointer'
+                    : 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer';
+                box.appendChild(btn);
+            }
+        }
+
+        function makeCards(id, list, btnCls, pfx) {
+            document.getElementById(id).innerHTML = list.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('${pfx}-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg ${btnCls} text-white text-[11px] font-bold shrink-0 cursor-pointer">Answer</button>
+                    </div>
+                    <p id="${pfx}-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800">${item.a}</p>
+                </div>
+            `).join('');
+        }
+
+        const quizQuestions = [
+            { q: 'According to the poem "The Rainbow", what is prettier than boats and ships?', opts: ['Trains', 'Clouds sailing across the sky', 'Airplanes', 'Bridges'], ans: 1 },
+            { q: 'What builds a "road from earth to sky"?', opts: ['A tall tower', 'The rainbow', 'A stone bridge', 'A mountain'], ans: 1 },
+            { q: 'Which word is an anagram of "EARTH"?', opts: ['WATER', 'HEART', 'CLOUD', 'TREE'], ans: 1 },
+            { q: 'In "Boats sail on rivers", the word "sail" is used as a:', opts: ['Noun', 'Verb', 'Adjective', 'Pronoun'], ans: 1 },
+            { q: 'Choose an Antonym of "noisy" beginning with the letter S:', opts: ['Sad', 'Silent', 'Slow', 'Small'], ans: 1 },
+            { q: 'What do the letters in VIBGYOR stand for?', opts: ['Seven oceans', 'Seven rainbow colours', 'Seven continents', 'Seven days'], ans: 1 },
+            { q: 'What colour do you get by mixing Blue and Yellow?', opts: ['Orange', 'Purple', 'Green', 'Brown'], ans: 2 },
+            { q: 'Which traditional boat is famous in Kashmir\'s Dal Lake?', opts: ['Submarine', 'Shikara', 'Yacht', 'Ferry'], ans: 1 },
+            { q: 'When a Newton\'s Colour Disc spins very fast, what colour does it appear?', opts: ['Black', 'White', 'Grey', 'Red'], ans: 1 },
+            { q: 'Which kitchen spice gives a bright yellow natural colour?', opts: ['Salt', 'Haldi (Turmeric)', 'Clove', 'Pepper'], ans: 1 }
+        ];
+
+        let quizAnswered = new Set();
+        let quizScore = 0;
+
+        function renderAll() {
+            makeCards('poemQaBox', [
+                { q: 'True/False: The poet thinks river bridges are prettier than the rainbow.', a: 'False—the rainbow is "prettier far than these".' },
+                { q: 'Where do boats sail, and where do ships sail?', a: 'Boats sail on rivers; ships sail on seas.' },
+                { q: 'What does the rainbow "overtop" in the poem?', a: 'The trees!' },
+                { q: 'Name two human-made things and two natural things from the poem.', a: 'Human-made: boats, ships, bridges. Natural: rivers, seas, clouds, rainbow, trees.' }
+            ], 'bg-sky-600', 'pq');
+
+            makeCards('grammarLabBox', [
+                { q: 'Unscramble the Anagram of "SILENT":', a: 'LISTEN' },
+                { q: 'Use "bridge" as a Noun & a Verb:', a: 'Noun: We crossed the bridge. Verb: Kindness can bridge our differences.' },
+                { q: 'Antonyms starting with S: "fast" & "sweet"', a: 'slow; sour' },
+                { q: 'Compound Word: "flower" + "pot" →', a: 'flowerpot' }
+            ], 'bg-purple-600', 'gl');
+
+            makeCards('exploreQaBox', [
+                { q: 'List all 7 colours of VIBGYOR in order:', a: 'Violet, Indigo, Blue, Green, Yellow, Orange, Red.' },
+                { q: 'Colour Mixing: Red + Yellow = ? / Red + Blue = ?', a: 'Orange; Purple.' },
+                { q: 'Name two traditional Indian boats.', a: 'Shikara (Kashmir) and Kettuvallam (Kerala).' },
+                { q: 'What does Newton\'s Colour Disc prove?', a: 'White light is made up of the seven colours of the rainbow.' }
+            ], 'bg-indigo-600', 'eq');
+
+            document.getElementById('quizGrid').innerHTML = quizQuestions.map((item, qi) => `
+                <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.opts.map((opt, oi) => `
+                            <button type="button" onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-violet-500 text-[11px] text-slate-200 cursor-pointer">${String.fromCharCode(65 + oi)}. ${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const rtc = [
+                { t: 'RTC 1 — Clouds & Seas', q: '"Boats sail on the rivers, / And ships sail on the seas; / But clouds that sail across the sky / Are prettier far than these."', a: 'Poet: Christina Rossetti. Comparison: Natural clouds sailing across the sky are far lovelier than human-made boats and ships.' },
+                { t: 'RTC 2 — The Bow Bridges Heaven', q: '"But the bow that bridges heaven, / And overtops the trees, / And builds a road from earth to sky..."', a: 'What is "the bow"? The rainbow. Device: Vivid visual imagery.' }
+            ];
+            document.getElementById('cbseRtcBox').innerHTML = rtc.map(r => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-xs font-bold text-amber-300 uppercase">${r.t}</h3>
+                    <blockquote class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">${r.q}</blockquote>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-2.5 py-1 rounded bg-indigo-600 text-xs font-bold cursor-pointer">Show Answer</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">${r.a}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('cbseArBox').innerHTML = `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> Christina Rossetti calls the rainbow prettier than bridges on rivers. <br><strong>Reason (R):</strong> It arches above trees with seven colours, seemingly linking Earth and Sky.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> A rapidly spinning Newton\'s Colour Disc looks white. <br><strong>Reason (R):</strong> White sunlight is composed of all seven VIBGYOR colours combined.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+            `;
+
+            const written = [
+                { q: 'Why does the poet admire clouds and rainbows more than boats and bridges? (3M)', a: 'Because clouds and rainbows are natural wonders of unmatched grace and colour, soaring freely across the sky.' },
+                { q: 'Write 3 sentences using Antonyms that start with "S" (small, slow, silent). (3M)', a: '1. An ant is small compared to an elephant. 2. A tortoise is slow, not fast. 3. The library stayed silent during reading time.' },
+                { q: 'Write a short Paragraph on a Travel Experience involving a boat or train. (5M)', a: 'Last winter, I visited Nainital with my family and enjoyed a peaceful boat ride across the emerald lake. Cool breezes splashed gently as ducks swam beside us, and a bright rainbow appeared over the misty hills—making it an unforgettable trip!' },
+                { q: 'Explain Newton\'s Colour Disc and how it relates to a Rainbow. (5M)', a: 'A rainbow splits white sunlight into seven VIBGYOR colours through raindrops. Conversely, Newton\'s Colour Disc has seven VIBGYOR segments—when spun rapidly, our eyes blend them back into white!' }
+            ];
+            document.getElementById('cbseWrittenBox').innerHTML = written.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cw-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cw-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            if (quizAnswered.has(qi)) return;
+            quizAnswered.add(qi);
+            const correct = quizQuestions[qi].ans;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qi}-o-${i}`);
+                if (!b) continue;
+                b.disabled = true;
+                if (i === correct) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500 text-[11px] text-emerald-200 font-bold';
+                else if (i === oi) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-rose-600/30 border border-rose-500 text-[11px] text-rose-200 font-bold';
+            }
+            if (oi === correct) quizScore++;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechEngine();
+            renderAll();
+            showSlide(1);
+        });
+    </script>
+</body>
+</html>

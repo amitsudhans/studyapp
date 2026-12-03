@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 5 English - Unit 1: Papa's Spectacles (Let's Have Fun)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @keyframes specsBounce {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        @keyframes lensGleam {
+            0%, 100% { opacity: 0.35; }
+            50% { opacity: 0.9; }
+        }
+        .anim-specs { animation: specsBounce 2.8s ease-in-out infinite; transform-origin: center; }
+        .anim-gleam { animation: lensGleam 2.4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Top Fixed Header -->
+    <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-30 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-2xl sm:text-3xl">👓</span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NCERT Class 5 (Santoor)</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">English • Unit 1</span>
+                        <span class="text-xs text-slate-400 font-medium">Let's Have Fun</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Unit 1: Papa's Spectacles</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+                    <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-amber-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+                        <option value="">Detecting Male Voice...</option>
+                    </select>
+                </div>
+                <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+                    <span id="audioPlayIcon">🔊</span>
+                    <span id="audioButtonText">Teacher Sound Lecture</span>
+                </button>
+                <span class="text-xs font-bold text-amber-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+                    Slide <span id="slideCounter">1 / 14</span>
+                </span>
+            </div>
+        </div>
+        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-amber-400 via-sky-400 to-emerald-500 h-1 w-[7%] transition-all duration-300"></div>
+        </div>
+    </header>
+
+    <!-- Main Slides Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+        <!-- SLIDE 1: Poem & Recitation -->
+        <section id="slide-1" class="slide-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Poem &amp; Recitation: Papa's Spectacles</h2>
+                        <p class="text-xs text-slate-400">Funny Search • Reciting with Rhythm • Key Vocabulary</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+                        <h3 class="text-sm font-bold text-amber-300 uppercase tracking-wider mb-1">1. The Great Household Hunt!</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Papa loses his <strong>spectacles</strong>! He hunts high and low—under chairs, behind doors, inside cupboards, and even in the kitchen—looking everywhere with a puzzled frown.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-emerald-300 mb-1">2. The Hilarious Surprise</h3>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">Just when everyone is tired of searching, his child bursts out laughing—because the missing spectacles were resting right on <strong>Papa's own forehead / head</strong> all along! Key words: <em>spectacles, search, peek, puzzled, chuckle</em>.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#020617"/>
+                        <g class="anim-specs" transform="translate(180, 100)">
+                            <circle cx="-46" cy="0" r="32" fill="#0ea5e9" opacity="0.25" stroke="#fbbf24" stroke-width="5"/>
+                            <circle cx="46" cy="0" r="32" fill="#0ea5e9" opacity="0.25" stroke="#fbbf24" stroke-width="5"/>
+                            <path d="M-14,0 Q0,-12 14,0" stroke="#fbbf24" stroke-width="5" fill="none"/>
+                            <line x1="-60" y1="-12" x2="-40" y2="-22" stroke="#fde047" stroke-width="3" class="anim-gleam"/>
+                            <line x1="32" y1="-12" x2="52" y2="-22" stroke="#fde047" stroke-width="3" class="anim-gleam"/>
+                        </g>
+                        <text x="64" y="192" fill="#fcd34d" font-size="12" font-weight="bold">Right on Papa's Own Forehead!</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Let Us Think — Chores & Misplaced Items -->
+        <section id="slide-2" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Let Us Think: Chores &amp; Misplaced Items</h2>
+                        <p class="text-xs text-slate-400">Daily Chores • Home &amp; School Misplaced Items Chart</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">Daily Chores &amp; Helping at Home</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Just like helping Papa find his glasses, small daily chores—tidying books, watering plants, setting the table, and keeping keys in one spot—make family life smooth and joyful!</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Misplaced Items: Home vs. School</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>At Home:</strong> Spectacles, TV remote, keys, socks, wallet.</li>
+                        <li><strong>At School:</strong> Eraser, pencil box, water bottle, ruler, ID card.</li>
+                        <li><strong>Smart Habit:</strong> Always keep things in a fixed place!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Papa's Spectacles Check (EXERCISE) -->
+        <section id="slide-3" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Papa's Spectacles Check</h2>
+                        <p class="text-xs text-slate-400">Comprehension Q&amp;A &amp; Misplaced Items Practice</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="poemQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 4: Word Order & "A Pair Of..." -->
+        <section id="slide-4" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Word Order &amp; "A Pair Of..."</h2>
+                        <p class="text-xs text-slate-400">Ascending Order (Size/Weight/Value) &amp; Collective Noun Phrases</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Ascending Order Classification</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Arrange items from smallest to largest (or lightest to heaviest / lowest to highest value):<br><strong>Size:</strong> <em>button → spectacles → pillow → cupboard</em>.<br><strong>Value:</strong> <em>coin → note → gold bangle</em>.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Collective Phrase: "A Pair of..."</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Items with two matching parts take <strong>"a pair of"</strong>: <em>a pair of spectacles, a pair of scissors, a pair of shoes, a pair of trousers, a pair of gloves</em>!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Prepositions, Spelling & Antonyms -->
+        <section id="slide-5" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">5</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Prepositions, Spelling &amp; Antonyms</h2>
+                        <p class="text-xs text-slate-400">Position Words in Story, Correct Spellings &amp; Opposites</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-purple-300">Prepositions</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Show where something is: <em><u>under</u> the chair, <u>inside</u> the drawer, <u>behind</u> the door, <u>on</u> his head</em>.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Spelling Identification</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Spot tricky spellings accurately: <em>s-p-e-c-t-a-c-l-e-s</em>, <em>c-u-p-b-o-a-r-d</em>, <em>f-o-r-e-h-e-a-d</em>.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Antonyms (Opposites)</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><em>find ↔ lose</em>, <em>up ↔ down</em>, <em>laugh ↔ cry</em>, <em>inside ↔ outside</em>, <em>remember ↔ forget</em>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Grammar & Antonyms Lab (EXERCISE) -->
+        <section id="slide-6" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">6</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Grammar &amp; Antonyms Lab</h2>
+                        <p class="text-xs text-slate-400">Pair Of, Prepositions, Spelling &amp; Antonyms Crossword Clues</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="grammarLabBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 7: Speak & Listen — Words for Father & Sound Pairs -->
+        <section id="slide-7" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">7</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Speak &amp; Listen: Words for Father &amp; Sound Pairs</h2>
+                        <p class="text-xs text-slate-400">Regional Terms for Father &amp; Same vs. Different Word Sounds</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-cyan-300">Let Us Speak: Regional Words for "Father"</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Across India, children call their father with love: <strong>Papa, Pitaji, Baba, Abbu, Appa, Bapu, Daddy, Tata</strong>! Share what you call your father at home.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Let Us Listen: Same vs. Different Sounds</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Listen carefully to word pairs: <strong>Same sound:</strong> <em>see / sea</em>, <em>pair / pear</em>. <strong>Different sound:</strong> <em>pin / bin</em>, <em>seat / sit</em>, <em>glass / grass</em>!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Story Craft — Poem to Narrative -->
+        <section id="slide-8" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">8</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Story Craft: Poem to Narrative</h2>
+                        <p class="text-xs text-slate-400">Turning "Papa's Spectacles" into a Paragraph Story</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">1. Beginning (Setting)</h3>
+                    <p class="text-xs text-slate-300">Introduce Papa on a sunny morning wanting to read the newspaper—but his spectacles are missing!</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">2. Middle (The Search)</h3>
+                    <p class="text-xs text-slate-300">Use past-tense verbs and prepositions: he <em>looked under</em> the sofa, <em>checked inside</em> the drawer, and <em>asked</em> everyone.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">3. Ending (Funny Reveal)</h3>
+                    <p class="text-xs text-slate-300">His child laughed and pointed right at Papa's forehead—everyone chuckled together!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Fun Puzzles — Matchsticks, Illusion & Riddle -->
+        <section id="slide-9" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">9</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Fun Puzzles: Matchsticks, Illusion &amp; Riddle</h2>
+                        <p class="text-xs text-slate-400">Let Us Do &amp; Just for Fun Brainteasers</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Matchstick &amp; Letter-Spotting</h3>
+                    <p class="text-xs text-slate-300">Move 2 matchsticks to turn one square into two—or spot hidden letters inside picture grids!</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">Visual Illusion</h3>
+                    <p class="text-xs text-slate-300">Look closely at optical illusions—two lines of equal length can appear different because of arrow tips!</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Just for Fun: Riddle</h3>
+                    <p class="text-xs text-slate-300"><em>"I have two eyes but cannot see; I sit on your nose to help you read—what am I?"</em> → <strong>Spectacles!</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Puzzles & Word Pairs Check (EXERCISE) -->
+        <section id="slide-10" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">10</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Puzzles &amp; Word Pairs Check</h2>
+                        <p class="text-xs text-slate-400">Same vs. Different Sounds, Ascending Order &amp; Riddles</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="puzzleQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 11: CBSE Mastery Quiz (EXERCISE) -->
+        <section id="slide-11" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">11</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Mastery Quiz (10 MCQs)</h2>
+                        <p class="text-xs text-slate-400">Complete Unit 1 Exam Practice</p>
+                    </div>
+                </div>
+                <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">Score: 0 / 10</span>
+            </div>
+            <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- SLIDE 12: CBSE Extract-Based RTC (EXERCISE) -->
+        <section id="slide-12" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">12</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Extract-Based RTC</h2>
+                        <p class="text-xs text-slate-400">Reference to Context from Papa's Spectacles</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseRtcBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 13: CBSE Assertion & Reason (EXERCISE) -->
+        <section id="slide-13" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">13</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Assertion &amp; Reason</h2>
+                        <p class="text-xs text-slate-400">Competency-Based Reasoning Questions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseArBox" class="space-y-4"></div>
+        </section>
+
+        <!-- SLIDE 14: CBSE 3M & 5M Exam Answers (EXERCISE) -->
+        <section id="slide-14" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">14</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE 3M &amp; 5M Exam Answers</h2>
+                        <p class="text-xs text-slate-400">Short, Story Transformation &amp; Value-Based Solutions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseWrittenBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sticky bottom-0 z-20">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer disabled:opacity-40">
+                ← Prev
+            </button>
+            <div id="slideDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition cursor-pointer disabled:opacity-40">
+                Next →
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 14;
+        let currentSlide = 1;
+        const exerciseSlides = new Set([3, 6, 10, 11, 12, 13, 14]);
+
+        const synth = window.speechSynthesis;
+        let allVoices = [];
+        let selectedVoice = null;
+        let isAudioPlaying = false;
+        let lectureAutoMode = false;
+        let currentUtterance = null;
+        let speechKeepAliveTimer = null;
+        let slideSpeechTimer = null;
+
+        const slideLectures = {
+            1: "Welcome students, to NCERT Class 5 English Santoor, Unit 1, Let's Have Fun! We begin with the humorous poem, Papa's Spectacles. Papa searches everywhere—under chairs, behind doors, and inside cupboards—for his missing glasses, until his child laughs and points right at Papa's own forehead!",
+            2: "Let us think about daily chores and misplaced items! At home we often misplace keys, remotes, or spectacles, while at school we misplace erasers or bottles. Keeping things in one fixed spot saves time and helps our family!",
+            4: "Now let us learn Word Order and the collective phrase A Pair Of. We can arrange items in ascending order of size, weight, or value—like button, spectacles, pillow, cupboard. And objects with two matching parts take a pair of, such as a pair of spectacles or a pair of scissors!",
+            5: "Let us study Prepositions, Spelling, and Antonyms. Prepositions like under, inside, behind, and on tell us exact positions. Watch tricky spellings like spectacles and cupboard, and match opposites like find and lose, or laugh and cry!",
+            7: "Let us speak and listen together! Across India, children lovingly call their father Papa, Pitaji, Baba, Abbu, or Appa. Also listen closely to word pairs: see and sea sound the same, while pin and bin or seat and sit sound different!",
+            8: "Now let us transform the poem Papa's Spectacles into a narrative story! Start with the morning setting, describe Papa's search using prepositions and past-tense verbs, and finish with the funny reveal on his forehead!",
+            9: "Finally, let's have fun with brainteasers! Try moving matchsticks to form new shapes, notice how optical illusions trick our eyes, and solve our riddle: what has two eyes, sits on your nose, and helps you read? Spectacles!"
+        };
+
+        const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+        const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+        function isIndianMaleVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (femaleBlockList.some(f => name.includes(f))) return false;
+            return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+        }
+
+        function initSpeechEngine() {
+            if (!synth) return;
+            function populateVoices() {
+                allVoices = synth.getVoices() || [];
+                const voiceSelect = document.getElementById('voiceSelect');
+                if (!voiceSelect) return;
+                voiceSelect.innerHTML = '';
+
+                const indianMales = [];
+                const otherMales = [];
+                const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+                allVoices.forEach((v, idx) => {
+                    const name = (v.name || '').toLowerCase();
+                    if (femaleBlockList.some(f => name.includes(f))) return;
+                    if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+                    else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+                });
+
+                const list = indianMales.length > 0 ? indianMales : otherMales;
+                if (list.length === 0) {
+                    allVoices.forEach((v, idx) => {
+                        if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+                            list.push({ v, idx, indian: false });
+                        }
+                    });
+                }
+
+                list.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.idx;
+                    opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+                    voiceSelect.appendChild(opt);
+                });
+
+                if (list.length > 0) {
+                    selectedVoice = list[0].v;
+                    voiceSelect.value = list[0].idx;
+                } else {
+                    selectedVoice = null;
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '👨‍🏫 Male Teacher (Default)';
+                    voiceSelect.appendChild(opt);
+                }
+            }
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+        }
+
+        function onVoiceChange() {
+            const sel = document.getElementById('voiceSelect');
+            const idx = parseInt(sel?.value);
+            if (!isNaN(idx) && allVoices[idx]) {
+                selectedVoice = allVoices[idx];
+                if (isAudioPlaying) speakLecture();
+            }
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying || lectureAutoMode) {
+                lectureAutoMode = false;
+                stopSpeaking();
+            } else {
+                lectureAutoMode = true;
+                speakLecture();
+            }
+        }
+
+        function stopSpeaking() {
+            if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+            currentUtterance = null;
+            if (synth) synth.cancel();
+            if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+            isAudioPlaying = false;
+            updateAudioBtn(false);
+        }
+
+        function updateAudioBtn(playing) {
+            const btn = document.getElementById('audioLectureBtn');
+            const icon = document.getElementById('audioPlayIcon');
+            const txt = document.getElementById('audioButtonText');
+            if (!btn || !icon || !txt) return;
+            if (playing) {
+                btn.classList.add('ring-2', 'ring-amber-300', 'animate-pulse');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Stop Lecture';
+            } else {
+                btn.classList.remove('ring-2', 'ring-amber-300', 'animate-pulse');
+                icon.textContent = '🔊';
+                txt.textContent = 'Teacher Sound Lecture';
+            }
+        }
+
+        function speakLecture() {
+            if (!synth) return;
+            stopSpeaking();
+            if (exerciseSlides.has(currentSlide)) {
+                if (!lectureAutoMode) {
+                    alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all poem, grammar, and skills lecture slides.');
+                }
+                return;
+            }
+            const text = slideLectures[currentSlide];
+            if (!text) return;
+
+            const utt = new SpeechSynthesisUtterance(text);
+            currentUtterance = utt;
+            if (selectedVoice) {
+                utt.voice = selectedVoice;
+                utt.lang = selectedVoice.lang || 'en-IN';
+                utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+            } else {
+                utt.lang = 'en-IN';
+                utt.pitch = 0.72;
+            }
+            utt.rate = 0.90;
+
+            isAudioPlaying = true;
+            updateAudioBtn(true);
+
+            utt.onstart = () => {
+                if (currentUtterance !== utt) return;
+                isAudioPlaying = true;
+                updateAudioBtn(true);
+                speechKeepAliveTimer = setInterval(() => {
+                    if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+                }, 8000);
+            };
+            utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+            utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+            synth.speak(utt);
+        }
+
+        function showSlide(n) {
+            stopSpeaking();
+            currentSlide = Math.max(1, Math.min(totalSlides, n));
+            document.querySelectorAll('.slide-panel').forEach(el => el.classList.add('hidden'));
+            const active = document.getElementById('slide-' + currentSlide);
+            if (active) active.classList.remove('hidden');
+
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${Math.round((currentSlide / totalSlides) * 100)}%`;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 1;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides;
+
+            const audioBtn = document.getElementById('audioLectureBtn');
+            if (audioBtn) audioBtn.classList.toggle('opacity-50', exerciseSlides.has(currentSlide));
+            renderDots();
+
+            if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+                slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+            }
+        }
+
+        function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+        function renderDots() {
+            const box = document.getElementById('slideDots');
+            if (!box) return;
+            box.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.onclick = () => showSlide(i);
+                btn.className = i === currentSlide
+                    ? 'w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-black text-xs cursor-pointer'
+                    : 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer';
+                box.appendChild(btn);
+            }
+        }
+
+        function makeCards(id, list, btnCls, pfx) {
+            document.getElementById(id).innerHTML = list.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('${pfx}-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg ${btnCls} text-white text-[11px] font-bold shrink-0 cursor-pointer">Answer</button>
+                    </div>
+                    <p id="${pfx}-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800">${item.a}</p>
+                </div>
+            `).join('');
+        }
+
+        const quizQuestions = [
+            { q: 'Where were Papa\'s missing spectacles actually resting?', opts: ['Under the bed', 'On his own forehead / head', 'Inside the fridge', 'In the garden'], ans: 1 },
+            { q: 'Who spotted Papa\'s missing spectacles?', opts: ['His neighbour', 'His child / narrator', 'The postman', 'His dog'], ans: 1 },
+            { q: 'Which collective phrase fits "scissors" and "trousers"?', opts: ['A bunch of', 'A pair of', 'A herd of', 'A fleet of'], ans: 1 },
+            { q: 'Arrange in Ascending Order (Size):', opts: ['cupboard, chair, button', 'button, spectacles, pillow, cupboard', 'pillow, button, cupboard', 'None'], ans: 1 },
+            { q: 'Preposition: "Papa looked ___ the table for his glasses."', opts: ['under', 'between', 'into', 'through'], ans: 0 },
+            { q: 'Choose the correct spelling:', opts: ['Spectacels', 'Spectacles', 'Spectakles', 'Spectacls'], ans: 1 },
+            { q: 'Antonym of "lose" is:', opts: ['drop', 'find', 'hide', 'miss'], ans: 1 },
+            { q: 'Which pair of words has the SAME sound?', opts: ['pin / bin', 'see / sea', 'seat / sit', 'glass / grass'], ans: 1 },
+            { q: 'Which is a regional Indian word for "Father"?', opts: ['Pitaji / Appa', 'Didi', 'Nani', 'Mausi'], ans: 0 },
+            { q: 'Riddle: "I have two eyes, sit on your nose, and help you read—who am I?"', opts: ['A watch', 'Spectacles', 'A spoon', 'A cap'], ans: 1 }
+        ];
+
+        let quizAnswered = new Set();
+        let quizScore = 0;
+
+        function renderAll() {
+            makeCards('poemQaBox', [
+                { q: 'What was Papa searching for all around the house?', a: 'His missing pair of spectacles.' },
+                { q: 'Name three places Papa checked during his search.', a: 'Under chairs, behind doors, and inside drawers/cupboards.' },
+                { q: 'Why did the child burst out laughing at the end?', a: 'Because Papa\'s spectacles were sitting right on his own forehead!' },
+                { q: 'Name two items commonly misplaced at school.', a: 'Eraser, pencil, ruler, water bottle.' }
+            ], 'bg-sky-600', 'pq');
+
+            makeCards('grammarLabBox', [
+                { q: 'Collective Phrase: "Mother bought ___ (a pair of / a bunch of) scissors."', a: 'a pair of' },
+                { q: 'Preposition: "The keys were hiding ___ (under / between) the newspaper."', a: 'under' },
+                { q: 'Antonyms of "remember" and "inside":', a: 'forget; outside' },
+                { q: 'Pick the correct spelling: "cubboard" or "cupboard"?', a: 'cupboard' }
+            ], 'bg-purple-600', 'gl');
+
+            makeCards('puzzleQaBox', [
+                { q: 'Same or Different Sound? "pair / pear" vs. "pin / bin"', a: 'pair / pear → Same sound; pin / bin → Different sound.' },
+                { q: 'Ascending Order (Weight): feather, brick, book', a: 'feather → book → brick.' },
+                { q: 'Matchstick Puzzle: How many matchsticks are needed to form 1 square?', a: '4 matchsticks (and 7 for 2 joined squares!).' },
+                { q: 'Riddle: "What has a neck, no head, and wears a cap?"', a: 'A Bottle!' }
+            ], 'bg-indigo-600', 'pz');
+
+            document.getElementById('quizGrid').innerHTML = quizQuestions.map((item, qi) => `
+                <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.opts.map((opt, oi) => `
+                            <button type="button" onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-amber-500 text-[11px] text-slate-200 cursor-pointer">${String.fromCharCode(65 + oi)}. ${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const rtc = [
+                { t: 'RTC 1 — The Search', q: '"Papa hunted high and low, / Where could his spectacles go?"', a: 'Mood: Playful suspense. Meaning: Papa checked every corner of the house without success.' },
+                { t: 'RTC 2 — The Funny Ending', q: '"Look up, Papa! You\'ll laugh instead— / Your glasses sit upon your head!"', a: 'Why is this funny? Papa had been wearing the very glasses he was frantically searching for!' }
+            ];
+            document.getElementById('cbseRtcBox').innerHTML = rtc.map(r => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-xs font-bold text-amber-300 uppercase">${r.t}</h3>
+                    <blockquote class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">${r.q}</blockquote>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-2.5 py-1 rounded bg-indigo-600 text-xs font-bold cursor-pointer">Show Answer</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">${r.a}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('cbseArBox').innerHTML = `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> Papa could not find his spectacles inside any drawer or cupboard. <br><strong>Reason (R):</strong> They were resting on his own forehead all along.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> We say "a pair of spectacles" instead of "a spectacle". <br><strong>Reason (R):</strong> Spectacles consist of two joined lenses and frames used together.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+            `;
+
+            const written = [
+                { q: 'Why does "Papa\'s Spectacles" make readers smile? (3M)', a: 'Because Papa frantically searches the entire house for glasses that are sitting right on his own head—a relatable, funny family moment!' },
+                { q: 'List 3 daily chores children can do to help at home. (3M)', a: '1. Keeping school bags and books tidy. 2. Watering indoor plants. 3. Keeping keys or glasses in a fixed spot.' },
+                { q: 'Transform the poem "Papa\'s Spectacles" into a short Narrative Story. (5M)', a: 'One morning, Papa wanted to read the newspaper but could not find his spectacles. He searched under the sofa, behind the door, and inside the cupboard. Just as he sat down tiredly, his child giggled and pointed at his forehead—the missing glasses had been sitting there all along!' },
+                { q: 'Write 4 sentences using "a pair of..." with different items. (5M)', a: '1. Papa lost a pair of spectacles. 2. Tailor uses a pair of scissors. 3. I polished a pair of black shoes. 4. She wore a pair of warm woollen gloves.' }
+            ];
+            document.getElementById('cbseWrittenBox').innerHTML = written.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cw-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cw-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            if (quizAnswered.has(qi)) return;
+            quizAnswered.add(qi);
+            const correct = quizQuestions[qi].ans;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qi}-o-${i}`);
+                if (!b) continue;
+                b.disabled = true;
+                if (i === correct) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500 text-[11px] text-emerald-200 font-bold';
+                else if (i === oi) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-rose-600/30 border border-rose-500 text-[11px] text-rose-200 font-bold';
+            }
+            if (oi === correct) quizScore++;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechEngine();
+            renderAll();
+            showSlide(1);
+        });
+    </script>
+</body>
+</html>

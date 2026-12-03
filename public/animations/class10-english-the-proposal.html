@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 10 English - Chapter 9: The Proposal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        @keyframes barkShake {
+            0%, 100% { transform: translateX(0px); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        .anim-heart { animation: pulseHeart 1.4s ease-in-out infinite; transform-origin: center; }
+        .anim-bark { animation: barkShake 1.8s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-rose-400 selection:text-slate-950">
+
+    <!-- Top Fixed Header -->
+    <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-30 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-2xl sm:text-3xl">💍</span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NCERT Class 10</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">English • First Flight</span>
+                        <span class="text-xs text-slate-400 font-medium">Chapter 9</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">The Proposal (One-Act Farce by Anton Chekhov)</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+                    <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-rose-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+                        <option value="">Detecting Male Voice...</option>
+                    </select>
+                </div>
+                <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+                    <span id="audioPlayIcon">🔊</span>
+                    <span id="audioButtonText">Teacher Sound Lecture</span>
+                </button>
+                <span class="text-xs font-bold text-rose-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+                    Slide <span id="slideCounter">1 / 15</span>
+                </span>
+            </div>
+        </div>
+        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-rose-500 via-amber-400 to-indigo-500 h-1 w-[7%] transition-all duration-300"></div>
+        </div>
+    </header>
+
+    <!-- Main Slides Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+        <!-- SLIDE 1: Before You Read & Cast of Characters -->
+        <section id="slide-1" class="slide-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Before You Read &amp; Cast of Characters</h2>
+                        <p class="text-xs text-slate-400">By Anton Chekhov • Russian Weddings Cultural Note • 3 Characters</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+                <h3 class="text-sm font-bold text-rose-300 uppercase tracking-wider mb-1">Before You Read: Russian Weddings &amp; Satire</h3>
+                <p class="text-xs sm:text-sm text-slate-200">In 19th-century Russia, wealthy landowners often arranged marriages to unite estates and grow richer rather than out of romance. Anton Chekhov turns this greed and pride into a hilarious one-act farce!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+                    <h3 class="font-bold text-amber-300 text-sm">1. Stepan Chubukov</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">A wealthy, dramatic landowner—desperate to marry off his daughter, quick to flatter ("my angel") and even quicker to hurl insults.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+                    <h3 class="font-bold text-rose-300 text-sm">2. Natalya Stepanovna</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Chubukov's 25-year-old daughter—an excellent housekeeper, argumentative, stubborn, and secretly eager to get married.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+                    <h3 class="font-bold text-sky-300 text-sm">3. Ivan Lomov</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">A 35-year-old nervous neighbour—hypochondriac with constant palpitations, seeking a practical, well-off wife.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Act I — Nervous Proposal & Oxen Meadows -->
+        <section id="slide-2" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Act I: Nervous Proposal &amp; Oxen Meadows</h2>
+                        <p class="text-xs text-slate-400">Evening Dress • Palpitations • First Bitter Quarrel</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">1. Formal Visit &amp; Joyful Welcome</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Lomov arrives in evening dress and white gloves. When he whispers he came to ask for Natalya's hand, Chubukov hugs him tearfully and rushes to call her.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-rose-300 mb-1">2. Derailing Into Oxen Meadows</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Instead of proposing, nervous Lomov mentions their families' old friendship and claims <strong>"my Oxen Meadows"</strong> touch her birchwoods. Natalya fires back: <em>"Oxen Meadows are ours!"</em></p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-sky-300 mb-1">3. Insults &amp; Exit</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Chubukov backs Natalya, calling Lomov a land-grabber; Lomov's heart pounds and he staggers out threatening court action.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#0f172a"/>
+                        <rect x="30" y="95" width="300" height="80" rx="10" fill="#15803d" opacity="0.5"/>
+                        <text x="115" y="140" fill="#bbf7d0" font-size="13" font-weight="bold">Oxen Meadows (5 Dessiatins)</text>
+                        <circle class="anim-heart" cx="180" cy="50" r="18" fill="#e11d48" opacity="0.8"/>
+                        <text x="148" y="55" fill="#fff" font-size="11" font-weight="bold">⚡ 300 Rs</text>
+                        <text x="85" y="198" fill="#fda4af" font-size="11" font-weight="bold">Proposal Forgotten Over 5 Acres!</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Act II — Hysterical Recall & Dog Fight -->
+        <section id="slide-3" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Act II: Hysterical Recall &amp; Dog Fight</h2>
+                        <p class="text-xs text-slate-400">"Fetch Him Back!" • Guess (125 Rs) vs Squeezer (85 Rs)</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-rose-300 mb-1">1. "He Came to Propose!"</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">When Chubukov reveals Lomov came to propose, Natalya collapses in hysterics: <em>"Fetch him back! Quick!"</em></p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-sky-300 mb-1">2. Second Fight: Guess vs Squeezer</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Natalya tries polite small talk about hunting—sparking a fresh shouting match! Lomov boasts his dog <strong>Guess</strong> cost 125 roubles; Natalya mocks Guess as old and claims her <strong>Squeezer</strong> (85 roubles) is far superior, while Lomov calls Squeezer <em>overshot</em>!</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#0f172a"/>
+                        <g class="anim-bark" transform="translate(95, 115)">
+                            <rect x="-25" y="-12" width="50" height="28" rx="8" fill="#d97706"/>
+                            <circle cx="26" cy="-14" r="12" fill="#f59e0b"/>
+                            <text x="-22" y="38" fill="#fcd34d" font-size="11" font-weight="bold">Guess (125 Rs)</text>
+                        </g>
+                        <text x="170" y="118" fill="#f43f5e" font-size="14" font-weight="bold">VS</text>
+                        <g class="anim-bark" transform="translate(265, 115)">
+                            <rect x="-25" y="-12" width="50" height="28" rx="8" fill="#64748b"/>
+                            <circle cx="-26" cy="-14" r="12" fill="#94a3b8"/>
+                            <text x="-30" y="38" fill="#cbd5e1" font-size="11" font-weight="bold">Squeezer (85 Rs)</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Act III — Fainting & Chaotic Engagement -->
+        <section id="slide-4" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Act III: Fainting &amp; Chaotic Engagement</h2>
+                        <p class="text-xs text-slate-400">Collapse in the Chair • Forced Blessing • Non-Stop Bickering</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-rose-300 text-sm">1. Lomov Collapses</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Exhausted by screaming, Lomov's foot goes numb, his heart stops, and he faints into an armchair—causing Natalya to wail: <em>"He's dead!"</em></p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-amber-300 text-sm">2. "Kiss and Be Damned!"</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">The moment Lomov stirs, frantic Chubukov shoves Natalya's hand into his: <em>"She's willing! Hurry up and get married—kiss and be damned to you!"</em></p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-emerald-300 text-sm">3. Champagne &amp; More Fighting</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Even as Chubukov calls for champagne to celebrate "family bliss", the newly engaged couple keeps shouting: <em>"He's worse!" / "He's better!"</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Play Check (Q1-3) (EXERCISE) -->
+        <section id="slide-5" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">5</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Play Check (Q1–3)</h2>
+                        <p class="text-xs text-slate-400">Thinking about the Play • Interactive Model Answers</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="playQaBox" class="space-y-3.5"></div>
+        </section>
+
+        <!-- SLIDE 6: Language Guide: Idioms & Reported Speech (LECTURE) -->
+        <section id="slide-6" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">6</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Language Guide: Idioms &amp; Reported Speech</h2>
+                        <p class="text-xs text-slate-400">Translation Nuances • Word Stress • Direct to Indirect Rules</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">I. Translation Nuances, Stress &amp; Idioms</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Russian phrases translated literally sound comical (e.g., <em>"weight off my shoulders"</em>). Word stress changes meaning (e.g., <strong>PREsent</strong> noun vs <strong>preSENT</strong> verb). Idioms like <em>"head over heels"</em> express sudden emotion.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">II &amp; III. Reported Speech Rules</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">When converting Direct to Indirect Speech: (1) remove quotes, (2) backshift tense (present → past), (3) adjust pronouns and time words (<em>now → then, today → that day</em>), and (4) use <em>asked/ordered/exclaimed</em> for questions and exclamations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Language Lab (EXERCISE) -->
+        <section id="slide-7" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">7</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Language Lab: Idioms &amp; Reported Speech</h2>
+                        <p class="text-xs text-slate-400">Interactive Grammar &amp; Passage Transformation</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+                    <h3 class="text-sm font-bold text-amber-300">I. Idiomatic Phrases &amp; Word Stress</h3>
+                    <div id="idiomBox" class="space-y-2"></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+                    <h3 class="text-sm font-bold text-sky-300">II &amp; III. Reported Speech Practice</h3>
+                    <div id="reportedBox" class="space-y-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Speaking, Writing, Teacher Notes & Homographs (LECTURE) -->
+        <section id="slide-8" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">8</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Speaking, Writing, Teacher Notes &amp; Homographs</h2>
+                        <p class="text-xs text-slate-400">Anger Management • Script Writing • Heteronyms Sidebar</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-rose-300">Speaking &amp; Writing</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Practise anger management strategies, adapt a story excerpt into play script dialogue, discuss partner qualities, and compare romantic comedies.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-purple-950/30 border border-purple-500/30 space-y-2">
+                    <h3 class="text-sm font-bold text-purple-300">In This Lesson (Teacher Notes)</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>What We Have Done:</strong> Analysed dramatic farce and reported speech. <strong>What You Can Do:</strong> Stage a classroom reading with expressive comic timing.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 space-y-2">
+                    <h3 class="text-sm font-bold text-indigo-300">Sidebar: Homographs / Heteronyms</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Words spelt alike with different pronunciations &amp; meanings: <em>bow</em> (bend vs weapon), <em>lead</em> (guide vs metal), <em>tear</em> (rip vs eye drop), <em>wind</em> (air vs turn).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Homographs & Writing Lab (EXERCISE) -->
+        <section id="slide-9" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">9</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Homographs &amp; Script Writing Lab</h2>
+                        <p class="text-xs text-slate-400">Heteronyms Practice • Anger Management &amp; Script Task</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="homographBox" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- SLIDE 10: Character Sketch & Satire Check (EXERCISE) -->
+        <section id="slide-10" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">10</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Character Sketch &amp; Satire Check</h2>
+                        <p class="text-xs text-slate-400">Interactive Character Traits • Lomov, Natalya &amp; Chubukov</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="charCheckBox" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 11: 10-Question CBSE Mastery Quiz (EXERCISE) -->
+        <section id="slide-11" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">11</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">10-Question CBSE Mastery Quiz</h2>
+                        <p class="text-xs text-slate-400">The Proposal • Instant Score Tracker</p>
+                    </div>
+                </div>
+                <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold">Score: 0 / 10</span>
+            </div>
+
+            <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- SLIDE 12: CBSE Exam — Extract-Based (RTC) (EXERCISE) -->
+        <section id="slide-12" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">12</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: Extract-Based (RTC)</h2>
+                        <p class="text-xs text-slate-400">Key Drama Extracts</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseRtcBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 13: CBSE Exam — Assertion & Reason (EXERCISE) -->
+        <section id="slide-13" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">13</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: Assertion &amp; Reason</h2>
+                        <p class="text-xs text-slate-400">Board Competency Reasoning</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseArBox" class="space-y-4"></div>
+        </section>
+
+        <!-- SLIDE 14: CBSE Exam — 3M Short Answers (EXERCISE) -->
+        <section id="slide-14" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">14</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: 3-Mark Short Answers</h2>
+                        <p class="text-xs text-slate-400">Model Answers (40–50 words)</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseShortBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 15: CBSE Exam — 6M Long Answers (EXERCISE) -->
+        <section id="slide-15" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">15</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: 6-Mark Long Answers</h2>
+                        <p class="text-xs text-slate-400">Board Exam Character &amp; Satire Analysis</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseLongBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sticky bottom-0 z-30">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-bold text-white transition cursor-pointer">← Previous</button>
+            <div id="slideDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-xs font-bold text-white transition cursor-pointer">Next →</button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 15;
+        let currentSlide = 1;
+        let lectureAutoMode = false;
+        let isAudioPlaying = false;
+        let synth = window.speechSynthesis || null;
+        let allVoices = [];
+        let selectedVoice = null;
+        let currentUtterance = null;
+        let slideSpeechTimer = null;
+        let speechKeepAliveTimer = null;
+
+        // Exercise slides stay silent
+        const exerciseSlides = new Set([5, 7, 9, 10, 11, 12, 13, 14, 15]);
+
+        const slideLectures = {
+            1: "Welcome students, to NCERT Class 10 English Chapter 9, The Proposal, a hilarious one-act farce by Anton Chekhov. Before you read, note that in nineteenth-century Russia, wealthy landowners often arranged marriages to unite estates rather than for romance. Meet our three characters: Stepan Chubukov, a dramatic landowner; his twenty-five-year-old daughter Natalya, stubborn yet eager to wed; and thirty-five-year-old Ivan Lomov, a nervous neighbour who suffers constant palpitations and wants a practical marriage.",
+            2: "In Act 1, Lomov arrives in formal evening dress and white gloves. When he whispers that he came to ask for Natalya's hand, Chubukov hugs him joyfully and calls Natalya. Alone with her, nervous Lomov rambles about their families' friendship and mentions his Oxen Meadows! Immediately, Natalya snaps that Oxen Meadows belong to her family. Chubukov joins the shouting match, insults fly, and Lomov's heart pounds so hard that he staggers out!",
+            3: "In Act 2, when Chubukov reveals that Lomov actually came to propose, Natalya bursts into hysterics and cries, Fetch him back! Lomov returns, and both try to talk politely about hunting—until they start a second ridiculous fight over whose dog is better! Lomov boasts that his dog Guess cost one hundred and twenty-five roubles, while Natalya mocks Guess and praises her eighty-five-rouble dog Squeezer.",
+            4: "In Act 3, exhausted by screaming, Lomov collapses into an armchair as if dead! Natalya wails in panic. The moment Lomov stirs, Chubukov shoves Natalya's hand into Lomov's and shouts, Hurry up and get married—kiss and be damned to you! Even as Chubukov calls for champagne, the newly engaged couple keeps shouting about Guess and Squeezer!",
+            6: "Let us now review the Language Guide for Chapter 9. First, notice translation nuances and word stress—where stressing the first syllable makes a noun like PREsent, while stressing the second makes a verb like preSENT. Second, for Reported Speech, remove quotation marks, backshift tenses from present to past, adjust pronouns and time words like now to then, and use reporting verbs such as asked or exclaimed.",
+            8: "Let us look at Speaking, Writing, Teacher Notes, and the Homographs Sidebar. In Speaking and Writing, students practise anger management, turn narrative excerpts into play scripts, and compare romantic comedies. Finally, remember Homographs or Heteronyms: words spelt alike with different pronunciations and meanings—like bow, lead, tear, and wind."
+        };
+
+        const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+        const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+        function isIndianMaleVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (femaleBlockList.some(f => name.includes(f))) return false;
+            return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+        }
+
+        function initSpeechEngine() {
+            if (!synth) return;
+            function populateVoices() {
+                allVoices = synth.getVoices() || [];
+                const voiceSelect = document.getElementById('voiceSelect');
+                if (!voiceSelect) return;
+                voiceSelect.innerHTML = '';
+
+                const indianMales = [];
+                const otherMales = [];
+                const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+                allVoices.forEach((v, idx) => {
+                    const name = (v.name || '').toLowerCase();
+                    if (femaleBlockList.some(f => name.includes(f))) return;
+                    if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+                    else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+                });
+
+                const list = indianMales.length > 0 ? indianMales : otherMales;
+                if (list.length === 0) {
+                    allVoices.forEach((v, idx) => {
+                        if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+                            list.push({ v, idx, indian: false });
+                        }
+                    });
+                }
+
+                list.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.idx;
+                    opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+                    voiceSelect.appendChild(opt);
+                });
+
+                if (list.length > 0) {
+                    selectedVoice = list[0].v;
+                    voiceSelect.value = list[0].idx;
+                } else {
+                    selectedVoice = null;
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '👨‍🏫 Male Teacher (Default)';
+                    voiceSelect.appendChild(opt);
+                }
+            }
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+        }
+
+        function onVoiceChange() {
+            const sel = document.getElementById('voiceSelect');
+            const idx = parseInt(sel?.value);
+            if (!isNaN(idx) && allVoices[idx]) {
+                selectedVoice = allVoices[idx];
+                if (isAudioPlaying) speakLecture();
+            }
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying || lectureAutoMode) {
+                lectureAutoMode = false;
+                stopSpeaking();
+            } else {
+                lectureAutoMode = true;
+                speakLecture();
+            }
+        }
+
+        function stopSpeaking() {
+            if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+            currentUtterance = null;
+            if (synth) synth.cancel();
+            if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+            isAudioPlaying = false;
+            updateAudioBtn(false);
+        }
+
+        function updateAudioBtn(playing) {
+            const btn = document.getElementById('audioLectureBtn');
+            const icon = document.getElementById('audioPlayIcon');
+            const txt = document.getElementById('audioButtonText');
+            if (!btn || !icon || !txt) return;
+            if (playing) {
+                btn.classList.add('ring-2', 'ring-rose-300', 'animate-pulse');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Stop Lecture';
+            } else {
+                btn.classList.remove('ring-2', 'ring-rose-300', 'animate-pulse');
+                icon.textContent = '🔊';
+                txt.textContent = 'Teacher Sound Lecture';
+            }
+        }
+
+        function speakLecture() {
+            if (!synth) return;
+            stopSpeaking();
+            if (exerciseSlides.has(currentSlide)) {
+                if (!lectureAutoMode) {
+                    alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, play, and guide slides.');
+                }
+                return;
+            }
+            const text = slideLectures[currentSlide];
+            if (!text) return;
+
+            const utt = new SpeechSynthesisUtterance(text);
+            currentUtterance = utt;
+            if (selectedVoice) {
+                utt.voice = selectedVoice;
+                utt.lang = selectedVoice.lang || 'en-IN';
+                utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+            } else {
+                utt.lang = 'en-IN';
+                utt.pitch = 0.72;
+            }
+            utt.rate = 0.90;
+
+            isAudioPlaying = true;
+            updateAudioBtn(true);
+
+            utt.onstart = () => {
+                if (currentUtterance !== utt) return;
+                isAudioPlaying = true;
+                updateAudioBtn(true);
+                speechKeepAliveTimer = setInterval(() => {
+                    if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+                }, 8000);
+            };
+            utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+            utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+            synth.speak(utt);
+        }
+
+        function showSlide(n) {
+            stopSpeaking();
+            currentSlide = Math.max(1, Math.min(totalSlides, n));
+            document.querySelectorAll('.slide-panel').forEach(el => el.classList.add('hidden'));
+            const active = document.getElementById('slide-' + currentSlide);
+            if (active) active.classList.remove('hidden');
+
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${Math.round((currentSlide / totalSlides) * 100)}%`;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 1;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides;
+
+            const audioBtn = document.getElementById('audioLectureBtn');
+            if (audioBtn) audioBtn.classList.toggle('opacity-50', exerciseSlides.has(currentSlide));
+            renderDots();
+
+            if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+                slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+            }
+        }
+
+        function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+        function renderDots() {
+            const box = document.getElementById('slideDots');
+            if (!box) return;
+            box.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.onclick = () => showSlide(i);
+                btn.className = i === currentSlide
+                    ? 'w-7 h-7 rounded-lg bg-rose-500 text-slate-950 font-black text-xs cursor-pointer'
+                    : 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer';
+                box.appendChild(btn);
+            }
+        }
+
+        const playQa = [
+            { q: 'What does Chubukov at first suspect Lomov has come for? Is he sincere when he later calls him "my angel"?', a: 'He first suspects Lomov has come to borrow money. No, his sweet words ("my angel", "treasure") are insincere flattery—moments later he insults Lomov.' },
+            { q: 'Why does Lomov think he should marry Natalya, even though he argues with her?', a: 'He is 35, suffers from palpitations, and wants a regular, quiet life with an educated, good-looking housekeeper from a wealthy family.' },
+            { q: 'What are the two absurd quarrels in the play, and what do they reveal?', a: '(1) Ownership of Oxen Meadows, and (2) superiority of Guess vs Squeezer. Both reveal how pride, stubbornness, and greed override genuine affection.' }
+        ];
+
+        const quizQuestions = [
+            { q: 'How old is Ivan Lomov in "The Proposal"?', opts: ['25', '35', '45', '50'], ans: 1 },
+            { q: 'What does Chubukov initially think Lomov wants?', opts: ['To propose', 'To borrow money', 'To buy a dog', 'To sell land'], ans: 1 },
+            { q: 'What piece of land sparks the first argument?', opts: ['Birchwoods', 'Oxen Meadows', 'Burnt Marsh', 'Green Valley'], ans: 1 },
+            { q: 'How much are Oxen Meadows roughly worth according to Lomov?', opts: ['85 roubles', '125 roubles', '300 roubles', '500 roubles'], ans: 2 },
+            { q: 'What is Natalya\'s reaction when she learns Lomov came to propose?', opts: ['She laughs', 'She demands him back hysterically', 'She leaves home', 'She refuses'], ans: 1 },
+            { q: 'What is the name of Lomov\'s hunting dog?', opts: ['Squeezer', 'Guess', 'Volchanetsky', 'Mironov'], ans: 1 },
+            { q: 'How much did Chubukov pay for Squeezer?', opts: ['85 roubles', '125 roubles', '300 roubles', '50 roubles'], ans: 0 },
+            { q: 'What physical flaw does Lomov claim Squeezer has?', opts: ['Blind', 'Overshot lower jaw', 'Lame leg', 'Deaf'], ans: 1 },
+            { q: 'What happens to Lomov right before Chubukov joins their hands?', opts: ['He runs away', 'He faints in an armchair', 'He sings', 'He sneezes'], ans: 1 },
+            { q: 'What does Chubukov call for at the end of the play?', opts: ['Tea', 'Champagne', 'Water', 'Coffee'], ans: 1 }
+        ];
+
+        let quizAnswered = new Set();
+        let quizScore = 0;
+
+        function renderAll() {
+            document.getElementById('playQaBox').innerHTML = playQa.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('pqa-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Answer</button>
+                    </div>
+                    <p id="pqa-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${item.a}</p>
+                </div>
+            `).join('');
+
+            const idioms = [
+                { q: 'A weight off my shoulders →', a: 'Great relief from worry' },
+                { q: 'Head over heels in love →', a: 'Deeply, completely in love' },
+                { q: 'Word Stress: "OBject" (noun) vs →', a: 'obJECT (verb)' }
+            ];
+            document.getElementById('idiomBox').innerHTML = idioms.map(item => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-200">${item.q}</span>
+                    <button type="button" onclick="this.textContent='${item.a}'; this.className='px-2 py-1 rounded bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold'" class="px-2 py-1 rounded bg-amber-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Check</button>
+                </div>
+            `).join('');
+
+            const reps = [
+                { q: 'Lomov said, "I am getting a noise in my ears."', a: 'Lomov said that he was getting a noise in his ears.' },
+                { q: 'Natalya asked, "Why haven\'t you been here for such a long time?"', a: 'Natalya asked why he had not been there for such a long time.' }
+            ];
+            document.getElementById('reportedBox').innerHTML = reps.map(item => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col gap-1.5">
+                    <span class="text-xs text-slate-200">${item.q}</span>
+                    <button type="button" onclick="this.textContent=&quot;${item.a}&quot;; this.className='text-left px-2 py-1 rounded bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold'" class="self-start px-2 py-1 rounded bg-sky-600 text-white text-[11px] font-bold cursor-pointer">Convert to Indirect</button>
+                </div>
+            `).join('');
+
+            const homos = [
+                { w: 'Bow', m: '/baʊ/ (bend forward) vs /bəʊ/ (ribbon / weapon)' },
+                { w: 'Lead', m: '/liːd/ (guide) vs /lɛd/ (heavy metal)' },
+                { w: 'Tear', m: '/tɪər/ (eye drop) vs /tɛər/ (rip paper)' },
+                { w: 'Wind', m: '/wɪnd/ (moving air) vs /waɪnd/ (twist/coil)' }
+            ];
+            document.getElementById('homographBox').innerHTML = homos.map(h => `
+                <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+                    <h3 class="text-sm font-bold text-indigo-300">${h.w}</h3>
+                    <p class="text-xs text-slate-300">${h.m}</p>
+                </div>
+            `).join('');
+
+            const chars = [
+                { n: 'Lomov', t: 'Hypochondriac, nervous, status-conscious, stubborn—yet genuinely wants settled domestic life.' },
+                { n: 'Natalya', t: 'Practical housekeeper, fiercely argumentative, proud, yet desperate not to miss a marriage match.' },
+                { n: 'Chubukov', t: 'Hypocritical, hot-tempered, materialistic—"weight off his shoulders" to marry off Natalya.' }
+            ];
+            document.getElementById('charCheckBox').innerHTML = chars.map(c => `
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+                    <h3 class="text-sm font-bold text-amber-300">${c.n}</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">${c.t}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('quizGrid').innerHTML = quizQuestions.map((item, qi) => `
+                <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.opts.map((opt, oi) => `
+                            <button type="button" onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-rose-500 text-[11px] text-slate-200 cursor-pointer">${String.fromCharCode(65 + oi)}. ${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const rtc = [
+                { t: 'RTC 1 — The Proposal', q: '"I\'m not at all used to speaking to you like this, but... Oxen Meadows are mine!"', a: 'Why did Natalya argue? Out of pride and stubbornness—forgetting hospitality and Lomov\'s formal visit.' },
+                { t: 'RTC 2 — The Proposal', q: '"Hurry up and get married and — well, to the devil with you! She\'s willing!"', a: 'Who speaks these lines and why? Chubukov, desperate to seal the alliance the moment Lomov wakes from fainting.' }
+            ];
+            document.getElementById('cbseRtcBox').innerHTML = rtc.map(r => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-xs font-bold text-amber-300 uppercase">${r.t}</h3>
+                    <blockquote class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">${r.q}</blockquote>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-xs font-bold cursor-pointer">Show Answer</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl border border-slate-800">${r.a}</p>
+                </div>
+            `).join('');
+
+            const ar = [
+                { a: 'Natalya begged her father to fetch Lomov back immediately after he left.', r: 'She discovered Lomov had actually come to propose marriage to her.', exp: 'Both (A) and (R) are true, and (R) is the correct explanation of (A).' },
+                { a: 'Lomov and Natalya stopped arguing forever once they got engaged.', r: 'They continued shouting about Guess and Squeezer even as Chubukov called for champagne.', exp: '(A) is false because their bickering never stopped; (R) is true.' }
+            ];
+            document.getElementById('cbseArBox').innerHTML = ar.map(item => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> ${item.a}<br><strong>Reason (R):</strong> ${item.r}</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded-lg bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl border border-emerald-500/30">${item.exp}</p>
+                </div>
+            `).join('');
+
+            const shorts = [
+                { q: 'Why did Lomov hesitate and beat around the bush instead of proposing directly? (3M)', a: 'He was nervous, suffered from palpitations, and tried to build up politely through family history—accidentally mentioning Oxen Meadows.' },
+                { q: 'How is "The Proposal" a satire on 19th-century Russian upper-class marriages? (3M)', a: 'Chekhov mocks how wealthy landowners treat marriage as a cold business merger for land and status, devoid of love or patience.' }
+            ];
+            document.getElementById('cbseShortBox').innerHTML = shorts.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cs-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cs-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+
+            const longs = [
+                { q: 'Justify the title "The Proposal" and discuss how humour is created in the play. (6M)', a: 'The title is deeply ironic: Lomov visits solely to propose, yet petty ego turns the proposal into two absurd quarrels over Oxen Meadows and hunting dogs. Chekhov creates slapstick humour through Lomov\'s hypochondria, Chubukov\'s mood swings, and an engagement sealed while the couple still screams over Guess and Squeezer.' },
+                { q: 'Write a character sketch of Ivan Lomov and Natalya Stepanovna as a comic pair. (6M)', a: 'Lomov is a timid, 35-year-old hypochondriac who wants a quiet, practical marriage, yet loses his temper instantly over trivial pride. Natalya is an efficient housekeeper who is equally stubborn and desperate to wed. Together, they mirror each other\'s pettiness—proving comedy arises when ego outweighs common sense.' }
+            ];
+            document.getElementById('cbseLongBox').innerHTML = longs.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cl-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cl-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            if (quizAnswered.has(qi)) return;
+            quizAnswered.add(qi);
+            const correct = quizQuestions[qi].ans;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qi}-o-${i}`);
+                if (!b) continue;
+                b.disabled = true;
+                if (i === correct) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500 text-[11px] text-emerald-200 font-bold';
+                else if (i === oi) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-rose-600/30 border border-rose-500 text-[11px] text-rose-200 font-bold';
+            }
+            if (oi === correct) quizScore++;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechEngine();
+            renderAll();
+            showSlide(1);
+        });
+    </script>
+</body>
+</html>

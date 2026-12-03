@@ -51,6 +51,12 @@
                             </svg>
                             <span>Add New User</span>
                         </button>
+                        <a href="{{ route('schools.index') }}" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition-all shadow-lg shadow-sky-600/30 flex items-center space-x-2 cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4" />
+                            </svg>
+                            <span>Schools</span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -1522,6 +1528,7 @@
                                                         <span>Start Exam</span>
                                                     </button>
 
+                                                    {{--
                                                     <button onclick="openStudentViewExamModal({{ json_encode([
                                                         'id' => $exam->id,
                                                         'name' => $exam->name,
@@ -1547,6 +1554,7 @@
                                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                                         <span>Preview</span>
                                                     </button>
+                                                    --}}
                                                 @else
                                                     <span class="text-xs text-slate-500 italic">Exam Inactive</span>
                                                 @endif
@@ -1592,11 +1600,11 @@
             </div>
 
             <!-- START EXAM WIZARD MODAL FOR STUDENTS -->
-            <div id="takeExamModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-6xl overflow-hidden shadow-2xl my-8">
+            <div id="takeExamModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-start justify-center p-2 sm:p-4 overflow-y-auto">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-6xl max-h-[95vh] flex flex-col overflow-hidden shadow-2xl my-auto">
                     
                     <!-- Modal Header -->
-                    <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+                    <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60 shrink-0">
                         <div class="flex items-center space-x-3">
                             <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold flex items-center justify-center text-sm">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
@@ -1612,7 +1620,7 @@
                     </div>
 
                     <!-- Progress Indicator & Timer Bar -->
-                    <div class="bg-slate-950 px-6 py-3 border-b border-slate-800 flex items-center justify-between flex-wrap gap-3">
+                    <div class="bg-slate-950 px-6 py-3 border-b border-slate-800 flex items-center justify-between flex-wrap gap-3 shrink-0">
                         <div class="flex items-center space-x-2 flex-wrap gap-2">
                             <span id="take_exam_step_badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                                 Question 1 of 1
@@ -1637,7 +1645,7 @@
                     </div>
 
                     <!-- Time Expiration Lock Banner -->
-                    <div id="take_exam_time_lock_banner" class="hidden px-6 py-3 bg-red-950/90 border-b border-red-500/50 text-red-200 text-xs font-semibold flex items-center justify-between">
+                    <div id="take_exam_time_lock_banner" class="hidden px-6 py-3 bg-red-950/90 border-b border-red-500/50 text-red-200 text-xs font-semibold flex items-center justify-between shrink-0">
                         <div class="flex items-center space-x-2">
                             <svg class="w-5 h-5 text-red-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                             <span>⏰ <strong>Time's Up!</strong> Exam duration completed. Inputs are locked and answers are being automatically saved to database...</span>
@@ -1645,7 +1653,7 @@
                     </div>
 
                     <!-- Voice Assistant Control & Feedback Bar -->
-                    <div class="px-6 py-2.5 bg-slate-950/90 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div class="px-6 py-2.5 bg-slate-950/90 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs shrink-0">
                         <div class="flex items-center space-x-2">
                             <button type="button" id="speechToggleBtn" onclick="toggleSpeechRecognition()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition-all cursor-pointer inline-flex items-center space-x-2">
                                 <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
@@ -1664,16 +1672,18 @@
                     </div>
 
                     <!-- Form wrapping the entire exam session -->
-                    <form id="takeExamForm" method="POST" action="" onsubmit="stopExamTimer(); updateAllFormAnswers();" class="p-6 space-y-6">
+                    <form id="takeExamForm" method="POST" action="" onsubmit="stopExamTimer(); updateAllFormAnswers();" class="flex flex-col flex-1 min-h-0 overflow-hidden">
                         @csrf
 
-                        <!-- Question Step Display -->
-                        <div id="questionStepContainer" class="space-y-4">
-                            <!-- Dynamically rendered via JS -->
+                        <!-- Scrollable Question Step Display -->
+                        <div id="takeExamScrollBody" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-4">
+                            <div id="questionStepContainer" class="space-y-4">
+                                <!-- Dynamically rendered via JS -->
+                            </div>
                         </div>
 
                         <!-- Footer Action Controls -->
-                        <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <div class="px-6 py-4 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between shrink-0">
                             <button type="button" id="prevQuestionBtn" onclick="navigateExamStep(-1)" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition-colors flex items-center space-x-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                                 <span>Previous Question</span>
@@ -2969,6 +2979,8 @@
                     if (newStep >= 0 && newStep < totalQuestions) {
                         currentExamStep = newStep;
                         renderExamStep();
+                        const scrollBody = document.getElementById('takeExamScrollBody');
+                        if (scrollBody) scrollBody.scrollTop = 0;
                     }
                 }
 

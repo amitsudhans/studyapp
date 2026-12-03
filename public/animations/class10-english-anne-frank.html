@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 10 English - Chapter 4: From the Diary of Anne Frank &amp; Amanda!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @keyframes penWrite {
+            0%, 100% { transform: translate(0px, 0px) rotate(-8deg); }
+            50% { transform: translate(14px, -4px) rotate(4deg); }
+        }
+        @keyframes seaDrift {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            50% { transform: translateX(18px) translateY(-6px); }
+        }
+        .anim-pen { animation: penWrite 2.8s ease-in-out infinite; }
+        .anim-drift { animation: seaDrift 3.6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-rose-400 selection:text-slate-950">
+
+    <!-- Top Fixed Header -->
+    <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-30 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-2xl sm:text-3xl">📔</span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NCERT Class 10</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">English • First Flight</span>
+                        <span class="text-xs text-slate-400 font-medium">Chapter 4</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Anne Frank's Diary &amp; Amanda!</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+                    <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-rose-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+                        <option value="">Detecting Male Voice...</option>
+                    </select>
+                </div>
+                <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+                    <span id="audioPlayIcon">🔊</span>
+                    <span id="audioButtonText">Teacher Sound Lecture</span>
+                </button>
+                <span class="text-xs font-bold text-rose-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+                    Slide <span id="slideCounter">1 / 15</span>
+                </span>
+            </div>
+        </div>
+        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-rose-500 via-amber-400 to-indigo-500 h-1 w-[7%] transition-all duration-300"></div>
+        </div>
+    </header>
+
+    <!-- Main Slides Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+        <!-- SLIDE 1: Anne's Life & Pre-Reading -->
+        <section id="slide-1" class="slide-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Anne's Life &amp; Pre-Reading</h2>
+                        <p class="text-xs text-slate-400">Before You Read • Biographical Note &amp; Diary Types</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="p-4 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+                        <h3 class="text-sm font-bold text-rose-300 uppercase tracking-wider mb-1">Biographical Note (1929–1945)</h3>
+                        <p class="text-sm text-slate-200 leading-relaxed">Annelies Marie Frank was a Jewish girl born in Frankfurt, Germany. When Nazis rose to power, her family moved to Amsterdam and hid for two years (1942–1944) in Otto Frank's office building's <strong>Secret Annex</strong>. After their arrest, only Otto survived and published her diary in English as <em>The Diary of a Young Girl</em>.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <h4 class="font-bold text-amber-300 text-sm mb-1">Pre-Reading 1: Diary vs Journal vs Log</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">A <strong>diary</strong> records private daily feelings; a <strong>journal</strong> tracks reflections or studies; a <strong>log</strong> records official events (like a ship's log); a <strong>memoir</strong> recalls past life.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <h4 class="font-bold text-sky-300 text-sm mb-1">Pre-Reading 2: Famous Format</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Anne received a red-and-white checkered diary on her 13th birthday (12 June 1942) and wrote every entry as a letter to her imaginary friend, <strong>"Kitty"</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 230" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="230" fill="#0f172a"/>
+                        <!-- Diary Book -->
+                        <rect x="85" y="45" width="170" height="145" rx="10" fill="#9f1239" stroke="#fda4af" stroke-width="2"/>
+                        <rect x="102" y="55" width="140" height="125" rx="6" fill="#fef2f2"/>
+                        <line x1="115" y1="80" x2="225" y2="80" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="115" y1="100" x2="220" y2="100" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="115" y1="120" x2="210" y2="120" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="115" y1="140" x2="195" y2="140" stroke="#cbd5e1" stroke-width="2"/>
+                        <text x="115" y="73" fill="#be123c" font-size="11" font-weight="bold">Dearest Kitty,</text>
+                        <!-- Animated Pen -->
+                        <g class="anim-pen" transform="translate(215, 110)">
+                            <polygon points="0,0 38,-28 44,-22 6,6" fill="#fbbf24"/>
+                            <polygon points="0,0 6,6 -6,10" fill="#334155"/>
+                        </g>
+                        <text x="110" y="210" fill="#fda4af" font-size="11" font-weight="bold">13th Birthday Gift • June 1942</text>
+                    </svg>
+                    <p class="text-xs text-slate-400 mt-3 text-center">Anne's diary became one of the world's most read accounts of wartime resilience.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Paper Has More Patience -->
+        <section id="slide-2" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Paper Has More Patience</h2>
+                        <p class="text-xs text-slate-400">Why Anne Wrote • Naming "Kitty" • Her Family Sketch</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <span class="text-2xl">📝</span>
+                    <h3 class="font-bold text-amber-300 text-sm">1. "Paper Has More Patience"</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Sitting with her chin in her hands, Anne felt bored and listless—wondering if anyone would care about a 13-year-old's musings. Yet paper never gets tired of listening.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <span class="text-2xl">🤝</span>
+                    <h3 class="font-bold text-rose-300 text-sm">2. Lonely in a Crowd</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">She had loving parents, sister Margot, aunts, and about 30 friends—yet only shallow "ordinary everyday" talk. She lacked one true confidant, so she made her diary her friend <strong>Kitty</strong>.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <span class="text-2xl">👨‍👩‍👧‍👧</span>
+                    <h3 class="font-bold text-sky-300 text-sm">3. Brief Sketch of Her Life</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Father Otto ("most adorable father"), mother Edith, sister Margot (born 1926), grandmother in Aachen, and Anne's warm years at Montessori nursery with Mrs Kuperus.</p>
+                </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+                <h3 class="text-sm font-bold text-amber-300 mb-1">Key Insight</h3>
+                <p class="text-xs sm:text-sm text-slate-200">Anne's diary begins on <strong>Saturday, 20 June 1942</strong>, while her class is trembling over promotion results—showing her sharp wit and keen eye for human behaviour.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: School Days & Mr Keesing -->
+        <section id="slide-3" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">School Days &amp; Mr Keesing</h2>
+                        <p class="text-xs text-slate-400">Result Nerves • Three Essays • The Duckling Poem</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-sky-300 text-sm">1. Result-Day Nerves</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Half the class made bets on who would pass. Anne felt confident about all subjects except Maths—calling teachers "the most unpredictable creatures on earth."</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-amber-300 text-sm">2. Essay 1: "A Chatterbox"</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Annoyed by Anne's talking, Maths teacher Mr Keesing assigned an essay on <em>A Chatterbox</em>. Anne cleverly argued talking is a student's trait and inherited from her mother!</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-rose-300 text-sm">3. Essay 2: "Incorrigible"</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Mr Keesing laughed, then gave a second essay: <em>An Incorrigible Chatterbox</em>. Anne wrote it well and stayed quiet for two lessons before chatting again.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-emerald-300 text-sm">4. Essay 3: "Quack, Quack"</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">With her friend Sanne's help, Anne wrote a funny poem about a father swan biting three baby ducklings to death for quacking too much. Mr Keesing took the joke, read it to classes, and never punished her again!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Oral Checks & Text Q&A (Q1-7) (EXERCISE) -->
+        <section id="slide-4" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Oral Checks &amp; Text Q&amp;A (Q1–7)</h2>
+                        <p class="text-xs text-slate-400">Oral Comprehension Checks • Thinking about the Text</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="textQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- SLIDE 5: Language Guide (LECTURE) -->
+        <section id="slide-5" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">5</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Language Guide: Words, Idioms &amp; Contractions</h2>
+                        <p class="text-xs text-slate-400">Compound Words • Phrasal Verbs • Idioms • Dictionary • Contracted Forms</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">I. Compound Words</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Two words joined to form a single meaning—e.g., <em>headmistress, heartbroken, homework, incorrigible</em>? (Wait: <em>home-sick, notebook, outdoors</em>).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">II. Phrasal Verbs</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Verb + preposition/adverb creating a new sense: <em>plunge in</em> (start eagerly), <em>kept back</em> (not promoted), <em>ramble on</em> (talk endlessly), <em>get along with</em> (be friendly).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-rose-300">III. Idioms &amp; IV. Dictionary Usage</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Figurative expressions like <em>quaking in its boots</em> (shaking with fear) or <em>not to lose heart</em>. Dictionaries list idioms under the key noun or verb.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-teal-950/30 border border-teal-500/30 md:col-span-2 lg:col-span-3">
+                    <h3 class="text-sm font-bold text-teal-300 mb-1">V. Contracted Forms (Informal Diary Style)</h3>
+                    <p class="text-xs sm:text-sm text-slate-200">In personal diaries, writers use contractions like <em>I'm, doesn't, hadn't, we'll, it's</em> to sound natural and conversational—while formal essays avoid them.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Language Lab (EXERCISE) -->
+        <section id="slide-6" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">6</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Language Lab: Interactive Practice</h2>
+                        <p class="text-xs text-slate-400">Compound Words • Phrasal Verbs • Idioms • Contractions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+                    <h3 class="text-sm font-bold text-sky-300">II. Phrasal Verbs &amp; III. Idioms</h3>
+                    <div id="phrasalBox" class="space-y-2"></div>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+                        <h3 class="text-sm font-bold text-amber-300">I. Compound Words &amp; IV. Dictionary Idioms</h3>
+                        <div id="compoundBox" class="space-y-2"></div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+                        <h3 class="text-sm font-bold text-rose-300">V. Contracted Forms Practice</h3>
+                        <div id="contractBox" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Speaking, Writing & Teacher Notes (LECTURE) -->
+        <section id="slide-7" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">7</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Speaking, Writing &amp; Teacher Notes</h2>
+                        <p class="text-xs text-slate-400">One-Act Play • Diary Features • Listening Passage • In This Lesson</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-indigo-300">Speaking: One-Act Play Dialogue</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Students enact the classroom scene between Anne and Mr Keesing—using expressive voice modulation for frustration, wit, and good-humoured laughter.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Writing: Weekly Diary Features</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">A good diary entry includes <strong>date &amp; day</strong>, a personal salutation ("Dear Diary / Kitty"), <strong>first-person informal tone</strong>, honest feelings, and reflections on daily events.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-purple-950/30 border border-purple-500/30 md:col-span-2 space-y-2">
+                    <h3 class="text-sm font-bold text-purple-300">In This Lesson &amp; Listening Passage (Teacher Notes)</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed"><strong>Listening Passage Summary:</strong> The teacher reads aloud a biographical passage about Anne Frank's early life in Frankfurt, her family's move to Holland, hiding in the Secret Annex for two years, and how Otto Frank preserved her diary after the war so millions could read her voice of hope.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Listening & Diary Writing Lab (EXERCISE) -->
+        <section id="slide-8" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">8</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Listening &amp; Diary Writing Lab</h2>
+                        <p class="text-xs text-slate-400">Summary Completion Activity • Weekly Diary Checklist</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                <h3 class="text-sm font-bold text-purple-300">Listening: Summary Completion (Click to Reveal)</h3>
+                <div id="listeningBox" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30 space-y-2">
+                <h3 class="text-sm font-bold text-amber-300">Writing Task: Your Weekly Diary</h3>
+                <p class="text-xs sm:text-sm text-slate-200">Maintain a 5-day diary this week. Use contractions (<em>I'm, didn't</em>), date each entry, and reflect on one challenge or happy moment each day.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Amanda! — Pre-Reading & Stanzas 1-4 (LECTURE) -->
+        <section id="slide-9" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">9</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Amanda!: Rules vs Daydreams</h2>
+                        <p class="text-xs text-slate-400">By Robin Klein • Pre-Reading &amp; Stanzas 1–4</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-xl bg-cyan-950/30 border border-cyan-500/30">
+                        <h3 class="text-sm font-bold text-cyan-300 mb-1">Pre-Reading Note</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Every child feels controlled and instructed by elders. Amanda escapes constant scolding by retreating into peaceful daydreams.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">Stanzas 1–2: Posture vs Mermaid</h3>
+                        <p class="text-xs sm:text-slate-200"><em>"Don't bite your nails, Amanda! Don't hunch your shoulders!"</em> Meanwhile, Amanda imagines herself as a <strong>mermaid</strong> drifting blissfully in a calm emerald sea.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-emerald-300 mb-1">Stanzas 3–4: Chores vs Orphan</h3>
+                        <p class="text-xs sm:text-slate-200"><em>"Did you finish your homework? Clean your shoes!"</em> Amanda wishes she were an <strong>orphan</strong> roaming the street, drawing patterns in soft dust with bare feet.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#0f172a"/>
+                        <rect x="0" y="130" width="360" height="90" fill="#0d9488" opacity="0.45"/>
+                        <g class="anim-drift" transform="translate(150, 125)">
+                            <ellipse cx="0" cy="0" rx="28" ry="12" fill="#2dd4bf"/>
+                            <circle cx="-26" cy="-8" r="10" fill="#fde68a"/>
+                            <polygon points="24,0 44,-10 44,10" fill="#14b8a6"/>
+                        </g>
+                        <text x="95" y="45" fill="#67e8f9" font-size="12" font-weight="bold">Emerald Sea Daydream</text>
+                        <text x="85" y="195" fill="#99f6e4" font-size="11" font-weight="bold">"Silence is golden, freedom is sweet"</text>
+                    </svg>
+                    <p class="text-xs text-slate-400 mt-3 text-center">Parentheses ( ) in the poem show Amanda's quiet inner fantasy world.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Amanda! — Stanzas 5-7 & Mood (LECTURE) -->
+        <section id="slide-10" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">10</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Amanda!: Rapunzel &amp; Sulking</h2>
+                        <p class="text-xs text-slate-400">Stanzas 5–7 • Chocolate, Tower &amp; Final Warning</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-rose-300 text-sm">Stanza 5: Acne &amp; Chocolate</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">The speaker scolds Amanda for eating chocolate because of acne, and complains that Amanda isn't even looking while being spoken to.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-amber-300 text-sm">Stanza 6: Rapunzel's Tower</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Amanda imagines being <strong>Rapunzel</strong> in a tranquil, rare tower—vowing she would <em>never</em> let down her bright hair so nobody could disturb her peace!</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-indigo-300 text-sm">Stanza 7: "Stop Sulking!"</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">The speaker tells Amanda to stop sulking and looking moody, worried that people might think the parent nagged her—showing irony, as they have been nagging all along!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: Amanda! — Glossary & Poetic Craft (LECTURE) -->
+        <section id="slide-11" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">11</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Amanda!: Glossary &amp; Poetic Craft</h2>
+                        <p class="text-xs text-slate-400">Key Meanings • Parentheses • Allusion &amp; Anaphora</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                    <h3 class="text-sm font-bold text-cyan-300 uppercase tracking-wider">Glossary</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-white">Languid:</strong> Relaxed, unhurried</div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-white">Drifting:</strong> Moving slowly</div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-white">Pattern:</strong> Shapes drawn in dust</div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-white">Tranquil:</strong> Calm and peaceful</div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-white">Sulking:</strong> Being silently moody</div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-white">Nagging:</strong> Constant scolding</div>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 space-y-3">
+                    <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider">Poetic Devices</h3>
+                    <ul class="text-xs sm:text-sm text-slate-200 space-y-2 leading-relaxed">
+                        <li><strong>Parentheses ( ):</strong> Stanzas 2, 4, and 6 are in brackets to separate Amanda's silent imagination from the loud instructions.</li>
+                        <li><strong>Allusion:</strong> References to <em>Mermaid</em> and fairy-tale <em>Rapunzel</em>.</li>
+                        <li><strong>Anaphora:</strong> Repetition of <em>"Don't..."</em> and <em>"Did you..."</em> at line starts.</li>
+                        <li><strong>Metaphor:</strong> <em>"Silence is golden, freedom is sweet."</em></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 12: Amanda! — Thinking about the Poem (EXERCISE) -->
+        <section id="slide-12" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">12</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Amanda!: Poem Check</h2>
+                        <p class="text-xs text-slate-400">Thinking about the Poem • Interactive Model Answers</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="poemQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- SLIDE 13: 10-Question CBSE Mastery Quiz (EXERCISE) -->
+        <section id="slide-13" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">13</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">10-Question CBSE Mastery Quiz</h2>
+                        <p class="text-xs text-slate-400">Anne Frank &amp; Amanda! • Instant Score Tracker</p>
+                    </div>
+                </div>
+                <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold">Score: 0 / 10</span>
+            </div>
+
+            <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- SLIDE 14: CBSE Exam — Extract-Based & A-R (EXERCISE) -->
+        <section id="slide-14" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">14</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: Extract-Based &amp; Assertion-Reason</h2>
+                        <p class="text-xs text-slate-400">Board Pattern RTC &amp; Competency Questions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseRtcArBox" class="space-y-4"></div>
+        </section>
+
+        <!-- SLIDE 15: CBSE Exam — 3M Short & 6M Long Answers (EXERCISE) -->
+        <section id="slide-15" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">15</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: 3M Short &amp; 6M Long Answers</h2>
+                        <p class="text-xs text-slate-400">High-Yield Board Exam Questions with Model Answers</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseWrittenBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sticky bottom-0 z-30">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-bold text-white transition cursor-pointer">← Previous</button>
+            <div id="slideDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-xs font-bold text-white transition cursor-pointer">Next →</button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 15;
+        let currentSlide = 1;
+        let lectureAutoMode = false;
+        let isAudioPlaying = false;
+        let synth = window.speechSynthesis || null;
+        let allVoices = [];
+        let selectedVoice = null;
+        let currentUtterance = null;
+        let slideSpeechTimer = null;
+        let speechKeepAliveTimer = null;
+
+        // Exercise slides stay silent
+        const exerciseSlides = new Set([4, 6, 8, 12, 13, 14, 15]);
+
+        const slideLectures = {
+            1: "Welcome students, to NCERT Class 10 English Chapter 4, From the Diary of Anne Frank. Before you read, let us understand who Anne Frank was. Born in Frankfurt in 1929, Annelies Marie Frank moved to Amsterdam with her Jewish family to escape Nazi persecution. From July 1942 to August 1944, she hid in the Secret Annex of her father Otto Frank's office building. Only her father survived the war and published her diary as The Diary of a Young Girl. Also notice the difference between a diary for personal feelings, a journal for reflections, a log for official records, and a memoir for past memories. Anne received her diary on her thirteenth birthday and wrote to it as a dear friend named Kitty.",
+            2: "In her opening reflection, Anne writes a famous thought: Paper has more patience than people. Although she had loving parents, her sister Margot, and about thirty friends, she could only share ordinary everyday chatter with them—she lacked one true confidant. Therefore, she decided to make her diary her closest friend, Kitty. Before writing her daily entries, Anne gives a warm sketch of her family—calling her father Otto the most adorable father, remembering her grandmother in Aachen, and recalling her happy Montessori school years with headmistress Mrs Kuperus.",
+            3: "Now let us see Anne's lively school days and her unforgettable clash with Mr Keesing, her old Maths teacher. On result day, half the class made bets on promotion, while Anne joked that teachers are the most unpredictable creatures on earth. Because Anne talked too much in class, Mr Keesing punished her with extra homework—an essay on A Chatterbox. Anne cleverly argued that talking is a student's trait inherited from her mother! Next came An Incorrigible Chatterbox, and finally Quack, Quack, Quack, Said Mistress Chatterbox. With her friend Sanne's help, Anne turned it into a funny verse about a father swan and three ducklings. Mr Keesing loved the joke, read it to other classes, and never punished her again!",
+            5: "Let us now learn the five Language Guide skills in Chapter 4. First, Compound Words join two words into one, such as homesick, notebook, and homework. Second, Phrasal Verbs combine a verb with a preposition to create a fresh meaning—for example, plunge in means start eagerly, kept back means not promoted, and ramble on means talk endlessly. Third and fourth, Idioms such as quaking in its boots mean shaking with fear, and dictionaries list idioms under their main noun or verb. Fifth, Contracted Forms like I'm, doesn't, and hadn't give personal diaries a warm, conversational tone.",
+            7: "Let us look at Speaking, Writing, and Teacher Notes for this lesson. In Speaking, you practise acting out a one-act play between Anne and Mr Keesing, using clear voice expression for wit and laughter. In Writing, remember the features of a weekly diary: always include the date, a personal greeting, first-person informal language, and honest reflections. Finally, in the Listening Passage, your teacher shares how Anne's family fled Germany for Holland, hid for two years in the Secret Annex, and how Otto Frank ensured his daughter's hopeful voice reached the whole world.",
+            9: "Now we enter the Poetry Section with Robin Klein's deeply relatable poem, Amanda! Every teenager knows how it feels to be constantly corrected by elders. In Stanzas 1 and 2, the speaker scolds Amanda for biting her nails and hunching her shoulders—while Amanda escapes into a daydream of being a mermaid drifting peacefully in an emerald sea. In Stanzas 3 and 4, the speaker asks about homework and cleaning shoes—while Amanda wishes she were an orphan, roaming barefoot and drawing patterns in soft dust. Notice how silence is golden, freedom is sweet!",
+            10: "Let us continue to Stanzas 5 to 7 of Amanda! Next, the speaker warns Amanda not to eat chocolate because of acne, and complains that she isn't even looking while being scolded. In response, Amanda imagines herself as Rapunzel living in a tranquil, rare tower—and vows she would never let down her bright hair so nobody could disturb her peace! Finally, the speaker tells Amanda to stop sulking and looking moody, worried that others might think the parent nagged her—which is deeply ironic, because the speaker has been nagging Amanda in every stanza!",
+            11: "Let us review the Glossary and Poetic Craft of Amanda! Important words include languid meaning relaxed, drifting meaning moving slowly, tranquil meaning calm and peaceful, and sulking meaning being silently moody. Notice Robin Klein's brilliant use of parentheses—putting Stanzas 2, 4, and 6 inside brackets to show Amanda's quiet inner thoughts versus the loud external scolding. The poem also uses Allusion to Mermaid and Rapunzel, Anaphora with repeated Don't and Did you, and the metaphor Silence is golden, freedom is sweet."
+        };
+
+        const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+        const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+        function isIndianMaleVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (femaleBlockList.some(f => name.includes(f))) return false;
+            return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+        }
+
+        function initSpeechEngine() {
+            if (!synth) return;
+            function populateVoices() {
+                allVoices = synth.getVoices() || [];
+                const voiceSelect = document.getElementById('voiceSelect');
+                if (!voiceSelect) return;
+                voiceSelect.innerHTML = '';
+
+                const indianMales = [];
+                const otherMales = [];
+                const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+                allVoices.forEach((v, idx) => {
+                    const name = (v.name || '').toLowerCase();
+                    if (femaleBlockList.some(f => name.includes(f))) return;
+                    if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+                    else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+                });
+
+                const list = indianMales.length > 0 ? indianMales : otherMales;
+                if (list.length === 0) {
+                    allVoices.forEach((v, idx) => {
+                        if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+                            list.push({ v, idx, indian: false });
+                        }
+                    });
+                }
+
+                list.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.idx;
+                    opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+                    voiceSelect.appendChild(opt);
+                });
+
+                if (list.length > 0) {
+                    selectedVoice = list[0].v;
+                    voiceSelect.value = list[0].idx;
+                } else {
+                    selectedVoice = null;
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '👨‍🏫 Male Teacher (Default)';
+                    voiceSelect.appendChild(opt);
+                }
+            }
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+        }
+
+        function onVoiceChange() {
+            const sel = document.getElementById('voiceSelect');
+            const idx = parseInt(sel?.value);
+            if (!isNaN(idx) && allVoices[idx]) {
+                selectedVoice = allVoices[idx];
+                if (isAudioPlaying) speakLecture();
+            }
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying || lectureAutoMode) {
+                lectureAutoMode = false;
+                stopSpeaking();
+            } else {
+                lectureAutoMode = true;
+                speakLecture();
+            }
+        }
+
+        function stopSpeaking() {
+            if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+            currentUtterance = null;
+            if (synth) synth.cancel();
+            if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+            isAudioPlaying = false;
+            updateAudioBtn(false);
+        }
+
+        function updateAudioBtn(playing) {
+            const btn = document.getElementById('audioLectureBtn');
+            const icon = document.getElementById('audioPlayIcon');
+            const txt = document.getElementById('audioButtonText');
+            if (!btn || !icon || !txt) return;
+            if (playing) {
+                btn.classList.add('ring-2', 'ring-rose-300', 'animate-pulse');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Stop Lecture';
+            } else {
+                btn.classList.remove('ring-2', 'ring-rose-300', 'animate-pulse');
+                icon.textContent = '🔊';
+                txt.textContent = 'Teacher Sound Lecture';
+            }
+        }
+
+        function speakLecture() {
+            if (!synth) return;
+            stopSpeaking();
+            if (exerciseSlides.has(currentSlide)) {
+                if (!lectureAutoMode) {
+                    alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, poem, glossary, and language guide slides.');
+                }
+                return;
+            }
+            const text = slideLectures[currentSlide];
+            if (!text) return;
+
+            const utt = new SpeechSynthesisUtterance(text);
+            currentUtterance = utt;
+            if (selectedVoice) {
+                utt.voice = selectedVoice;
+                utt.lang = selectedVoice.lang || 'en-IN';
+                utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+            } else {
+                utt.lang = 'en-IN';
+                utt.pitch = 0.72;
+            }
+            utt.rate = 0.90;
+
+            isAudioPlaying = true;
+            updateAudioBtn(true);
+
+            utt.onstart = () => {
+                if (currentUtterance !== utt) return;
+                isAudioPlaying = true;
+                updateAudioBtn(true);
+                speechKeepAliveTimer = setInterval(() => {
+                    if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+                }, 8000);
+            };
+            utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+            utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+            synth.speak(utt);
+        }
+
+        function showSlide(n) {
+            stopSpeaking();
+            currentSlide = Math.max(1, Math.min(totalSlides, n));
+            document.querySelectorAll('.slide-panel').forEach(el => el.classList.add('hidden'));
+            const active = document.getElementById('slide-' + currentSlide);
+            if (active) active.classList.remove('hidden');
+
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${Math.round((currentSlide / totalSlides) * 100)}%`;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 1;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides;
+
+            const audioBtn = document.getElementById('audioLectureBtn');
+            if (audioBtn) audioBtn.classList.toggle('opacity-50', exerciseSlides.has(currentSlide));
+            renderDots();
+
+            if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+                slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+            }
+        }
+
+        function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+        function renderDots() {
+            const box = document.getElementById('slideDots');
+            if (!box) return;
+            box.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.onclick = () => showSlide(i);
+                btn.className = i === currentSlide
+                    ? 'w-7 h-7 rounded-lg bg-rose-500 text-slate-950 font-black text-xs cursor-pointer'
+                    : 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer';
+                box.appendChild(btn);
+            }
+        }
+
+        const textQaList = [
+            { q: 'Why does Anne want to keep a diary? Why did she name it "Kitty"?', a: 'She felt she had no real confidant to share deep feelings with, and "paper has more patience than people". She named it Kitty to treat it like a true friend.' },
+            { q: 'Why was Anne\'s entire class quaking in its boots?', a: 'Because a teachers\' meeting was about to decide which students would be promoted to the next form and who would be kept back.' },
+            { q: 'How did Anne justify being a chatterbox in her first essay?', a: 'She argued that talking is a student\'s trait and that she inherited it from her mother—nothing much can be done about inherited traits!' },
+            { q: 'Why did Mr Keesing assign the third essay, "Quack, Quack, Quack"?', a: 'Because Anne continued chatting after two previous essays, so he tried to mock her playfully in front of the class.' },
+            { q: 'How did Anne turn the tables on Mr Keesing with her poem?', a: 'She wrote a humorous verse about a father swan biting his three ducklings to death for quacking too much. Mr Keesing saw the joke, laughed, and stopped punishing her.' },
+            { q: 'What does Anne\'s farewell to Mrs Kuperus show about her?', a: 'Both were in tears when Anne left Montessori at age six, showing Anne\'s deep affection and emotional sensitivity.' },
+            { q: 'Do you think Mr Keesing was a strict teacher? Give reasons.', a: 'Initially strict about classroom discipline, he proved fair, open-minded, and good-humoured when he appreciated Anne\'s cleverness.' }
+        ];
+
+        const poemQaList = [
+            { q: 'How old do you think Amanda is? How do you know?', a: 'She is a pre-teen or young teenager (around 10–13), as she gets scolded for biting nails, homework, tidying her room, and acne.' },
+            { q: 'Who is the speaker in Stanzas 1, 3, 5, and 7? Why doesn\'t Amanda reply?', a: 'Likely her mother or a guardian. Amanda stays silent because she feels stifled by constant nagging and escapes into daydreams.' },
+            { q: 'What could Amanda do if she were a mermaid?', a: 'She would drift blissfully alone in a calm emerald sea with complete peace and freedom.' },
+            { q: 'Why does Amanda wish she were an orphan? Is she actually sad?', a: 'Not out of sorrow for parents, but because she equates being an orphan with having freedom to roam barefoot and undisturbed.' },
+            { q: 'Why does Amanda say she would never let down her bright hair as Rapunzel?', a: 'Unlike the fairy-tale Rapunzel, Amanda values peaceful solitude in her tower and wants no one to climb up and control her.' },
+            { q: 'What is the irony in the final stanza ("Stop that sulking...")?', a: 'The speaker worries others will think she nagged Amanda, even though she has been nagging Amanda nonstop throughout the poem!' }
+        ];
+
+        function renderQaCards(id, list, prefix) {
+            const box = document.getElementById(id);
+            if (!box) return;
+            box.innerHTML = list.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('${prefix}-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold shrink-0 cursor-pointer">Answer</button>
+                    </div>
+                    <p id="${prefix}-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${item.a}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderLanguageLab() {
+            const phrasals = [
+                { p: 'Plunge in', m: 'Go straight to the topic / start eagerly' },
+                { p: 'Kept back', m: 'Not promoted to the next class' },
+                { p: 'Ramble on', m: 'Talk or write aimlessly for long' },
+                { p: 'Quaking in its boots', m: 'Shaking with fear and nervousness' },
+                { p: 'Not to lose heart', m: 'Stay hopeful and not feel discouraged' }
+            ];
+            document.getElementById('phrasalBox').innerHTML = phrasals.map(item => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-sky-300">${item.p}</span>
+                    <button type="button" onclick="this.textContent='${item.m}'; this.className='px-2 py-1 rounded-lg bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold text-right'" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold shrink-0 cursor-pointer">Reveal Meaning</button>
+                </div>
+            `).join('');
+
+            const compounds = [
+                { w: 'Head + mistress', ans: 'Headmistress' },
+                { w: 'Home + sick', ans: 'Homesick' },
+                { w: 'Note + book', ans: 'Notebook' },
+                { w: 'Idiom lookup: "Heartbroken"', ans: 'Found under "heart"' }
+            ];
+            document.getElementById('compoundBox').innerHTML = compounds.map(item => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-200">${item.w}</span>
+                    <button type="button" onclick="this.textContent='${item.ans}'; this.className='px-2 py-1 rounded-lg bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold'" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold shrink-0 cursor-pointer">Check</button>
+                </div>
+            `).join('');
+
+            const contracts = [
+                { f: 'I am →', c: "I'm" },
+                { f: 'does not →', c: "doesn't" },
+                { f: 'had not →', c: "hadn't" },
+                { f: 'we will →', c: "we'll" }
+            ];
+            document.getElementById('contractBox').innerHTML = contracts.map(item => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-200">${item.f}</span>
+                    <button type="button" onclick="this.textContent=&quot;${item.c}&quot;; this.className='px-2 py-1 rounded-lg bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold'" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold shrink-0 cursor-pointer">Contract</button>
+                </div>
+            `).join('');
+        }
+
+        function renderListeningLab() {
+            const items = [
+                { q: 'Anne Frank was born in ___ in 1929.', a: 'Frankfurt, Germany' },
+                { q: 'Her family moved to ___ to escape Nazi rule.', a: 'Amsterdam (Holland)' },
+                { q: 'They hid for ___ years in the Secret Annex.', a: 'Two years (1942–1944)' },
+                { q: 'Only her father ___ survived and published her diary.', a: 'Otto Frank' }
+            ];
+            document.getElementById('listeningBox').innerHTML = items.map((item, i) => `
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                    <p class="text-xs text-slate-200">${i + 1}. ${item.q}</p>
+                    <button type="button" onclick="this.textContent='${item.a}'; this.className='px-2 py-1 rounded-lg bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold shrink-0'" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-bold shrink-0 cursor-pointer">Fill Blank</button>
+                </div>
+            `).join('');
+        }
+
+        const quizQuestions = [
+            { q: 'What name did Anne Frank give to her diary?', opts: ['Sanne', 'Kitty', 'Margot', 'Edith'], ans: 1 },
+            { q: 'Why did Anne start writing a diary?', opts: ['For school marks', 'She had no true confidant', 'Her teacher forced her', 'To become famous'], ans: 1 },
+            { q: 'Which subject was Anne most unsure about passing?', opts: ['History', 'English', 'Maths', 'Science'], ans: 2 },
+            { q: 'Who was Anne\'s Maths teacher?', opts: ['Mrs Kuperus', 'Mr Keesing', 'Mr Frank', 'Mr Van Daan'], ans: 1 },
+            { q: 'What was the title of Anne\'s first punishment essay?', opts: ['A Chatterbox', 'My Best Friend', 'School Rules', 'Quiet Please'], ans: 0 },
+            { q: 'Who helped Anne write the "Quack, Quack" essay in verse?', opts: ['Margot', 'Mrs Kuperus', 'Sanne', 'Her mother'], ans: 2 },
+            { q: 'In "Amanda!", what creature does Amanda imagine being in Stanza 2?', opts: ['A dolphin', 'A mermaid', 'A seagull', 'A swan'], ans: 1 },
+            { q: 'Why does Amanda want to be an orphan in Stanza 4?', opts: ['To roam barefoot in freedom', 'To skip school forever', 'To live in a castle', 'To eat chocolate'], ans: 0 },
+            { q: 'Which fairy-tale character does Amanda imagine in Stanza 6?', opts: ['Cinderella', 'Snow White', 'Rapunzel', 'Sleeping Beauty'], ans: 2 },
+            { q: 'Why are Stanzas 2, 4, and 6 of "Amanda!" placed in parentheses?', opts: ['They are footnotes', 'They show Amanda\'s inner daydreams', 'They are spoken aloud', 'They are mistakes'], ans: 1 }
+        ];
+
+        let quizAnswered = new Set();
+        let quizScore = 0;
+
+        function renderQuiz() {
+            document.getElementById('quizGrid').innerHTML = quizQuestions.map((item, qi) => `
+                <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.opts.map((opt, oi) => `
+                            <button type="button" onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-rose-500 text-[11px] text-slate-200 cursor-pointer">${String.fromCharCode(65 + oi)}. ${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            if (quizAnswered.has(qi)) return;
+            quizAnswered.add(qi);
+            const correct = quizQuestions[qi].ans;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qi}-o-${i}`);
+                if (!b) continue;
+                b.disabled = true;
+                if (i === correct) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500 text-[11px] text-emerald-200 font-bold';
+                else if (i === oi) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-rose-600/30 border border-rose-500 text-[11px] text-rose-200 font-bold';
+            }
+            if (oi === correct) quizScore++;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        function renderCbseExam() {
+            const rtcArHtml = `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
+                    <h3 class="text-sm font-bold text-amber-300 uppercase">Extract 1 — From the Diary of Anne Frank</h3>
+                    <blockquote class="p-3 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">"Paper has more patience than people. I thought of this saying on one of those days when I was feeling a little depressed..."</blockquote>
+                    <p class="text-xs font-bold text-white">Why did Anne trust paper more than people? <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="ml-2 px-2 py-0.5 rounded bg-indigo-600 text-[11px] cursor-pointer">Show Answer</button><span class="hidden block mt-2 font-normal text-emerald-200">Paper listens patiently without judging, interrupting, or getting bored, unlike people around her.</span></p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
+                    <h3 class="text-sm font-bold text-cyan-300 uppercase">Extract 2 — Amanda!</h3>
+                    <blockquote class="p-3 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">"(I am Rapunzel, I have not a care; life in a tower is tranquil and rare; I'll certainly never let down my bright hair!)"</blockquote>
+                    <p class="text-xs font-bold text-white">Why will Amanda never let down her bright hair? <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="ml-2 px-2 py-0.5 rounded bg-indigo-600 text-[11px] cursor-pointer">Show Answer</button><span class="hidden block mt-2 font-normal text-emerald-200">She wants undisturbed solitude in her peaceful tower and refuses to let anyone intrude on her freedom.</span></p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+                    <h3 class="text-sm font-bold text-indigo-300 uppercase">Assertion &amp; Reason</h3>
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> Mr Keesing stopped assigning extra homework after Anne's third essay. <br><strong>Reason (R):</strong> He appreciated her witty poem about the father swan and ducklings.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded-lg bg-emerald-600 text-xs font-bold cursor-pointer">Check Answer</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl border border-emerald-500/30">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+            `;
+            document.getElementById('cbseRtcArBox').innerHTML = rtcArHtml;
+
+            const written = [
+                { q: 'Why did Anne say "Teachers are the most unpredictable creatures on earth"? (3M)', a: 'Because despite hard work, students never know whom teachers will promote or keep back—especially in Maths.' },
+                { q: 'How does Anne\'s relationship with Mr Keesing change by the end? (3M)', a: 'From strict annoyance over her talking, Mr Keesing warms up to her humour and lets her talk in class without punishment.' },
+                { q: 'What message does Robin Klein convey through "Amanda!"? (6M)', a: 'Parents must balance discipline with empathy and personal space. Constant nagging pushes children into silent withdrawal and escapist daydreams rather than healthy growth.' },
+                { q: 'Compare how Anne Frank and Amanda cope with feeling lonely or controlled. (6M)', a: 'Anne channels her loneliness constructively into creative diary writing and witty essays, turning critics into friends; Amanda retreats silently into imaginative daydreams (Mermaid, Orphan, Rapunzel) to escape constant scolding.' }
+            ];
+            document.getElementById('cbseWrittenBox').innerHTML = written.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('wr-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="wr-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${item.a}</p>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechEngine();
+            renderQaCards('textQaBox', textQaList, 'tq');
+            renderQaCards('poemQaBox', poemQaList, 'pq');
+            renderLanguageLab();
+            renderListeningLab();
+            renderQuiz();
+            renderCbseExam();
+            showSlide(1);
+        });
+    </script>
+</body>
+</html>

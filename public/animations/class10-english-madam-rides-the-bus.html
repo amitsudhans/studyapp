@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 10 English - Chapter 7: Madam Rides the Bus &amp; Custard the Dragon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @keyframes busRoll {
+            0%, 100% { transform: translateX(-18px); }
+            50% { transform: translateX(22px); }
+        }
+        @keyframes dragonFlame {
+            0%, 100% { transform: scale(1); opacity: 0.75; }
+            50% { transform: scale(1.18); opacity: 1; }
+        }
+        .anim-bus { animation: busRoll 3.6s ease-in-out infinite; }
+        .anim-flame { animation: dragonFlame 1.8s ease-in-out infinite; transform-origin: left center; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Top Fixed Header -->
+    <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-30 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-2xl sm:text-3xl">🚌</span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NCERT Class 10</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">English • First Flight</span>
+                        <span class="text-xs text-slate-400 font-medium">Chapter 7</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Madam Rides the Bus &amp; Custard the Dragon</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+                    <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-amber-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+                        <option value="">Detecting Male Voice...</option>
+                    </select>
+                </div>
+                <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+                    <span id="audioPlayIcon">🔊</span>
+                    <span id="audioButtonText">Teacher Sound Lecture</span>
+                </button>
+                <span class="text-xs font-bold text-amber-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+                    Slide <span id="slideCounter">1 / 15</span>
+                </span>
+            </div>
+        </div>
+        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-amber-400 via-emerald-400 to-rose-500 h-1 w-[7%] transition-all duration-300"></div>
+        </div>
+    </header>
+
+    <!-- Main Slides Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+        <!-- SLIDE 1: Before You Read & Section I -->
+        <section id="slide-1" class="slide-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Before You Read &amp; Valli's Dream</h2>
+                        <p class="text-xs text-slate-400">By Vallikkannan • Activities 1–2 • Section I: Planning the Ride</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300 uppercase tracking-wider">Before You Read (Activities 1–2)</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">Children are naturally curious about the world outside their doorstep. This tender Tamil story (translated into English) captures an 8-year-old girl's first solo bus journey—bridging innocence, determination, and a sudden encounter with life's deeper reality.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300 uppercase tracking-wider">Section I: Valli's Secret Plan</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed"><strong>Valliammai (Valli)</strong> had no playmates, so she stood at her doorway watching the street. Watching the hourly bus to town sparked an overwhelming wish! Listening carefully to neighbours, she calculated: <strong>30 paise each way</strong> (60 paise total) and <strong>45 minutes</strong> per trip—perfect for a 1 p.m. ride while her mother napped.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Section II — Aboard as "Madam" -->
+        <section id="slide-2" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Section II: Aboard the Bus as "Madam"</h2>
+                        <p class="text-xs text-slate-400">Jolly Conductor • Velvet Seats • Proud Independence</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-emerald-300 mb-1">1. "Okay, Madam!"</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Hailing the gleaming white-and-green bus, Valli refused the conductor's helping hand—<em>"I can get on by myself!"</em> Amused, the jolly conductor bowed and called her <strong>"Madam"</strong>.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">2. Standing Up for the View</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">With soft luxurious seats and overhead silver bars, Valli stood on her seat to see past the canvas blind—admiring the canal, palm trees, grasslands, and blue sky.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-rose-300 mb-1">3. "Nobody Here Who's a Child!"</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">When an elderly man kindly told her to sit down, Valli snapped haughtily that she had paid her 30 paise like everyone else—and firmly avoided a chatty elderly woman's betel-nut breath.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#0f172a"/>
+                        <rect x="0" y="165" width="360" height="55" fill="#334155"/>
+                        <g class="anim-bus" transform="translate(80, 75)">
+                            <rect x="0" y="0" width="190" height="75" rx="12" fill="#f8fafc"/>
+                            <rect x="0" y="45" width="190" height="14" fill="#16a34a"/>
+                            <rect x="18" y="12" width="34" height="24" rx="4" fill="#38bdf8"/>
+                            <rect x="62" y="12" width="34" height="24" rx="4" fill="#38bdf8"/>
+                            <rect x="106" y="12" width="34" height="24" rx="4" fill="#38bdf8"/>
+                            <rect x="150" y="12" width="28" height="24" rx="4" fill="#bae6fd"/>
+                            <circle cx="42" cy="80" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+                            <circle cx="148" cy="80" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+                        </g>
+                        <text x="105" y="42" fill="#fde68a" font-size="12" font-weight="bold">Gleaming Town Bus • 30 Paise</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Section III — Sacrifice & Running Cow -->
+        <section id="slide-3" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Section III: Thrift &amp; The Running Cow</h2>
+                        <p class="text-xs text-slate-400">Resisting Temptations • Joyful Laughter • Reaching Town</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-amber-300 text-sm">1. Saving Every Coin</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Saving 60 paise wasn't easy—Valli stifled strong desires to buy peppermints, toys, balloons, and even skipped the village fair's merry-go-round!</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-emerald-300 text-sm">2. The Cow on the Road</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">A young cow, tail high in the air, galloped straight ahead of the bus. The more the driver honked, the faster she ran—making Valli clap and laugh until tears rolled down!</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-sky-300 text-sm">3. Town &amp; Cold Drink</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">At town, Valli stayed safely on the bus, handing over 30 paise for the return trip. Too shy and proud to accept a free cold drink from the conductor, she simply waited for the return ride.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Section IV — Life, Death & Home -->
+        <section id="slide-4" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Section IV: Life, Death &amp; Safe Return</h2>
+                        <p class="text-xs text-slate-400">The Dead Cow • Sombre Awakening • Mother &amp; Aunt</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-rose-300 text-sm">1. Sudden Reality of Death</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">On the return trip, Valli saw the same lively cow lying dead in a pool of blood, struck by a speeding vehicle. Overcome with sadness, she sat glued to her seat—no longer looking out the window.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-emerald-300 text-sm">2. Home at 3:40 p.m.</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">At home, her mother was awake talking with her aunt from South Street about things happening "without our knowledge." Valli smiled quietly to herself—having discovered a vast world on her own.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Oral Checks & Text Q&A (Q1-8) (EXERCISE) -->
+        <section id="slide-5" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">5</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Oral Checks &amp; Text Q&amp;A (Q1–8)</h2>
+                        <p class="text-xs text-slate-400">Oral Comprehension Checks • Thinking about the Text</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="textQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- SLIDE 6: Speaking, Writing & Teacher Notes (LECTURE) -->
+        <section id="slide-6" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">6</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Speaking, Writing &amp; Teacher Notes</h2>
+                        <p class="text-xs text-slate-400">Roleplay • Composition Topics 1–3 • In This Lesson</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-indigo-300">Speaking: Roleplay</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Enact polite conversations between Valli, the jovial conductor, and fellow passengers—practising tone, confidence, and courtesy.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Writing: 3 Composition Topics</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">(1) A memorable journey you made alone, (2) Saving pocket money for a goal, or (3) An unexpected scene that changed your mood.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-teal-950/30 border border-teal-500/30 space-y-2">
+                    <h3 class="text-sm font-bold text-teal-300">In This Lesson (Teacher Notes)</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>What We Have Done:</strong> Explored Valli's courage and emotional maturity. <strong>What You Can Do:</strong> Discuss road safety, independence, and child perspectives.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Custard the Dragon — Pets & Pirate (LECTURE) -->
+        <section id="slide-7" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">7</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Custard the Dragon: Pets &amp; Pirate</h2>
+                        <p class="text-xs text-slate-400">By Ogden Nash • Pre-Reading Note • Belinda's House &amp; Attack</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="p-4 rounded-xl bg-purple-950/30 border border-purple-500/30">
+                        <h3 class="text-sm font-bold text-purple-300 mb-1">Pre-Reading &amp; Belinda's Boastful Pets</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Written as a humorous ballad, the poem introduces <strong>Belinda</strong> in a little white house with <strong>Ink</strong> (black kitten), <strong>Blink</strong> (grey mouse), <strong>Mustard</strong> (yellow dog), and <strong>Custard</strong> (a dragon with sharp teeth, spikes, and a fireplace mouth—who always cried for a nice safe cage!).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-rose-300 mb-1">A Pirate Climbs the Window!</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Everyone boasted of their bravery and tickled Custard mercilessly—until a wicked <strong>Pirate</strong> climbed in with pistols in both hands, a bright cutlass in his teeth, and a wooden leg!</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#0f172a"/>
+                        <!-- Dragon Custard -->
+                        <ellipse cx="135" cy="135" rx="45" ry="26" fill="#10b981"/>
+                        <circle cx="178" cy="112" r="18" fill="#34d399"/>
+                        <polygon points="105,112 115,96 125,110" fill="#fbbf24"/>
+                        <polygon points="128,108 138,92 148,108" fill="#fbbf24"/>
+                        <!-- Fire Breath -->
+                        <polygon class="anim-flame" points="196,112 248,96 236,112 254,126 196,120" fill="#f97316"/>
+                        <text x="85" y="44" fill="#a7f3d0" font-size="12" font-weight="bold">Custard Snorts Like an Engine!</text>
+                        <text x="90" y="195" fill="#94a3b8" font-size="11" font-weight="bold">Fireplace Mouth • Daggers on Toes</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Custard Saves the Day (LECTURE) -->
+        <section id="slide-8" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">8</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Custard Saves the Day &amp; Aftermath</h2>
+                        <p class="text-xs text-slate-400">Cowards Flee • Dragon Attacks • Boasting Returns</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-amber-300 text-sm">1. Boasters Run Away</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Belinda paled and cried for help; Mustard fled with a terrified yelp; Ink trickled down to the cellar, and Blink vanished into his mousehole!</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-emerald-300 text-sm">2. Custard Charges!</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Up jumped Custard, snorting like an engine, clashing his tail like irons in a dungeon, and went at the pirate like a robin at a worm—gobbling every bit of him!</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-sky-300 text-sm">3. Humble Hero</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Everyone hugged Custard, then claimed they would have been three times braver if not "flustered"! Custard cheerfully agreed and kept asking for his nice safe cage.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Poet Note, Glossary & Ballad Guide (LECTURE) -->
+        <section id="slide-9" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">9</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Poet Note, Glossary &amp; Ballad Guide</h2>
+                        <p class="text-xs text-slate-400">Ogden Nash • Poetic Licence • Ballad Writing Guidelines</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 text-xs">
+                    <h3 class="text-sm font-bold text-purple-300">Glossary</h3>
+                    <p><strong class="text-white">Cutlass:</strong> Short curved pirate sword</p>
+                    <p><strong class="text-white">Dungeon:</strong> Underground prison cell</p>
+                    <p><strong class="text-white">Grog:</strong> Sailor's alcoholic drink</p>
+                    <p><strong class="text-white">Gyrate:</strong> Dance or move in circles</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 space-y-2">
+                    <h3 class="text-sm font-bold text-indigo-300">Poet Note: Ogden Nash</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Nash (1902–1971) invents comic spellings like <em>realio, trulio</em> and <em>winda</em> (window) for playful rhyme—teaching that true courage shows in action, not boasting.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Ballad Writing Guidelines</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">A <strong>ballad</strong> tells a dramatic story in short, musical stanzas (AABB rhyme here) with action, heroes, and a clear twist or moral.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Custard — Poem Check (Q1-9) (EXERCISE) -->
+        <section id="slide-10" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">10</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Custard: Poem Check (Q1–9) &amp; Ballad Task</h2>
+                        <p class="text-xs text-slate-400">Thinking about the Poem • Interactive Model Answers</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="poemQaBox" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- SLIDE 11: 10-Question CBSE Mastery Quiz (EXERCISE) -->
+        <section id="slide-11" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">11</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">10-Question CBSE Mastery Quiz</h2>
+                        <p class="text-xs text-slate-400">Madam Rides the Bus &amp; Custard the Dragon • Instant Score</p>
+                    </div>
+                </div>
+                <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">Score: 0 / 10</span>
+            </div>
+
+            <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- SLIDE 12: CBSE Exam — Extract-Based (RTC) (EXERCISE) -->
+        <section id="slide-12" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">12</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: Extract-Based (RTC)</h2>
+                        <p class="text-xs text-slate-400">Prose &amp; Poetry Extracts</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseRtcBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 13: CBSE Exam — Assertion & Reason (EXERCISE) -->
+        <section id="slide-13" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">13</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: Assertion &amp; Reason</h2>
+                        <p class="text-xs text-slate-400">Board Competency Reasoning</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseArBox" class="space-y-4"></div>
+        </section>
+
+        <!-- SLIDE 14: CBSE Exam — 3M Short Answers (EXERCISE) -->
+        <section id="slide-14" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">14</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: 3-Mark Short Answers</h2>
+                        <p class="text-xs text-slate-400">Model Answers (40–50 words)</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseShortBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 15: CBSE Exam — 6M Long Answers (EXERCISE) -->
+        <section id="slide-15" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">15</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: 6-Mark Long Answers</h2>
+                        <p class="text-xs text-slate-400">Board Exam Value-Based &amp; Analytical Answers</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseLongBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sticky bottom-0 z-30">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-bold text-white transition cursor-pointer">← Previous</button>
+            <div id="slideDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-xs font-bold text-white transition cursor-pointer">Next →</button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 15;
+        let currentSlide = 1;
+        let lectureAutoMode = false;
+        let isAudioPlaying = false;
+        let synth = window.speechSynthesis || null;
+        let allVoices = [];
+        let selectedVoice = null;
+        let currentUtterance = null;
+        let slideSpeechTimer = null;
+        let speechKeepAliveTimer = null;
+
+        // Exercise slides stay silent
+        const exerciseSlides = new Set([5, 10, 11, 12, 13, 14, 15]);
+
+        const slideLectures = {
+            1: "Welcome students, to NCERT Class 10 English Chapter 7, Madam Rides the Bus, by Vallikkannan. Eight-year-old Valliammai, called Valli, had no playmates on her street, so her favourite pastime was standing at the doorway watching the bus pass every hour. Soon she longed to ride it to town! Listening carefully to neighbours, she learnt the fare was thirty paise one way and the journey took forty-five minutes—meaning she could slip out at one p.m. during her mother's afternoon nap and return unnoticed.",
+            2: "Now let us join Valli aboard the bus in Section 2! Hailing the gleaming white-and-green bus, Valli proudly refused the conductor's helping hand, saying, I can get on by myself! Amused by her grown-up manner, the jolly conductor bowed and called her Madam. Inside, she stood on her seat to admire the canal, palm trees, and green fields. When an elderly man kindly asked her to sit, Valli snapped proudly, There's nobody here who's a child—I've paid my thirty paise like everyone else!",
+            3: "In Section 3, we learn how Valli saved sixty paise over months—resisting peppermints, toys, balloons, and even the merry-go-round at the village fair! Along the road, a young cow galloped right in front of the bus with her tail high. The louder the driver honked, the faster she ran—making Valli clap and laugh until tears came to her eyes! Reaching town, Valli stayed safely on the bus and politely refused the conductor's offer of a free cold drink.",
+            4: "Now let us see the touching turn in Section 4. On the return journey, Valli saw the same lively young cow lying dead in a pool of blood by the roadside, hit by a speeding vehicle. Suddenly, Valli's joy vanished; she sat silently, thinking deeply about life and death. At three forty p.m., she slipped back home just as her mother woke up chatting with her aunt from South Street, smiling quietly to herself.",
+            6: "Let us review Speaking, Writing, and Teacher Notes for Chapter 7. In Speaking, students roleplay conversations between Valli, the conductor, and passengers. In Writing, practise multi-paragraph compositions on a solo journey, saving pocket money, or a moment that changed your mood. Our Teacher Notes highlight Valli's curiosity, self-respect, and sudden emotional maturity.",
+            7: "Now let us enjoy the Poetry Section: The Tale of Custard the Dragon, by Ogden Nash! In a little white house lived Belinda with four pets: Ink the black kitten, Blink the grey mouse, Mustard the yellow dog, and Custard, a realio, trulio little pet dragon! Even though Custard had big sharp teeth, spikes, and a fireplace mouth, everyone called him a coward because he always cried for a nice safe cage—until one day a wicked pirate climbed through the window with pistols and a bright cutlass!",
+            8: "Let us see who the real hero is when danger strikes! Belinda turned pale, Mustard fled yelping, Ink trickled to the cellar, and Blink vanished into his mousehole. Only Custard jumped up, snorting like an engine, clashing his tail like irons in a dungeon, and gobbled the pirate whole! Afterwards, Ink, Blink, and Mustard claimed they would have been three times braver if not flustered—and humble Custard simply agreed and asked for his nice safe cage.",
+            9: "Let us look at the Poet Note, Glossary, and Ballad Guide for Custard the Dragon. Ogden Nash uses playful comic spellings like realio, trulio, and winda for window. Key words include cutlass meaning a curved sword, dungeon meaning underground prison, grog meaning a sailor's drink, and gyrate meaning dance in circles. Remember, a ballad tells an exciting story in musical stanzas—here teaching that true bravery shows in action, not loud boasting."
+        };
+
+        const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+        const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+        function isIndianMaleVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (femaleBlockList.some(f => name.includes(f))) return false;
+            return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+        }
+
+        function initSpeechEngine() {
+            if (!synth) return;
+            function populateVoices() {
+                allVoices = synth.getVoices() || [];
+                const voiceSelect = document.getElementById('voiceSelect');
+                if (!voiceSelect) return;
+                voiceSelect.innerHTML = '';
+
+                const indianMales = [];
+                const otherMales = [];
+                const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+                allVoices.forEach((v, idx) => {
+                    const name = (v.name || '').toLowerCase();
+                    if (femaleBlockList.some(f => name.includes(f))) return;
+                    if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+                    else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+                });
+
+                const list = indianMales.length > 0 ? indianMales : otherMales;
+                if (list.length === 0) {
+                    allVoices.forEach((v, idx) => {
+                        if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+                            list.push({ v, idx, indian: false });
+                        }
+                    });
+                }
+
+                list.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.idx;
+                    opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+                    voiceSelect.appendChild(opt);
+                });
+
+                if (list.length > 0) {
+                    selectedVoice = list[0].v;
+                    voiceSelect.value = list[0].idx;
+                } else {
+                    selectedVoice = null;
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '👨‍🏫 Male Teacher (Default)';
+                    voiceSelect.appendChild(opt);
+                }
+            }
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+        }
+
+        function onVoiceChange() {
+            const sel = document.getElementById('voiceSelect');
+            const idx = parseInt(sel?.value);
+            if (!isNaN(idx) && allVoices[idx]) {
+                selectedVoice = allVoices[idx];
+                if (isAudioPlaying) speakLecture();
+            }
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying || lectureAutoMode) {
+                lectureAutoMode = false;
+                stopSpeaking();
+            } else {
+                lectureAutoMode = true;
+                speakLecture();
+            }
+        }
+
+        function stopSpeaking() {
+            if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+            currentUtterance = null;
+            if (synth) synth.cancel();
+            if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+            isAudioPlaying = false;
+            updateAudioBtn(false);
+        }
+
+        function updateAudioBtn(playing) {
+            const btn = document.getElementById('audioLectureBtn');
+            const icon = document.getElementById('audioPlayIcon');
+            const txt = document.getElementById('audioButtonText');
+            if (!btn || !icon || !txt) return;
+            if (playing) {
+                btn.classList.add('ring-2', 'ring-amber-300', 'animate-pulse');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Stop Lecture';
+            } else {
+                btn.classList.remove('ring-2', 'ring-amber-300', 'animate-pulse');
+                icon.textContent = '🔊';
+                txt.textContent = 'Teacher Sound Lecture';
+            }
+        }
+
+        function speakLecture() {
+            if (!synth) return;
+            stopSpeaking();
+            if (exerciseSlides.has(currentSlide)) {
+                if (!lectureAutoMode) {
+                    alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, poem, glossary, and guide slides.');
+                }
+                return;
+            }
+            const text = slideLectures[currentSlide];
+            if (!text) return;
+
+            const utt = new SpeechSynthesisUtterance(text);
+            currentUtterance = utt;
+            if (selectedVoice) {
+                utt.voice = selectedVoice;
+                utt.lang = selectedVoice.lang || 'en-IN';
+                utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+            } else {
+                utt.lang = 'en-IN';
+                utt.pitch = 0.72;
+            }
+            utt.rate = 0.90;
+
+            isAudioPlaying = true;
+            updateAudioBtn(true);
+
+            utt.onstart = () => {
+                if (currentUtterance !== utt) return;
+                isAudioPlaying = true;
+                updateAudioBtn(true);
+                speechKeepAliveTimer = setInterval(() => {
+                    if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+                }, 8000);
+            };
+            utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+            utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+            synth.speak(utt);
+        }
+
+        function showSlide(n) {
+            stopSpeaking();
+            currentSlide = Math.max(1, Math.min(totalSlides, n));
+            document.querySelectorAll('.slide-panel').forEach(el => el.classList.add('hidden'));
+            const active = document.getElementById('slide-' + currentSlide);
+            if (active) active.classList.remove('hidden');
+
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${Math.round((currentSlide / totalSlides) * 100)}%`;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 1;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides;
+
+            const audioBtn = document.getElementById('audioLectureBtn');
+            if (audioBtn) audioBtn.classList.toggle('opacity-50', exerciseSlides.has(currentSlide));
+            renderDots();
+
+            if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+                slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+            }
+        }
+
+        function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+        function renderDots() {
+            const box = document.getElementById('slideDots');
+            if (!box) return;
+            box.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.onclick = () => showSlide(i);
+                btn.className = i === currentSlide
+                    ? 'w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-black text-xs cursor-pointer'
+                    : 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer';
+                box.appendChild(btn);
+            }
+        }
+
+        function renderQa(id, list, prefix) {
+            document.getElementById(id).innerHTML = list.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('${prefix}-${i}').classList.toggle('hidden')" class="px-2 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold shrink-0 cursor-pointer">Answer</button>
+                    </div>
+                    <p id="${prefix}-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl border border-slate-800 leading-relaxed">${item.a}</p>
+                </div>
+            `).join('');
+        }
+
+        const textQa = [
+            { q: 'What was Valli\'s favourite pastime?', a: 'Standing in the front doorway of her house watching the street and the hourly bus.' },
+            { q: 'How did Valli plan and save for her bus journey?', a: 'She resisted buying peppermints, toys, and riding the merry-go-round to save 60 paise, and picked the 1 p.m. bus while her mother napped.' },
+            { q: 'Why did the conductor call Valli "Madam"?', a: 'Because she acted fiercely independent, refused help boarding, and spoke with grown-up confidence.' },
+            { q: 'Why didn\'t Valli get off the bus at town or accept a drink?', a: 'She was too shy and afraid to wander alone, and too self-respecting to accept a free treat.' },
+            { q: 'Why did Valli\'s mood turn sad on the return trip?', a: 'She saw the same playful young cow lying dead by the roadside, hit by a vehicle.' },
+            { q: 'Why did Valli smile when her mother spoke about things happening without their knowledge?', a: 'Because she had just completed a secret 2-hour bus trip without her mother knowing!' },
+            { q: 'What does Valli\'s reaction to the dead cow show about her?', a: 'She is sensitive and thoughtful, beginning to understand the fragility of life.' },
+            { q: 'How did Valli calculate the timing of her trip?', a: '45 minutes to town + 45 minutes back = 1:00 p.m. to 2:45/3:40 p.m., matching her mother\'s nap.' }
+        ];
+
+        const poemQa = [
+            { q: 'Who are the characters in this poem? List their pet names.', a: 'Belinda, Ink (black kitten), Blink (grey mouse), Mustard (yellow dog), Custard (dragon), and a Pirate.' },
+            { q: 'Why did Custard cry for a nice safe cage?', a: 'Despite his fierce appearance, he was timid and peace-loving—unlike the boastful pets.' },
+            { q: 'How did Belinda and her pets react to the pirate?', a: 'Belinda cried for help, Mustard yelped and fled, Ink hid in the cellar, and Blink ran into his hole.' },
+            { q: 'How did Custard defeat the pirate?', a: 'He snorted like an engine, lashed his iron tail, charged like a robin at a worm, and gobbled the pirate.' },
+            { q: 'Why did the other pets brag again after the danger passed?', a: 'To hide their cowardice, claiming they were "flustered" and would have been three times braver.' },
+            { q: 'List two examples of similes in the poem.', a: '"Sharp as Mustard", "mouth like a fireplace", "snorting like an engine", "like a robin at a worm".' },
+            { q: 'What is the rhyme scheme of "The Tale of Custard the Dragon"?', a: 'AABB (two rhyming couplets in each four-line stanza).' },
+            { q: 'Why does Ogden Nash use "realio, trulio"?', a: 'As humorous poetic licence to give the ballad a playful, childlike rhythm.' },
+            { q: 'What moral does the poem teach?', a: 'Actions speak louder than boasts; quiet people often show the greatest courage in crisis.' }
+        ];
+
+        const quizQuestions = [
+            { q: 'How old was Valliammai (Valli)?', opts: ['6 years', '8 years', '10 years', '12 years'], ans: 1 },
+            { q: 'What was the one-way bus fare to town?', opts: ['15 paise', '30 paise', '60 paise', '1 rupee'], ans: 1 },
+            { q: 'How long did the one-way bus ride take?', opts: ['20 minutes', '30 minutes', '45 minutes', '1 hour'], ans: 2 },
+            { q: 'What did Valli resist at the village fair to save money?', opts: ['Ice cream', 'Merry-go-round', 'Ferris wheel', 'Circus'], ans: 1 },
+            { q: 'What animal made Valli laugh uncontrollably on the way to town?', opts: ['A dog', 'A young cow', 'A goat', 'A monkey'], ans: 1 },
+            { q: 'In "The Tale of Custard the Dragon", who was Blink?', opts: ['Black kitten', 'Grey mouse', 'Yellow dog', 'Dragon'], ans: 1 },
+            { q: 'What did the pirate hold between his teeth?', opts: ['A pistol', 'A bright cutlass', 'A dagger', 'A flag'], ans: 1 },
+            { q: 'How did Custard attack the pirate?', opts: ['Like a lion at prey', 'Like a robin at a worm', 'Like a hawk at a mouse', 'Like a tiger'], ans: 1 },
+            { q: 'Who ran down to the bottom of the household when the pirate came?', opts: ['Mustard', 'Ink', 'Custard', 'Belinda'], ans: 1 },
+            { q: 'What did Custard still ask for at the end of the poem?', opts: ['A medal', 'A nice safe cage', 'More pirates', 'A crown'], ans: 1 }
+        ];
+
+        let quizAnswered = new Set();
+        let quizScore = 0;
+
+        function renderAll() {
+            renderQa('textQaBox', textQa, 'tqa');
+            renderQa('poemQaBox', poemQa, 'pqa');
+
+            document.getElementById('quizGrid').innerHTML = quizQuestions.map((item, qi) => `
+                <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.opts.map((opt, oi) => `
+                            <button type="button" onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-amber-500 text-[11px] text-slate-200 cursor-pointer">${String.fromCharCode(65 + oi)}. ${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const rtc = [
+                { t: 'RTC 1 — Madam Rides the Bus', q: '"Never mind," she said, "I can get on by myself. You don\'t have to help me."', a: 'What does this show about Valli? Her strong sense of pride, self-respect, and desire to be treated like a mature adult.' },
+                { t: 'RTC 2 — The Tale of Custard the Dragon', q: '"Custard the dragon had big sharp teeth, / And spikes on top of him and scales underneath, / Mouth like a fireplace, chimney for a nose, / And realio, trulio daggers on his toes."', a: 'Which poetic devices appear here? Simile ("mouth like a fireplace"), metaphor ("chimney for a nose"), and poetic licence ("realio, trulio").' }
+            ];
+            document.getElementById('cbseRtcBox').innerHTML = rtc.map(r => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-xs font-bold text-amber-300 uppercase">${r.t}</h3>
+                    <blockquote class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">${r.q}</blockquote>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-xs font-bold cursor-pointer">Show Answer</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl border border-slate-800">${r.a}</p>
+                </div>
+            `).join('');
+
+            const ar = [
+                { a: 'Valli refused the conductor\'s offer to buy her a cold drink in town.', r: 'She was afraid she didn\'t have enough money and felt too proud to accept charity.', exp: 'Both (A) and (R) are true, and (R) is the correct explanation of (A).' },
+                { a: 'Mustard, Ink, and Blink proved to be braver than Custard when the pirate arrived.', r: 'All three pets fled in terror while Custard charged and gobbled the pirate.', exp: '(A) is false because Custard alone fought the pirate; (R) is true.' }
+            ];
+            document.getElementById('cbseArBox').innerHTML = ar.map(item => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> ${item.a}<br><strong>Reason (R):</strong> ${item.r}</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded-lg bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl border border-emerald-500/30">${item.exp}</p>
+                </div>
+            `).join('');
+
+            const shorts = [
+                { q: 'How did the jolly bus conductor treat Valli throughout the journey? (3M)', a: 'With warmth and playful respect—calling her "Madam", joking lightly, ensuring her safety, and even offering her a cold drink in town.' },
+                { q: 'Why is "The Tale of Custard the Dragon" called a ballad? (3M)', a: 'Because it narrates a dramatic story of conflict and heroism in rhythmic AABB stanzas with vivid action and humour.' }
+            ];
+            document.getElementById('cbseShortBox').innerHTML = shorts.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cs-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cs-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+
+            const longs = [
+                { q: 'Trace Valli\'s journey from innocent excitement to mature reflection in "Madam Rides the Bus". (6M)', a: 'Valli begins with pure childhood curiosity, carefully planning her secret 60-paise trip and feeling thrilled by the green fields and the comical cow running before the bus. However, seeing the same cow dead on her return shocks her into confronting mortality. By keeping her quiet secret at home, Valli steps from carefree childhood into thoughtful maturity.' },
+                { q: 'How does Ogden Nash contrast appearance with true courage in "The Tale of Custard the Dragon"? (6M)', a: 'Belinda, Ink, Blink, and Mustard loudly boast of their bravery, mocking Custard for wanting a safe cage. Yet when a pistol-wielding pirate attacks, every boaster flees in panic while "cowardly" Custard bravely destroys the pirate. Nash shows that genuine courage is quiet and proven by deeds, not empty boasting.' }
+            ];
+            document.getElementById('cbseLongBox').innerHTML = longs.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cl-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cl-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            if (quizAnswered.has(qi)) return;
+            quizAnswered.add(qi);
+            const correct = quizQuestions[qi].ans;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qi}-o-${i}`);
+                if (!b) continue;
+                b.disabled = true;
+                if (i === correct) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500 text-[11px] text-emerald-200 font-bold';
+                else if (i === oi) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-rose-600/30 border border-rose-500 text-[11px] text-rose-200 font-bold';
+            }
+            if (oi === correct) quizScore++;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechEngine();
+            renderAll();
+            showSlide(1);
+        });
+    </script>
+</body>
+</html>

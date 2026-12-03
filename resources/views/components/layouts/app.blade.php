@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('study_app_theme') === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <title>{{ $title ?? config('app.name', 'Laravel Study App') }}</title>
 
     <!-- Google Fonts / Instrument Sans -->
@@ -75,11 +85,27 @@
                                     My Students
                                 </a>
                             @endif
+                            @if(Auth::user()->isAdmin())
+                                <a href="{{ route('schools.index') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ Route::is('schools.*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-slate-200' }} transition-colors">
+                                    Schools
+                                </a>
+                            @endif
                         </div>
                     @endauth
                 </div>
 
-                <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <!-- Dark / Light Theme Toggle -->
+                    <button type="button" id="themeToggleBtn" onclick="toggleAppTheme()" class="px-2.5 py-2 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl border border-slate-700 transition-all cursor-pointer flex items-center space-x-1.5" title="Switch Dark / Light Theme" aria-label="Toggle Dark or Light Theme">
+                        <svg id="themeIconSun" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg id="themeIconMoon" class="hidden w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                        <span id="themeToggleLabel" class="hidden sm:inline">Light</span>
+                    </button>
+
                     @auth
                         <!-- Chat & Notifications Bell Button -->
                         <button type="button" onclick="openChatModal()" class="relative p-2 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl border border-slate-700 transition-all cursor-pointer flex items-center justify-center" title="Open Chat & Notifications">
@@ -720,6 +746,51 @@
                     titleText = "NCERT Class 12 Part - 2 — Chapter 13: Probability Lab";
                     badgeText = "NCERT Reprint 2026-27 • Class 12 Part - 2";
                     badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0";
+                } else if (type === 'class10-english-a-letter-to-god' || type === 'chapter1-english-class10' || type === 'a-letter-to-god') {
+                    fileUrl = "{{ asset('animations/class10-english-a-letter-to-god.html') }}";
+                    titleText = "NCERT Class 10 English — Chapter 1: Lencho's Faith Letter, Dust of Snow & Fire and Ice";
+                    badgeText = "Class 10 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class10-english-nelson-mandela' || type === 'chapter2-english-class10' || type === 'nelson-mandela') {
+                    fileUrl = "{{ asset('animations/class10-english-nelson-mandela.html') }}";
+                    titleText = "NCERT Class 10 English — Chapter 2: Nelson Mandela & A Tiger in the Zoo";
+                    badgeText = "Class 10 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class10-english-two-stories-about-flying' || type === 'chapter3-english-class10' || type === 'two-stories-about-flying') {
+                    fileUrl = "{{ asset('animations/class10-english-two-stories-about-flying.html') }}";
+                    titleText = "NCERT Class 10 English — Chapter 3: Two Stories about Flying, Wild Animals & The Ball Poem";
+                    badgeText = "Class 10 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 shrink-0";
+                } else if (type === 'class10-english-anne-frank' || type === 'chapter4-english-class10' || type === 'anne-frank') {
+                    fileUrl = "{{ asset('animations/class10-english-anne-frank.html') }}";
+                    titleText = "NCERT Class 10 English — Chapter 4: From the Diary of Anne Frank & Amanda!";
+                    badgeText = "Class 10 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0";
+                } else if (type === 'class10-english-glimpses-of-india' || type === 'chapter5-english-class10' || type === 'glimpses-of-india') {
+                    fileUrl = "{{ asset('animations/class10-english-glimpses-of-india.html') }}";
+                    titleText = "NCERT Class 10 English — Chapter 5: Glimpses of India & The Trees";
+                    badgeText = "Class 10 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0";
+                } else if (type === 'class10-english-mijbil-the-otter' || type === 'chapter6-english-class10' || type === 'mijbil-the-otter') {
+                    fileUrl = "{{ asset('animations/class10-english-mijbil-the-otter.html') }}";
+                    titleText = "NCERT Class 10 English — Chapter 6: Mijbil the Otter & Fog";
+                    badgeText = "Class 10 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 shrink-0";
+                } else if (type === 'class10-english-madam-rides-the-bus' || type === 'chapter7-english-class10' || type === 'madam-rides-the-bus') {
+                    fileUrl = "{{ asset('animations/class10-english-madam-rides-the-bus.html') }}";
+                    titleText = "NCERT Class 10 English — Chapter 7: Madam Rides the Bus & Custard the Dragon";
+                    badgeText = "Class 10 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class10-english-sermon-at-benares' || type === 'chapter8-english-class10' || type === 'sermon-at-benares') {
+                    fileUrl = "{{ asset('animations/class10-english-sermon-at-benares.html') }}";
+                    titleText = "NCERT Class 10 English — Chapter 8: The Sermon at Benares & For Anne Gregory";
+                    badgeText = "Class 10 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class10-english-the-proposal' || type === 'chapter9-english-class10' || type === 'the-proposal') {
+                    fileUrl = "{{ asset('animations/class10-english-the-proposal.html') }}";
+                    titleText = "NCERT Class 10 English — Chapter 9: The Proposal (Anton Chekhov)";
+                    badgeText = "Class 10 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0";
                 } else if (type === 'class10-chemical-reactions' || type === 'class10-chemical-reactions-lab1' || type === 'chapter1-science-class10') {
                     fileUrl = "{{ asset('animations/class10-chemical-reactions.html') }}";
                     titleText = "NCERT Class 10 Science — Chapter 1: Chemical Reactions and Equations Lab 1";
@@ -1000,12 +1071,177 @@
                     titleText = "NCERT Class 9 Science — Chapter 13: Earth as a System: Energy, Matter, and Life Lab";
                     badgeText = "Class 9 • NCERT / CBSE Science";
                     badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0";
-                } else if (type === 'class9-english-communication-writing' || type === 'chapter1-english-class9' || type === 'class9-english-writing' || type === 'effective-communication-writing') {
+                } else if (type === 'class9-english-grandmother-read' || type === 'chapter1-english-class9' || type === 'how-i-taught-my-grandmother-to-read') {
+                    fileUrl = "{{ asset('animations/class9-english-grandmother-read.html') }}";
+                    titleText = "NCERT Class 9 English — Chapter 1: How I Taught My Grandmother to Read & Bharat Our Land";
+                    badgeText = "Class 9 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class9-english-the-pot-maker' || type === 'chapter2-english-class9' || type === 'the-pot-maker') {
+                    fileUrl = "{{ asset('animations/class9-english-the-pot-maker.html') }}";
+                    titleText = "NCERT Class 9 English — Chapter 2: The Pot Maker, Quality & Gifts of Grace";
+                    badgeText = "Class 9 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30 shrink-0";
+                } else if (type === 'class9-english-winds-of-change' || type === 'chapter3-english-class9' || type === 'winds-of-change') {
+                    fileUrl = "{{ asset('animations/class9-english-winds-of-change.html') }}";
+                    titleText = "NCERT Class 9 English — Chapter 3: Winds of Change, The Last Leaf & Canvas of Soil";
+                    badgeText = "Class 9 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30 shrink-0";
+                } else if (type === 'class9-english-vitamin-m' || type === 'chapter4-english-class9' || type === 'vitamin-m') {
+                    fileUrl = "{{ asset('animations/class9-english-vitamin-m.html') }}";
+                    titleText = "NCERT Class 9 English — Chapter 4: Vitamin-M, The Lost Child & I Cannot Remember My Mother";
+                    badgeText = "Class 9 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30 shrink-0";
+                } else if (type === 'class9-english-limitless-possibilities' || type === 'chapter5-english-class9' || type === 'limitless-possibilities') {
+                    fileUrl = "{{ asset('animations/class9-english-limitless-possibilities.html') }}";
+                    titleText = "NCERT Class 9 English — Chapter 5: Limitless Possibilities & Nine Gold Medals";
+                    badgeText = "Class 9 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class9-english-twin-melodies' || type === 'chapter6-english-class9' || type === 'twin-melodies') {
+                    fileUrl = "{{ asset('animations/class9-english-twin-melodies.html') }}";
+                    titleText = "NCERT Class 9 English — Chapter 6: Twin Melodies & A Friend Found in Music";
+                    badgeText = "Class 9 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30 shrink-0";
+                } else if (type === 'class9-english-carrier-of-words' || type === 'chapter7-english-class9' || type === 'carrier-of-words') {
+                    fileUrl = "{{ asset('animations/class9-english-carrier-of-words.html') }}";
+                    titleText = "NCERT Class 9 English — Chapter 7: Carrier of Words & Words";
+                    badgeText = "Class 9 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 shrink-0";
+                } else if (type === 'class9-english-follow-that-dream' || type === 'chapter8-english-class9' || type === 'follow-that-dream') {
+                    fileUrl = "{{ asset('animations/class9-english-follow-that-dream.html') }}";
+                    titleText = "NCERT Class 9 English — Chapter 8: Follow That Dream & Believe in Yourself";
+                    badgeText = "Class 9 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class9-english-communication-writing' || type === 'chapter9-english-class9' || type === 'class9-english-writing' || type === 'effective-communication-writing') {
                     fileUrl = "{{ asset('animations/class9-english-communication-writing.html') }}";
-                    titleText = "NCERT Class 9 English — Chapter 1: Effective Communication & Writing in Diverse Forms";
+                    titleText = "NCERT Class 9 English — General Topic: Effective Communication & Writing in Diverse Forms";
                     badgeText = "Class 9 • NCERT / CBSE English";
                     badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0";
-                } else if (type === 'class8-math-square-and-cube' || type === 'chapter1-math-class8' || type === 'a-square-and-a-cube' || type === 'square-and-a-cube') {
+                                } else if (type === 'class5-english-unit1-papas-spectacles' || type === 'unit1-english-class5' || type === 'papas-spectacles') {
+                    fileUrl = "{{ asset('animations/class5-english-unit1-papas-spectacles.html') }}";
+                    titleText = "NCERT Class 5 English (Santoor) — Unit 1: Papa's Spectacles";
+                    badgeText = "Class 5 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class5-english-unit2-gone-with-the-scooter' || type === 'unit2-english-class5' || type === 'gone-with-the-scooter') {
+                    fileUrl = "{{ asset('animations/class5-english-unit2-gone-with-the-scooter.html') }}";
+                    titleText = "NCERT Class 5 English (Santoor) — Unit 2: Gone with the Scooter";
+                    badgeText = "Class 5 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 shrink-0";
+                } else if (type === 'class5-english-unit3-the-rainbow' || type === 'unit3-english-class5' || type === 'the-rainbow') {
+                    fileUrl = "{{ asset('animations/class5-english-unit3-the-rainbow.html') }}";
+                    titleText = "NCERT Class 5 English (Santoor) — Unit 3: The Rainbow";
+                    badgeText = "Class 5 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30 shrink-0";
+                } else if (type === 'class5-english-unit4-the-wise-parrot' || type === 'unit4-english-class5' || type === 'the-wise-parrot') {
+                    fileUrl = "{{ asset('animations/class5-english-unit4-the-wise-parrot.html') }}";
+                    titleText = "NCERT Class 5 English (Santoor) — Unit 4: The Wise Parrot";
+                    badgeText = "Class 5 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0";
+                } else if (type === 'class5-english-unit5-the-frog' || type === 'unit5-english-class5' || type === 'the-frog') {
+                    fileUrl = "{{ asset('animations/class5-english-unit5-the-frog.html') }}";
+                    titleText = "NCERT Class 5 English (Santoor) — Unit 5: The Frog";
+                    badgeText = "Class 5 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-lime-500/20 text-lime-300 border border-lime-500/30 shrink-0";
+                } else if (type === 'class5-english-unit6-what-a-tank' || type === 'unit6-english-class5' || type === 'what-a-tank') {
+                    fileUrl = "{{ asset('animations/class5-english-unit6-what-a-tank.html') }}";
+                    titleText = "NCERT Class 5 English (Santoor) — Unit 6: What a Tank!";
+                    badgeText = "Class 5 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 shrink-0";
+                } else if (type === 'class5-english-unit7-gilli-danda' || type === 'unit7-english-class5' || type === 'gilli-danda') {
+                    fileUrl = "{{ asset('animations/class5-english-unit7-gilli-danda.html') }}";
+                    titleText = "NCERT Class 5 English (Santoor) — Unit 7: Gilli Danda";
+                    badgeText = "Class 5 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class5-english-unit8-panchayat-decision' || type === 'unit8-english-class5' || type === 'panchayat-decision') {
+                    fileUrl = "{{ asset('animations/class5-english-unit8-panchayat-decision.html') }}";
+                    titleText = "NCERT Class 5 English (Santoor) — Unit 8: The Decision of the Panchayat";
+                    badgeText = "Class 5 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0";
+                } else if (type === 'class5-english-unit9-vocations' || type === 'unit9-english-class5' || type === 'vocations') {
+                    fileUrl = "{{ asset('animations/class5-english-unit9-vocations.html') }}";
+                    titleText = "NCERT Class 5 English (Santoor) — Unit 9: Vocations & Community Helpers";
+                    badgeText = "Class 5 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0";
+                } else if (type === 'class5-english-unit10-glass-bangles' || type === 'unit10-english-class5' || type === 'glass-bangles') {
+                    fileUrl = "{{ asset('animations/class5-english-unit10-glass-bangles.html') }}";
+                    titleText = "NCERT Class 5 English (Santoor) — Unit 10: Glass Bangles";
+                    badgeText = "Class 5 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0";
+                } else if (type === 'class6-english-unit1-fables-folktales' || type === 'unit1-english-class6' || type === 'a-bottle-of-dew') {
+                    fileUrl = "{{ asset('animations/class6-english-unit1-fables-folktales.html') }}";
+                    titleText = "NCERT Class 6 English — Unit 1: A Bottle of Dew, The Raven and the Fox & Rama to the Rescue";
+                    badgeText = "Class 6 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0";
+                } else if (type === 'class6-english-unit2-friendship-bond' || type === 'unit2-english-class6' || type === 'unlikely-best-friends') {
+                    fileUrl = "{{ asset('animations/class6-english-unit2-friendship-bond.html') }}";
+                    titleText = "NCERT Class 6 English — Unit 2: The Unlikely Best Friends, A Friend's Prayer, The Chair & Save Water";
+                    badgeText = "Class 6 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30 shrink-0";
+                } else if (type === 'class6-english-unit3-nurturing-nature' || type === 'unit3-english-class6' || type === 'neem-baba') {
+                    fileUrl = "{{ asset('animations/class6-english-unit3-nurturing-nature.html') }}";
+                    titleText = "NCERT Class 6 English — Unit 3: Neem Baba, What a Bird Thought & Spices That Heal Us";
+                    badgeText = "Class 6 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0";
+                } else if (type === 'class6-english-unit4-sports-wellness' || type === 'unit4-english-class6' || type === 'change-of-heart' || type === 'yoga-a-way-of-life') {
+                    fileUrl = "{{ asset('animations/class6-english-unit4-sports-wellness.html') }}";
+                    titleText = "NCERT Class 6 English — Unit 4: Change of Heart, The Winner, Yoga–A Way of Life & Riddles";
+                    badgeText = "Class 6 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 shrink-0";
+                } else if (type === 'class6-english-unit5-culture-tradition' || type === 'unit5-english-class6' || type === 'kalakritiyon-ka-bharat' || type === 'ila-sachani') {
+                    fileUrl = "{{ asset('animations/class6-english-unit5-culture-tradition.html') }}";
+                    titleText = "NCERT Class 6 English — Unit 5: Kalakritiyon ka Bharat, The Kites, Ila Sachani & National War Memorial";
+                    badgeText = "Class 6 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30 shrink-0";
+                } else if (type === 'class7-english-unit1-learning-together' || type === 'unit1-english-class7' || type === 'the-day-the-river-spoke') {
+                    fileUrl = "{{ asset('animations/class7-english-unit1-learning-together.html') }}";
+                    titleText = "NCERT Class 7 English — Unit 1: The Day the River Spoke, Try Again & Three Days to See";
+                    badgeText = "Class 7 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 shrink-0";
+                } else if (type === 'class7-english-unit2-wit-kindness' || type === 'unit2-english-class7' || type === 'dr-dolittle') {
+                    fileUrl = "{{ asset('animations/class7-english-unit2-wit-kindness.html') }}";
+                    titleText = "NCERT Class 7 English — Unit 2: Animals, Birds, and Dr. Dolittle, A Funny Man & Say the Right Thing";
+                    badgeText = "Class 7 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0";
+                } else if (type === 'class7-english-unit3-dreams-discoveries' || type === 'unit3-english-class7' || type === 'my-brothers-great-invention') {
+                    fileUrl = "{{ asset('animations/class7-english-unit3-dreams-discoveries.html') }}";
+                    titleText = "NCERT Class 7 English — Unit 3: My Brother's Great Invention, Paper Boats & North, South, East, West";
+                    badgeText = "Class 7 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30 shrink-0";
+                } else if (type === 'class7-english-unit4-adventure-tracks' || type === 'unit4-english-class7' || type === 'the-tunnel') {
+                    fileUrl = "{{ asset('animations/class7-english-unit4-adventure-tracks.html') }}";
+                    titleText = "NCERT Class 7 English — Unit 4: The Tunnel, Travel & Conquering the Summit";
+                    badgeText = "Class 7 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30 shrink-0";
+                } else if (type === 'class7-english-unit5-bravehearts-freedom' || type === 'unit5-english-class7' || type === 'brave-soldiers' || type === 'rani-abbakka') {
+                    fileUrl = "{{ asset('animations/class7-english-unit5-bravehearts-freedom.html') }}";
+                    titleText = "NCERT Class 7 English — Unit 5: A Homage to Our Brave Soldiers, My Dear Soldiers & Rani Abbakka";
+                    badgeText = "Class 7 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class8-english-unit1-wit-wisdom' || type === 'unit1-english-class8' || type === 'the-wit-that-won-hearts') {
+                    fileUrl = "{{ asset('animations/class8-english-unit1-wit-wisdom.html') }}";
+                    titleText = "NCERT Class 8 English — Unit 1: Wit That Won Hearts, A Concrete Example & Wisdom Paves the Way";
+                    badgeText = "Class 8 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class8-english-unit2-valour-values' || type === 'unit2-english-class8' || type === 'tale-of-valour') {
+                    fileUrl = "{{ asset('animations/class8-english-unit2-valour-values.html') }}";
+                    titleText = "NCERT Class 8 English — Unit 2: Tale of Valour, Somebody's Mother & Verghese Kurien";
+                    badgeText = "Class 8 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0";
+                } else if (type === 'class8-english-unit3-mystery-wonders' || type === 'unit3-english-class8' || type === 'case-of-the-fifth-word') {
+                    fileUrl = "{{ asset('animations/class8-english-unit3-mystery-wonders.html') }}";
+                    titleText = "NCERT Class 8 English — Unit 3: Fifth Word, Magic Brush of Dreams & Spectacular Wonders";
+                    badgeText = "Class 8 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0";
+                } else if (type === 'class8-english-unit4-nature-harvest' || type === 'unit4-english-class8' || type === 'the-cherry-tree') {
+                    fileUrl = "{{ asset('animations/class8-english-unit4-nature-harvest.html') }}";
+                    titleText = "NCERT Class 8 English — Unit 4: The Cherry Tree, Harvest Hymn & Waiting for the Rain";
+                    badgeText = "Class 8 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0";
+                } else if (type === 'class8-english-unit5-science-curiosity' || type === 'unit5-english-class8' || type === 'feathered-friend') {
+                    fileUrl = "{{ asset('animations/class8-english-unit5-science-curiosity.html') }}";
+                    titleText = "NCERT Class 8 English — Unit 5: Feathered Friend, Magnifying Glass & Bibha Chowdhuri";
+                    badgeText = "Class 8 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 shrink-0";
+                } else if (type === 'class8-math-square-and-cube' || type === 'chapter1-math-class8' || type === 'a-square-and-a-cube' || type === 'square-and-cube') {
                     fileUrl = "{{ asset('animations/class8-math-square-and-cube.html') }}";
                     titleText = "NCERT Class 8 Mathematics — Chapter 1: A Square and A Cube Lab (20 Slides + 40 Quizzes)";
                     badgeText = "Class 8 • NCERT Mathematics";
@@ -1800,6 +2036,40 @@
                 }
             }
         });
+
+        // Dark / Light Theme Toggle
+        function syncThemeToggleUI() {
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            const sun = document.getElementById('themeIconSun');
+            const moon = document.getElementById('themeIconMoon');
+            const label = document.getElementById('themeToggleLabel');
+            const meta = document.querySelector('meta[name="theme-color"]');
+
+            if (sun) sun.classList.toggle('hidden', isLight);
+            if (moon) moon.classList.toggle('hidden', !isLight);
+            if (label) label.textContent = isLight ? 'Dark' : 'Light';
+            if (meta) meta.setAttribute('content', isLight ? '#f8fafc' : '#4f46e5');
+        }
+
+        function toggleAppTheme() {
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            const nextTheme = isLight ? 'dark' : 'light';
+
+            if (nextTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+
+            try {
+                localStorage.setItem('study_app_theme', nextTheme);
+            } catch (e) {}
+
+            syncThemeToggleUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', syncThemeToggleUI);
+        syncThemeToggleUI();
     </script>
 </body>
 </html>

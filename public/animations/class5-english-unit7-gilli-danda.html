@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 5 English - Unit 7: Gilli Danda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @keyframes gilliFlip {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            50% { transform: translate(26px, -36px) rotate(160deg); }
+        }
+        @keyframes dandaSwing {
+            0%, 100% { transform: rotate(-12deg); }
+            50% { transform: rotate(10deg); }
+        }
+        .anim-gilli { animation: gilliFlip 2.2s ease-in-out infinite; transform-origin: center; }
+        .anim-danda { animation: dandaSwing 2.2s ease-in-out infinite; transform-origin: left bottom; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Top Fixed Header -->
+    <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-30 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-2xl sm:text-3xl">🏏</span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NCERT Class 5 (Santoor)</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">English • Unit 7</span>
+                        <span class="text-xs text-slate-400 font-medium">Traditional Play</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Unit 7: Gilli Danda</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+                    <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-amber-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+                        <option value="">Detecting Male Voice...</option>
+                    </select>
+                </div>
+                <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+                    <span id="audioPlayIcon">🔊</span>
+                    <span id="audioButtonText">Teacher Sound Lecture</span>
+                </button>
+                <span class="text-xs font-bold text-amber-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+                    Slide <span id="slideCounter">1 / 14</span>
+                </span>
+            </div>
+        </div>
+        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-500 h-1 w-[7%] transition-all duration-300"></div>
+        </div>
+    </header>
+
+    <!-- Main Slides Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+        <!-- SLIDE 1: Poem & Recitation — Gilli Danda -->
+        <section id="slide-1" class="slide-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Poem &amp; Recitation: Gilli Danda</h2>
+                        <p class="text-xs text-slate-400">Joy of Traditional Outdoor Play • Reciting &amp; Vocabulary</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+                        <h3 class="text-sm font-bold text-amber-300 uppercase tracking-wider mb-1">1. A Classic Indian Street &amp; Field Game</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">With a long wooden stick (<strong>danda</strong>) and a short, tapered peg (<strong>gilli</strong>), friends gather in open fields to flick the gilli into the air and strike it as far as possible!</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-emerald-300 mb-1">2. Laughter, Energy &amp; Friendship</h3>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">Playing <em>Gilli Danda</em> under open skies builds sharp eyes, quick reflexes, and lifelong teamwork! Key words: <em>tapered, strike, flick, aim, glee</em>.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#020617"/>
+                        <line x1="30" y1="162" x2="330" y2="162" stroke="#16a34a" stroke-width="4"/>
+                        <line x1="95" y1="154" x2="175" y2="108" stroke="#d97706" stroke-width="9" stroke-linecap="round" class="anim-danda"/>
+                        <g class="anim-gilli" transform="translate(195, 118)">
+                            <polygon points="-18,0 -10,-6 10,-6 18,0 10,6 -10,6" fill="#fde047"/>
+                        </g>
+                        <text x="64" y="196" fill="#fcd34d" font-size="12" font-weight="bold">Flick &amp; Strike! Traditional Outdoor Fun</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Let Us Think — Outdoor Games & Teamwork -->
+        <section id="slide-2" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Let Us Think: Outdoor Games &amp; Teamwork</h2>
+                        <p class="text-xs text-slate-400">Benefits of Outdoor Play • Fair Rules &amp; Safety</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">Why Outdoor Play Beats Screens</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Running in fresh air strengthens muscles, sharpens focus, teaches us to share turns, and helps us accept both victory and defeat with a smile.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Playing Safely</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Always play Gilli Danda in an open ground—never near glass windows, parked cars, or crowded lanes—and stand back safely while a friend swings!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Gilli Danda Check (EXERCISE) -->
+        <section id="slide-3" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Gilli Danda Check</h2>
+                        <p class="text-xs text-slate-400">Comprehension Q&amp;A &amp; Outdoor Play</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="poemQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 4: Prefixes (un-, re-) & Noun Types -->
+        <section id="slide-4" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Prefixes (un-, re-) &amp; Noun Types</h2>
+                        <p class="text-xs text-slate-400">un- (not) vs. re- (again) • Concrete vs. Abstract Nouns</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Prefixes: un- &amp; re-</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>un-</strong> (not / opposite): <em>unfair, unhappy, unsafe</em>.</li>
+                        <li><strong>re-</strong> (again): <em>replay, rebuild, rewrite, reuse</em>.</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Concrete vs. Abstract Nouns</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Concrete Nouns</strong> (can touch/see): <em>stick, gilli, ball, field</em>.</li>
+                        <li><strong>Abstract Nouns</strong> (feelings/ideas): <em>joy, teamwork, honesty, courage</em>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Possessive Pronouns & Question Order -->
+        <section id="slide-5" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">5</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Possessive Pronouns &amp; Question Order</h2>
+                        <p class="text-xs text-slate-400">mine, yours, his, hers, ours, theirs • Question Reordering</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-purple-300">Possessive Pronouns (Stand Alone!)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Show ownership without a noun after them (no apostrophe!):<br><em>"This danda is <strong>mine</strong>; that gilli is <strong>yours</strong>; the trophy is <strong>ours</strong>!"</em></p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">Question Sentence Reordering</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Put <strong>Wh-word / Helping Verb</strong> first + Subject + Main Verb + <strong>?</strong>:<br><em>"Whose turn is it?"</em> / <em>"Did you hit the gilli?"</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Grammar & Pronouns Lab (EXERCISE) -->
+        <section id="slide-6" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">6</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Grammar &amp; Pronouns Lab</h2>
+                        <p class="text-xs text-slate-400">Prefixes, Concrete/Abstract, Possessives &amp; Questions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="grammarLabBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 7: Speak & Listen — Group Game & Action Commands -->
+        <section id="slide-7" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">7</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Speak &amp; Listen: Group Game &amp; Action Commands</h2>
+                        <p class="text-xs text-slate-400">Describing a Group Game • TPR Action Listening</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-cyan-300">Describing a Group Game</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Cover 5 clear points: <strong>1. Type</strong> (outdoor/team), <strong>2. Players</strong>, <strong>3. Materials</strong> (gilli, danda), <strong>4. Rules</strong>, and <strong>5. Safety</strong>!</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Total Physical Response (TPR) Listening</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Listen and act out commands immediately: <em>"Raise both hands!", "Hop twice on your left foot!", "Pretend to swing the danda!"</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Write — Dictionary, Double Letters & Odd-One-Out -->
+        <section id="slide-8" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">8</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Write: Dictionary, Double Letters &amp; Odd-One-Out</h2>
+                        <p class="text-xs text-slate-400">Alphabetical Lookup • Double-Letter Words • Contrast Words</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-rose-300">Dictionary Lookup</h3>
+                    <p class="text-xs text-slate-300">Use alphabetical order and guide words at the top of pages to find meanings and make sentences.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Double-Letter Words</h3>
+                    <p class="text-xs text-slate-300">Words with twin letters: <em>gi<strong>ll</strong>i, ba<strong>ll</strong>, wi<strong>nn</strong>er, ha<strong>pp</strong>y, su<strong>mm</strong>er, clu<strong>bb</strong>ed</em>!</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Odd-One-Out</h3>
+                    <p class="text-xs text-slate-300">Spot the word that does not belong: <em>cricket, hockey, gilli-danda, <u>television</u></em>!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Do, Fun & Spellathon — Craft, Riddle & Wheel -->
+        <section id="slide-9" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">9</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Do, Fun &amp; Spellathon: Craft, Riddle &amp; Wheel</h2>
+                        <p class="text-xs text-slate-400">Scrap Gilli Danda Craft • Fun Riddle • Letter Wheel</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-indigo-300">Scrap Gilli Danda Craft</h3>
+                    <p class="text-xs text-slate-300">Roll old newspapers tightly with tape or reuse smooth twigs to craft a safe classroom Gilli Danda set!</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Just for Fun: Riddle</h3>
+                    <p class="text-xs text-slate-300"><em>"I am small with tapered ends; hit me with a stick and watch me fly—what am I?"</em> → <strong>Gilli!</strong></p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Spellathon Letter Wheel</h3>
+                    <p class="text-xs text-slate-300">Form 3-, 4-, and 5-letter words using the wheel letters—always including the centre letter!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Word Games, Riddle & Spellathon Check (EXERCISE) -->
+        <section id="slide-10" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">10</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Word Games, Riddle &amp; Spellathon Check</h2>
+                        <p class="text-xs text-slate-400">Double-Letter Words, Odd-One-Out &amp; Spellathon</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="exploreQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 11: CBSE Mastery Quiz (EXERCISE) -->
+        <section id="slide-11" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">11</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Mastery Quiz (10 MCQs)</h2>
+                        <p class="text-xs text-slate-400">Complete Unit 7 Exam Practice</p>
+                    </div>
+                </div>
+                <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">Score: 0 / 10</span>
+            </div>
+            <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- SLIDE 12: CBSE Extract-Based RTC (EXERCISE) -->
+        <section id="slide-12" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">12</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Extract-Based RTC</h2>
+                        <p class="text-xs text-slate-400">Reference to Context from Gilli Danda</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseRtcBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 13: CBSE Assertion & Reason (EXERCISE) -->
+        <section id="slide-13" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">13</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Assertion &amp; Reason</h2>
+                        <p class="text-xs text-slate-400">Competency-Based Reasoning Questions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseArBox" class="space-y-4"></div>
+        </section>
+
+        <!-- SLIDE 14: CBSE 3M & 5M Exam Answers (EXERCISE) -->
+        <section id="slide-14" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">14</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE 3M &amp; 5M Exam Answers</h2>
+                        <p class="text-xs text-slate-400">Short, Group Game &amp; Craft Solutions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseWrittenBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sticky bottom-0 z-20">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer disabled:opacity-40">
+                ← Prev
+            </button>
+            <div id="slideDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition cursor-pointer disabled:opacity-40">
+                Next →
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 14;
+        let currentSlide = 1;
+        const exerciseSlides = new Set([3, 6, 10, 11, 12, 13, 14]);
+
+        const synth = window.speechSynthesis;
+        let allVoices = [];
+        let selectedVoice = null;
+        let isAudioPlaying = false;
+        let lectureAutoMode = false;
+        let currentUtterance = null;
+        let speechKeepAliveTimer = null;
+        let slideSpeechTimer = null;
+
+        const slideLectures = {
+            1: "Welcome students, to NCERT Class 5 English Santoor, Unit 7, Gilli Danda! With a long wooden danda and a short tapered gilli, children gather in open grounds to flick and strike the gilli high into the sky—enjoying fresh air, laughter, and teamwork!",
+            2: "Let us think about why outdoor games are so valuable! Playing outside keeps us fit, teaches teamwork and fair turns, and brings joy—as long as we play safely in open fields away from glass windows and traffic.",
+            4: "Now let us learn Prefixes and Noun Types. The prefix un- means not, as in unfair or unsafe, while re- means again, as in replay or reuse. Also distinguish Concrete Nouns you can touch, like stick and ball, from Abstract Nouns you feel, like joy and honesty!",
+            5: "Let us master Possessive Pronouns and Question Reordering! Words like mine, yours, his, hers, ours, and theirs stand alone without a noun or apostrophe. And in questions, place the question word or helping verb first, followed by the subject and main verb!",
+            7: "Let us speak and listen together! Describe any group game clearly using five points: type, players, materials, rules, and safety. And enjoy Total Physical Response listening by acting out quick movement commands!",
+            8: "Now let us sharpen our writing and word skills: look up words alphabetically in a dictionary, spot double-letter words like gilli and winner, and find the odd-one-out in word groups!",
+            9: "Finally, let us craft a safe newspaper Gilli Danda set from scrap materials, solve our Gilli riddle, and play Spellathon by building words from a letter wheel!"
+        };
+
+        const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+        const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+        function isIndianMaleVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (femaleBlockList.some(f => name.includes(f))) return false;
+            return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+        }
+
+        function initSpeechEngine() {
+            if (!synth) return;
+            function populateVoices() {
+                allVoices = synth.getVoices() || [];
+                const voiceSelect = document.getElementById('voiceSelect');
+                if (!voiceSelect) return;
+                voiceSelect.innerHTML = '';
+
+                const indianMales = [];
+                const otherMales = [];
+                const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+                allVoices.forEach((v, idx) => {
+                    const name = (v.name || '').toLowerCase();
+                    if (femaleBlockList.some(f => name.includes(f))) return;
+                    if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+                    else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+                });
+
+                const list = indianMales.length > 0 ? indianMales : otherMales;
+                if (list.length === 0) {
+                    allVoices.forEach((v, idx) => {
+                        if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+                            list.push({ v, idx, indian: false });
+                        }
+                    });
+                }
+
+                list.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.idx;
+                    opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+                    voiceSelect.appendChild(opt);
+                });
+
+                if (list.length > 0) {
+                    selectedVoice = list[0].v;
+                    voiceSelect.value = list[0].idx;
+                } else {
+                    selectedVoice = null;
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '👨‍🏫 Male Teacher (Default)';
+                    voiceSelect.appendChild(opt);
+                }
+            }
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+        }
+
+        function onVoiceChange() {
+            const sel = document.getElementById('voiceSelect');
+            const idx = parseInt(sel?.value);
+            if (!isNaN(idx) && allVoices[idx]) {
+                selectedVoice = allVoices[idx];
+                if (isAudioPlaying) speakLecture();
+            }
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying || lectureAutoMode) {
+                lectureAutoMode = false;
+                stopSpeaking();
+            } else {
+                lectureAutoMode = true;
+                speakLecture();
+            }
+        }
+
+        function stopSpeaking() {
+            if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+            currentUtterance = null;
+            if (synth) synth.cancel();
+            if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+            isAudioPlaying = false;
+            updateAudioBtn(false);
+        }
+
+        function updateAudioBtn(playing) {
+            const btn = document.getElementById('audioLectureBtn');
+            const icon = document.getElementById('audioPlayIcon');
+            const txt = document.getElementById('audioButtonText');
+            if (!btn || !icon || !txt) return;
+            if (playing) {
+                btn.classList.add('ring-2', 'ring-amber-300', 'animate-pulse');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Stop Lecture';
+            } else {
+                btn.classList.remove('ring-2', 'ring-amber-300', 'animate-pulse');
+                icon.textContent = '🔊';
+                txt.textContent = 'Teacher Sound Lecture';
+            }
+        }
+
+        function speakLecture() {
+            if (!synth) return;
+            stopSpeaking();
+            if (exerciseSlides.has(currentSlide)) {
+                if (!lectureAutoMode) {
+                    alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all poem, grammar, and skills lecture slides.');
+                }
+                return;
+            }
+            const text = slideLectures[currentSlide];
+            if (!text) return;
+
+            const utt = new SpeechSynthesisUtterance(text);
+            currentUtterance = utt;
+            if (selectedVoice) {
+                utt.voice = selectedVoice;
+                utt.lang = selectedVoice.lang || 'en-IN';
+                utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+            } else {
+                utt.lang = 'en-IN';
+                utt.pitch = 0.72;
+            }
+            utt.rate = 0.90;
+
+            isAudioPlaying = true;
+            updateAudioBtn(true);
+
+            utt.onstart = () => {
+                if (currentUtterance !== utt) return;
+                isAudioPlaying = true;
+                updateAudioBtn(true);
+                speechKeepAliveTimer = setInterval(() => {
+                    if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+                }, 8000);
+            };
+            utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+            utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+            synth.speak(utt);
+        }
+
+        function showSlide(n) {
+            stopSpeaking();
+            currentSlide = Math.max(1, Math.min(totalSlides, n));
+            document.querySelectorAll('.slide-panel').forEach(el => el.classList.add('hidden'));
+            const active = document.getElementById('slide-' + currentSlide);
+            if (active) active.classList.remove('hidden');
+
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${Math.round((currentSlide / totalSlides) * 100)}%`;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 1;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides;
+
+            const audioBtn = document.getElementById('audioLectureBtn');
+            if (audioBtn) audioBtn.classList.toggle('opacity-50', exerciseSlides.has(currentSlide));
+            renderDots();
+
+            if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+                slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+            }
+        }
+
+        function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+        function renderDots() {
+            const box = document.getElementById('slideDots');
+            if (!box) return;
+            box.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.onclick = () => showSlide(i);
+                btn.className = i === currentSlide
+                    ? 'w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-black text-xs cursor-pointer'
+                    : 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer';
+                box.appendChild(btn);
+            }
+        }
+
+        function makeCards(id, list, btnCls, pfx) {
+            document.getElementById(id).innerHTML = list.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('${pfx}-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg ${btnCls} text-white text-[11px] font-bold shrink-0 cursor-pointer">Answer</button>
+                    </div>
+                    <p id="${pfx}-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800">${item.a}</p>
+                </div>
+            `).join('');
+        }
+
+        const quizQuestions = [
+            { q: 'What are the two main wooden items used in Gilli Danda?', opts: ['Bat and ball', 'Danda (long stick) and Gilli (tapered peg)', 'Net and shuttle', 'Board and striker'], ans: 1 },
+            { q: 'Which prefix means "again"?', opts: ['un-', 're-', 'dis-', 'in-'], ans: 1 },
+            { q: 'Which of these is an Abstract Noun?', opts: ['Stick', 'Field', 'Teamwork', 'Peg'], ans: 2 },
+            { q: 'Which of these is a Concrete Noun?', opts: ['Joy', 'Courage', 'Danda', 'Honesty'], ans: 2 },
+            { q: 'Possessive Pronoun: "This wooden stick belongs to me. It is ___."', opts: ['my', 'mine', 'me', 'I'], ans: 1 },
+            { q: 'Reorder into a Question: "gilli / did / hit / you / the"', opts: ['You did hit the gilli?', 'Did you hit the gilli?', 'Hit you did the gilli?', 'None'], ans: 1 },
+            { q: 'Which word contains double letters?', opts: ['Play', 'Winner', 'Stick', 'Game'], ans: 1 },
+            { q: 'Find the Odd-One-Out: kho-kho, kabaddi, gilli-danda, microwave', opts: ['kho-kho', 'kabaddi', 'gilli-danda', 'microwave'], ans: 3 },
+            { q: 'What materials can be used to make a safe classroom Gilli Danda set?', opts: ['Glass rods', 'Rolled scrap newspaper & tape', 'Iron bars', 'Sharp stones'], ans: 1 },
+            { q: 'Where is the safest place to play Gilli Danda?', opts: ['Near glass windows', 'In an open playground/field', 'On a busy road', 'Inside a kitchen'], ans: 1 }
+        ];
+
+        let quizAnswered = new Set();
+        let quizScore = 0;
+
+        function renderAll() {
+            makeCards('poemQaBox', [
+                { q: 'How is Gilli Danda played?', a: 'You flick the tapered gilli up with the danda and strike it mid-air as far as possible.' },
+                { q: 'Name two benefits of playing outdoor games.', a: 'Builds physical fitness, sharpens focus, and teaches teamwork.' },
+                { q: 'State one safety rule for Gilli Danda.', a: 'Play in an open field away from windows, and stand back while a friend swings.' },
+                { q: 'Name two other traditional Indian outdoor games.', a: 'Kho-Kho, Kabaddi, Lagori (Seven Stones).' }
+            ], 'bg-sky-600', 'pq');
+
+            makeCards('grammarLabBox', [
+                { q: 'Add Prefixes (un- / re-): "___safe" & "___play"', a: 'unsafe; replay' },
+                { q: 'Concrete or Abstract? "stick" vs. "teamwork"', a: 'stick → Concrete Noun; teamwork → Abstract Noun.' },
+                { q: 'Possessive Pronoun: "That field belongs to us. It is ___."', a: 'ours' },
+                { q: 'Reorder Question: "turn / is / whose / it"', a: 'Whose turn is it?' }
+            ], 'bg-purple-600', 'gl');
+
+            makeCards('exploreQaBox', [
+                { q: 'Give 3 Double-Letter words related to play.', a: 'gilli, ball, winner, happy, summer.' },
+                { q: 'Odd-One-Out: bat, racket, danda, pillow', a: 'pillow (not sports equipment).' },
+                { q: 'Spellathon (letters: P, L, A, Y, S — centre A): Name 3 words.', a: 'play, plays, pals, slap, laps.' },
+                { q: 'Riddle Answer: "Small with tapered ends, flies when struck with a stick!"', a: 'Gilli!' }
+            ], 'bg-indigo-600', 'eq');
+
+            document.getElementById('quizGrid').innerHTML = quizQuestions.map((item, qi) => `
+                <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.opts.map((opt, oi) => `
+                            <button type="button" onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-amber-500 text-[11px] text-slate-200 cursor-pointer">${String.fromCharCode(65 + oi)}. ${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const rtc = [
+                { t: 'RTC 1 — Outdoor Glee', q: '"With a flick and a strike, the gilli soars high, / While cheers of our friends reach up to the sky!"', a: 'Mood: Joyful excitement. Meaning: Playing together outdoors fills children with energy and happiness.' },
+                { t: 'RTC 2 — Fair Play', q: '"Win or lose, we play with pride, / Teamwork and fairness on our side!"', a: 'Abstract Nouns: pride, teamwork, fairness. Value: Sportsmanship.' }
+            ];
+            document.getElementById('cbseRtcBox').innerHTML = rtc.map(r => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-xs font-bold text-amber-300 uppercase">${r.t}</h3>
+                    <blockquote class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">${r.q}</blockquote>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-2.5 py-1 rounded bg-indigo-600 text-xs font-bold cursor-pointer">Show Answer</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">${r.a}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('cbseArBox').innerHTML = `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> "Teamwork" is an Abstract Noun, whereas "danda" is a Concrete Noun. <br><strong>Reason (R):</strong> We can see and touch a wooden danda, while teamwork is a quality we understand and feel.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> Possessive pronouns like "yours" and "ours" never take an apostrophe. <br><strong>Reason (R):</strong> Apostrophes in pronouns indicate contractions (like "it's" for "it is"), not ownership.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+            `;
+
+            const written = [
+                { q: 'Distinguish between Concrete and Abstract Nouns with 2 examples each. (3M)', a: 'Concrete Nouns name physical things we can touch/see (gilli, stick). Abstract Nouns name feelings or qualities (joy, teamwork).' },
+                { q: 'Frame 3 sentences using Possessive Pronouns (mine, hers, theirs). (3M)', a: '1. That wooden danda is mine. 2. The winning score is hers. 3. The open playground is theirs to share.' },
+                { q: 'Describe a Group Game (Gilli Danda or Kho-Kho) in 5 points. (5M)', a: '1. Type: Traditional outdoor group game. 2. Players: 2 or more friends/teams. 3. Materials: A danda (stick) and gilli (peg). 4. Rules: Flick and strike the gilli; fielders try to catch it. 5. Safety: Play in open grounds away from windows.' },
+                { q: 'Explain how to make a safe Gilli Danda set from scrap materials. (5M)', a: '1. Collect old newspapers and masking tape. 2. Roll sheets tightly into a sturdy 45 cm danda and tape firmly. 3. Roll a smaller 10 cm tube, pinch/taper both ends for the gilli, and wrap with colourful paper tape!' }
+            ];
+            document.getElementById('cbseWrittenBox').innerHTML = written.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cw-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cw-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            if (quizAnswered.has(qi)) return;
+            quizAnswered.add(qi);
+            const correct = quizQuestions[qi].ans;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qi}-o-${i}`);
+                if (!b) continue;
+                b.disabled = true;
+                if (i === correct) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500 text-[11px] text-emerald-200 font-bold';
+                else if (i === oi) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-rose-600/30 border border-rose-500 text-[11px] text-rose-200 font-bold';
+            }
+            if (oi === correct) quizScore++;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechEngine();
+            renderAll();
+            showSlide(1);
+        });
+    </script>
+</body>
+</html>

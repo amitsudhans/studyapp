@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 10 English - Chapter 6: Mijbil the Otter &amp; Fog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @keyframes otterSplash {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        @keyframes fogGlide {
+            0%, 100% { transform: translateX(-16px); opacity: 0.55; }
+            50% { transform: translateX(22px); opacity: 0.9; }
+        }
+        .anim-otter { animation: otterSplash 2.6s ease-in-out infinite; }
+        .anim-fog { animation: fogGlide 4.2s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- Top Fixed Header -->
+    <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-30 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-2xl sm:text-3xl">🦦</span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NCERT Class 10</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">English • First Flight</span>
+                        <span class="text-xs text-slate-400 font-medium">Chapter 6</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Mijbil the Otter &amp; Fog</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+                    <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-cyan-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+                        <option value="">Detecting Male Voice...</option>
+                    </select>
+                </div>
+                <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+                    <span id="audioPlayIcon">🔊</span>
+                    <span id="audioButtonText">Teacher Sound Lecture</span>
+                </button>
+                <span class="text-xs font-bold text-cyan-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+                    Slide <span id="slideCounter">1 / 15</span>
+                </span>
+            </div>
+        </div>
+        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-cyan-400 via-teal-400 to-indigo-500 h-1 w-[7%] transition-all duration-300"></div>
+        </div>
+    </header>
+
+    <!-- Main Slides Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+        <!-- SLIDE 1: Before You Read & Section I -->
+        <section id="slide-1" class="slide-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Before You Read &amp; Camusfearna Plan</h2>
+                        <p class="text-xs text-slate-400">By Gavin Maxwell • Pet Care, Wildlife &amp; Climate • Section I</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-cyan-950/30 border border-cyan-500/30 space-y-2">
+                    <h3 class="text-sm font-bold text-cyan-300 uppercase tracking-wider">Before You Read (Activities 1–3)</h3>
+                    <ul class="text-xs sm:text-sm text-slate-200 space-y-1.5 leading-relaxed">
+                        <li><strong>Pet Care &amp; Wildlife Needs:</strong> Keeping a wild animal like an otter demands patience, water access, and deep responsibility.</li>
+                        <li><strong>Climate Comparison:</strong> Southern Iraq's warm Tigris marshes contrast sharply with cold, misty Camusfearna in the Scottish Highlands.</li>
+                    </ul>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300 uppercase tracking-wider">Section I: Why an Otter?</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">After losing his pet dog Jonnie, Maxwell felt too sad to keep another dog. Visiting Southern Iraq in 1956, he saw Camusfearna—surrounded by water—as ideal for an otter. While waiting five days in Basra for his mail from Europe, two Arabs arrived with an otter in a sack!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Section II — Mijbil Meets Water -->
+        <section id="slide-2" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Section II: Mijbil Meets Water</h2>
+                        <p class="text-xs text-slate-400">Maxwell's Otter • Bathtub Joy • Tap &amp; Marble Games</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-teal-300 mb-1">1. A Chocolate-Brown Dragon</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Emerging from mud-caked fur, Mijbil looked like a tiny medieval dragon—a rare species later named <strong>Lutrogale perspicillata maxwelli</strong> (Maxwell's otter).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-cyan-300 mb-1">2. Wild Joy in the Bathtub</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">After 24 hours of aloofness, Mijbil discovered the bathtub! He plunged, rolled, and splashed joyfully—believing water must always be kept moving, never static.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">3. Clever Taps &amp; Marble Juggling</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Within two days he turned on chromium taps himself! His favourite game was lying on his back and juggling marbles on his belly without dropping one.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#0f172a"/>
+                        <rect x="0" y="135" width="360" height="85" fill="#0891b2" opacity="0.45"/>
+                        <g class="anim-otter" transform="translate(175, 125)">
+                            <ellipse cx="0" cy="0" rx="42" ry="16" fill="#78350f"/>
+                            <circle cx="-36" cy="-6" r="14" fill="#92400e"/>
+                            <circle cx="-41" cy="-9" r="2.5" fill="#f8fafc"/>
+                            <polygon points="36,0 64,-8 64,6" fill="#78350f"/>
+                            <!-- Marbles -->
+                            <circle cx="-4" cy="-22" r="5" fill="#38bdf8"/>
+                            <circle cx="12" cy="-25" r="5" fill="#fbbf24"/>
+                        </g>
+                        <text x="95" y="45" fill="#67e8f9" font-size="12" font-weight="bold">Splashing &amp; Juggling Marbles</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Section III — Flight to London -->
+        <section id="slide-3" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Section III: Flight to London</h2>
+                        <p class="text-xs text-slate-400">18-Inch Box • Plane Chaos • Kind Air Hostess</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-amber-300 text-sm">1. The 18-Inch Box</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">British airlines banned animals, so Maxwell flew via Paris in an 18-inch-square box. Before departure, Mijbil tore the zinc lining and injured himself—forcing a rushed taxi dash to the plane.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-emerald-300 text-sm">2. "Queen of Her Kind"</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Maxwell confided in the air hostess, who warmly suggested keeping Mijbil on his knee—earning Maxwell's praise as <em>"the very queen of her kind."</em></p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-rose-300 text-sm">3. Mid-Air Chaos!</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Mijbil shot out of the box, vanished down the aisle amid shrieks of <em>"A rat! A rat!"</em>, and finally bounded back onto Maxwell's knee, nuzzling his face and neck.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Section IV — London Walks & Wild Guesses -->
+        <section id="slide-4" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Section IV: London Walks &amp; Wild Guesses</h2>
+                        <p class="text-xs text-slate-400">Ping-Pong Game • Compulsive Habits • Funny Londoners</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-sky-300 text-sm">1. Suitcase &amp; Ping-Pong</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Using Maxwell's damaged, sloped suitcase, Mijbil invented a solo game: placing a ping-pong ball at the high end and dashing to catch it at the bottom!</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-amber-300 text-sm">2. Compulsive Walk Habits</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Just like children stepping on every paving line, Mijbil tugged Maxwell to gallop along the full 30-yard low wall of a primary school on every walk.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-rose-300 text-sm">3. "What Is That?!"</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Londoners rarely knew otters—guessing a <em>baby seal, squirrel, walrus, hippo, beaver, bear cub, leopard</em>, and even a labourer's shocked <em>"Here, Mister—what is that supposed to be?"</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Oral Checks & Text Q&A (Q1-5) (EXERCISE) -->
+        <section id="slide-5" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">5</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Oral Checks &amp; Text Q&amp;A (Q1–5)</h2>
+                        <p class="text-xs text-slate-400">Oral Comprehension Checks • Thinking about the Text</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="textQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- SLIDE 6: Language Guide, Speaking & Teacher Notes (LECTURE) -->
+        <section id="slide-6" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">6</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Language Guide, Charades &amp; Teacher Notes</h2>
+                        <p class="text-xs text-slate-400">Would/Used to • Noun Modifiers • Partitives • In This Lesson</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">I. Repeated Past Actions (would / used to)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Both <strong>would</strong> and <strong>used to</strong> describe past habits (<em>"Mijbil would follow me"</em>). However, only <strong>used to</strong> works for past states (<em>"There used to be a school"</em>).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">II. Noun Modifiers &amp; III. Partitives</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed"><strong>Noun Modifiers</strong> place nouns/adjectives before a noun (<em>a British airline, a ping-pong ball</em>). <strong>Partitives</strong> count uncountable nouns (<em>a piece of fish, a drop of water</em>).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Speaking (Dumb Charades) &amp; Writing</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Act out animal behaviours silently in Dumb Charades, and write a vivid descriptive paragraph about a loved person or pet.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-teal-950/30 border border-teal-500/30 space-y-2">
+                    <h3 class="text-sm font-bold text-teal-300">In This Lesson (Teacher Notes)</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>What We Have Done:</strong> Studied wildlife care, past habit structures, and Sandburg's free verse. <strong>What You Can Do:</strong> Discuss responsible pet ownership and wildlife conservation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Language Lab (EXERCISE) -->
+        <section id="slide-7" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">7</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Language Lab: Past Habits, Modifiers &amp; Partitives</h2>
+                        <p class="text-xs text-slate-400">Interactive Grammar Exercises 1–2</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+                    <h3 class="text-sm font-bold text-amber-300">I. Would vs Used to</h3>
+                    <div id="wouldBox" class="space-y-2"></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+                    <h3 class="text-sm font-bold text-sky-300">II. Noun Modifiers</h3>
+                    <div id="modifierBox" class="space-y-2"></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+                    <h3 class="text-sm font-bold text-emerald-300">III. Partitives (Uncountables)</h3>
+                    <div id="partitiveBox" class="space-y-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Poem — Fog (LECTURE) -->
+        <section id="slide-8" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-slate-500/20 text-slate-200 border border-slate-500/30 flex items-center justify-center font-bold text-xs">8</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Poem: Fog — Silent Cat Arrival</h2>
+                        <p class="text-xs text-slate-400">By Carl Sandburg • Full Poem Text</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-700/40 text-slate-200 border border-slate-600 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-6 p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                    <h3 class="text-sm font-bold text-cyan-300 uppercase tracking-wider">Poem Text</h3>
+                    <blockquote class="text-base sm:text-lg text-slate-100 leading-relaxed italic font-medium">
+                        "The fog comes<br>
+                        on little cat feet.<br><br>
+                        It sits looking<br>
+                        over harbour and city<br>
+                        on silent haunches<br>
+                        and then moves on."
+                    </blockquote>
+                </div>
+
+                <div class="lg:col-span-6 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#0f172a"/>
+                        <!-- City Skyline -->
+                        <rect x="40" y="120" width="35" height="65" fill="#1e293b"/>
+                        <rect x="85" y="95" width="42" height="90" fill="#334155"/>
+                        <rect x="138" y="110" width="38" height="75" fill="#1e293b"/>
+                        <rect x="0" y="185" width="360" height="35" fill="#0369a1" opacity="0.5"/>
+                        <!-- Cat-shaped Fog -->
+                        <g class="anim-fog" transform="translate(185, 92)">
+                            <ellipse cx="0" cy="18" rx="68" ry="26" fill="#cbd5e1" opacity="0.45"/>
+                            <circle cx="-42" cy="-4" r="18" fill="#e2e8f0" opacity="0.55"/>
+                            <polygon points="-54,-16 -46,-32 -36,-18" fill="#e2e8f0" opacity="0.6"/>
+                            <polygon points="-34,-18 -26,-32 -20,-14" fill="#e2e8f0" opacity="0.6"/>
+                        </g>
+                        <text x="105" y="42" fill="#cbd5e1" font-size="12" font-weight="bold">"On little cat feet"</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Fog — Glossary & Poetic Craft (LECTURE) -->
+        <section id="slide-9" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-slate-500/20 text-slate-200 border border-slate-500/30 flex items-center justify-center font-bold text-xs">9</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Fog: Glossary &amp; Poetic Craft</h2>
+                        <p class="text-xs text-slate-400">Extended Metaphor • Personification • Free Verse</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-700/40 text-slate-200 border border-slate-600 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                    <h3 class="text-sm font-bold text-cyan-300 uppercase tracking-wider">Glossary</h3>
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-white">Haunches:</strong> Sitting with knees bent (like a crouching cat)</div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-white">Harbour:</strong> Sheltered coastal port for ships</div>
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 space-y-3">
+                    <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider">Poetic Devices</h3>
+                    <ul class="text-xs sm:text-sm text-slate-200 space-y-2 leading-relaxed">
+                        <li><strong>Extended Metaphor:</strong> Fog is compared to a cat throughout—silent arrival, crouching watchfulness, and quiet departure.</li>
+                        <li><strong>Personification:</strong> Fog "sits looking" over the city and "moves on".</li>
+                        <li><strong>Free Verse:</strong> No rhyme scheme, reflecting nature's quiet, unforced flow.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Fog — Poem Check & Metaphor Table (EXERCISE) -->
+        <section id="slide-10" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-slate-500/20 text-slate-200 border border-slate-500/30 flex items-center justify-center font-bold text-xs">10</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Fog: Poem Check &amp; Metaphor Table (Q1–3)</h2>
+                        <p class="text-xs text-slate-400">Thinking about the Poem • Metaphor Table • Free Verse</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="fogQaBox" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                <h3 class="text-sm font-bold text-cyan-300 mb-2">Metaphor Table: Fog vs Cat</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead><tr class="border-b border-slate-800 text-slate-400"><th class="py-2 pr-4">Action</th><th class="py-2 pr-4">Fog</th><th class="py-2">Cat</th></tr></thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-200">
+                            <tr><td class="py-2 pr-4 font-semibold">Arrival</td><td class="py-2 pr-4">Creeps in silently</td><td class="py-2">Walks softly on padded paws</td></tr>
+                            <tr><td class="py-2 pr-4 font-semibold">Watching</td><td class="py-2 pr-4">Settles over harbour &amp; city</td><td class="py-2">Sits quietly on haunches</td></tr>
+                            <tr><td class="py-2 pr-4 font-semibold">Departure</td><td class="py-2 pr-4">Clears away without warning</td><td class="py-2">Walks off silently</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: 10-Question CBSE Mastery Quiz (EXERCISE) -->
+        <section id="slide-11" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">11</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">10-Question CBSE Mastery Quiz</h2>
+                        <p class="text-xs text-slate-400">Mijbil the Otter &amp; Fog • Instant Score</p>
+                    </div>
+                </div>
+                <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-bold">Score: 0 / 10</span>
+            </div>
+
+            <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- SLIDE 12: CBSE Exam — Extract-Based (RTC) (EXERCISE) -->
+        <section id="slide-12" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">12</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: Extract-Based (RTC)</h2>
+                        <p class="text-xs text-slate-400">Prose &amp; Poetry Extracts</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseRtcBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 13: CBSE Exam — Assertion & Reason (EXERCISE) -->
+        <section id="slide-13" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">13</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: Assertion &amp; Reason</h2>
+                        <p class="text-xs text-slate-400">Board Competency Reasoning</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseArBox" class="space-y-4"></div>
+        </section>
+
+        <!-- SLIDE 14: CBSE Exam — 3M Short Answers (EXERCISE) -->
+        <section id="slide-14" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">14</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: 3-Mark Short Answers</h2>
+                        <p class="text-xs text-slate-400">Model Answers (40–50 words)</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseShortBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 15: CBSE Exam — 6M Long Answers (EXERCISE) -->
+        <section id="slide-15" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">15</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: 6-Mark Long Answers</h2>
+                        <p class="text-xs text-slate-400">Board Exam Value-Based &amp; Analytical Answers</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseLongBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sticky bottom-0 z-30">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-bold text-white transition cursor-pointer">← Previous</button>
+            <div id="slideDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 text-xs font-bold text-white transition cursor-pointer">Next →</button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 15;
+        let currentSlide = 1;
+        let lectureAutoMode = false;
+        let isAudioPlaying = false;
+        let synth = window.speechSynthesis || null;
+        let allVoices = [];
+        let selectedVoice = null;
+        let currentUtterance = null;
+        let slideSpeechTimer = null;
+        let speechKeepAliveTimer = null;
+
+        // Exercise slides stay silent
+        const exerciseSlides = new Set([5, 7, 10, 11, 12, 13, 14, 15]);
+
+        const slideLectures = {
+            1: "Welcome students, to NCERT Class 10 English Chapter 6, Mijbil the Otter, by Gavin Maxwell. Before you read, think about pet care, wildlife needs, and climate: keeping a wild animal requires patience, water, and care, especially when moving from warm Iraqi marshes to cold Scottish Highlands. After losing his pet dog Jonnie, Maxwell felt too heartbroken to keep another dog. Travelling to Southern Iraq in 1956, he decided an otter would love Camusfearna, his home ringed by water. In Basra, after waiting five days for his mail, two Arabs delivered a squirming otter in a sack!",
+            2: "Now let us enjoy Section 2, Mijbil Meets Water. Once mud was washed off his chocolate-brown fur, Mijbil looked like a tiny dragon, later named Maxwell's otter by zoologists. After twenty-four hours of shy aloofness, Mijbil discovered the bathtub! He plunged and splashed with wild joy, believing water must always be kept moving. Within two days, he learnt to turn on chromium taps himself! And his favourite pastime was lying on his back and juggling marbles on his belly without dropping a single one.",
+            3: "In Section 3, Maxwell faces the challenge of flying Mijbil to London. Because British airlines banned animals, he booked a flight via Paris with strict rules: Mijbil had to sit in an eighteen-inch box. Just before leaving, Mijbil shredded the zinc lining and hurt himself, leading to a frantic taxi dash. On the plane, the air hostess—whom Maxwell calls the very queen of her kind—allowed Mijbil on his knee. Suddenly, Mijbil bolted down the aisle amid cries of A rat! A rat!, before bounding happily back to Maxwell.",
+            4: "Finally, in Section 4, Mijbil settles into London life. Using Maxwell's damaged suitcase with a sloped lid, he invented a solo ping-pong ball game. On walks, like a child stepping on every pavement line, Mijbil insisted on galloping along a thirty-yard school wall. Best of all, Londoners had no idea what an otter was—guessing a baby seal, squirrel, walrus, hippo, beaver, bear cub, leopard, and even a brontosaur!",
+            6: "Let us now review the Language Guide, Speaking, and Teacher Notes for Chapter 6. First, both would and used to describe repeated past habits, such as Mijbil would follow me; however, only used to describes past states. Second, Noun Modifiers stack words before a noun, like a British airline or a ping-pong ball, while Partitives measure uncountable nouns, such as a piece of fish or a drop of water. In Speaking, students play Dumb Charades acting out animals, and in Writing, describe a loved person or pet. Our Teacher Notes highlight empathy and responsible animal care.",
+            8: "Now let us enter the Poetry Section with Carl Sandburg's famous short poem, Fog. Listen to its six quiet lines: The fog comes on little cat feet. It sits looking over harbour and city on silent haunches and then moves on. Notice how just twenty-one simple words paint a vivid picture of fog creeping silently over a busy port.",
+            9: "Let us examine the Glossary and Poetic Craft of Fog. Haunches means sitting with knees bent like a crouching cat, and harbour means a sheltered port for ships. Carl Sandburg uses an extended metaphor—comparing fog to a cat in its silent arrival, watchful sitting, and quiet departure—and writes in free verse with no rhyme scheme."
+        };
+
+        const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+        const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+        function isIndianMaleVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (femaleBlockList.some(f => name.includes(f))) return false;
+            return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+        }
+
+        function initSpeechEngine() {
+            if (!synth) return;
+            function populateVoices() {
+                allVoices = synth.getVoices() || [];
+                const voiceSelect = document.getElementById('voiceSelect');
+                if (!voiceSelect) return;
+                voiceSelect.innerHTML = '';
+
+                const indianMales = [];
+                const otherMales = [];
+                const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+                allVoices.forEach((v, idx) => {
+                    const name = (v.name || '').toLowerCase();
+                    if (femaleBlockList.some(f => name.includes(f))) return;
+                    if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+                    else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+                });
+
+                const list = indianMales.length > 0 ? indianMales : otherMales;
+                if (list.length === 0) {
+                    allVoices.forEach((v, idx) => {
+                        if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+                            list.push({ v, idx, indian: false });
+                        }
+                    });
+                }
+
+                list.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.idx;
+                    opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+                    voiceSelect.appendChild(opt);
+                });
+
+                if (list.length > 0) {
+                    selectedVoice = list[0].v;
+                    voiceSelect.value = list[0].idx;
+                } else {
+                    selectedVoice = null;
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '👨‍🏫 Male Teacher (Default)';
+                    voiceSelect.appendChild(opt);
+                }
+            }
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+        }
+
+        function onVoiceChange() {
+            const sel = document.getElementById('voiceSelect');
+            const idx = parseInt(sel?.value);
+            if (!isNaN(idx) && allVoices[idx]) {
+                selectedVoice = allVoices[idx];
+                if (isAudioPlaying) speakLecture();
+            }
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying || lectureAutoMode) {
+                lectureAutoMode = false;
+                stopSpeaking();
+            } else {
+                lectureAutoMode = true;
+                speakLecture();
+            }
+        }
+
+        function stopSpeaking() {
+            if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+            currentUtterance = null;
+            if (synth) synth.cancel();
+            if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+            isAudioPlaying = false;
+            updateAudioBtn(false);
+        }
+
+        function updateAudioBtn(playing) {
+            const btn = document.getElementById('audioLectureBtn');
+            const icon = document.getElementById('audioPlayIcon');
+            const txt = document.getElementById('audioButtonText');
+            if (!btn || !icon || !txt) return;
+            if (playing) {
+                btn.classList.add('ring-2', 'ring-cyan-300', 'animate-pulse');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Stop Lecture';
+            } else {
+                btn.classList.remove('ring-2', 'ring-cyan-300', 'animate-pulse');
+                icon.textContent = '🔊';
+                txt.textContent = 'Teacher Sound Lecture';
+            }
+        }
+
+        function speakLecture() {
+            if (!synth) return;
+            stopSpeaking();
+            if (exerciseSlides.has(currentSlide)) {
+                if (!lectureAutoMode) {
+                    alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, poem, glossary, and language guide slides.');
+                }
+                return;
+            }
+            const text = slideLectures[currentSlide];
+            if (!text) return;
+
+            const utt = new SpeechSynthesisUtterance(text);
+            currentUtterance = utt;
+            if (selectedVoice) {
+                utt.voice = selectedVoice;
+                utt.lang = selectedVoice.lang || 'en-IN';
+                utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+            } else {
+                utt.lang = 'en-IN';
+                utt.pitch = 0.72;
+            }
+            utt.rate = 0.90;
+
+            isAudioPlaying = true;
+            updateAudioBtn(true);
+
+            utt.onstart = () => {
+                if (currentUtterance !== utt) return;
+                isAudioPlaying = true;
+                updateAudioBtn(true);
+                speechKeepAliveTimer = setInterval(() => {
+                    if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+                }, 8000);
+            };
+            utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+            utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+            synth.speak(utt);
+        }
+
+        function showSlide(n) {
+            stopSpeaking();
+            currentSlide = Math.max(1, Math.min(totalSlides, n));
+            document.querySelectorAll('.slide-panel').forEach(el => el.classList.add('hidden'));
+            const active = document.getElementById('slide-' + currentSlide);
+            if (active) active.classList.remove('hidden');
+
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${Math.round((currentSlide / totalSlides) * 100)}%`;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 1;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides;
+
+            const audioBtn = document.getElementById('audioLectureBtn');
+            if (audioBtn) audioBtn.classList.toggle('opacity-50', exerciseSlides.has(currentSlide));
+            renderDots();
+
+            if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+                slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+            }
+        }
+
+        function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+        function renderDots() {
+            const box = document.getElementById('slideDots');
+            if (!box) return;
+            box.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.onclick = () => showSlide(i);
+                btn.className = i === currentSlide
+                    ? 'w-7 h-7 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs cursor-pointer'
+                    : 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer';
+                box.appendChild(btn);
+            }
+        }
+
+        function renderQa(id, list, prefix) {
+            document.getElementById(id).innerHTML = list.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('${prefix}-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold shrink-0 cursor-pointer">Answer</button>
+                    </div>
+                    <p id="${prefix}-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${item.a}</p>
+                </div>
+            `).join('');
+        }
+
+        const textQa = [
+            { q: 'Why did Gavin Maxwell decide to keep an otter instead of a dog?', a: 'After his pet dog Jonnie died, he was too sad to keep another dog, and Camusfearna was ringed by water—ideal for an otter.' },
+            { q: 'What games did Mijbil invent on his own?', a: 'Turning on water taps, juggling marbles on his belly, and rolling a ping-pong ball down a sloped suitcase lid.' },
+            { q: 'Why did Maxwell call the air hostess "the very queen of her kind"?', a: 'She was deeply kind, understood his distress, and let Mijbil sit on his knee during the flight.' },
+            { q: 'How did Londoners react to Mijbil on walks?', a: 'Most had never seen an otter and guessed wildly—baby seal, squirrel, walrus, hippo, beaver, bear cub, and even a brontosaur!' },
+            { q: 'Why does Maxwell say the otter\'s species was named after him?', a: 'Before Mijbil, this Iraqi marsh otter race was unknown to science and was named Lutrogale perspicillata maxwelli.' }
+        ];
+
+        const fogQa = [
+            { q: 'What does Carl Sandburg think the fog is like?', a: 'A quiet, watchful cat arriving softly on little cat feet.' },
+            { q: 'How does the fog come and depart?', a: 'It creeps in silently, sits watching over the harbour and city on silent haunches, and then moves on.' },
+            { q: 'Does the poem have a rhyme scheme?', a: 'No, it is written in free verse—mirroring the quiet, natural movement of fog.' }
+        ];
+
+        const quizQuestions = [
+            { q: 'Where did Maxwell live in Scotland?', opts: ['Basra', 'Camusfearna', 'London', 'Paris'], ans: 1 },
+            { q: 'What was Maxwell\'s previous pet dog named?', opts: ['Mijbil', 'Jonnie', 'Toby', 'Rex'], ans: 1 },
+            { q: 'Which scientific name was given to Mijbil\'s race?', opts: ['Maxwell\'s otter', 'London seal', 'Tigris beaver', 'Persian mink'], ans: 0 },
+            { q: 'How did Mijbil react to static water in the tub?', opts: ['He slept in it', 'He splashed to keep it moving', 'He feared it', 'He drank it all'], ans: 1 },
+            { q: 'What size box did the airline require for Mijbil?', opts: ['12 inches square', '18 inches square', '24 inches square', '36 inches square'], ans: 1 },
+            { q: 'What did passengers shout when Mijbil ran down the plane aisle?', opts: ['A dog!', 'A rat!', 'A cat!', 'A snake!'], ans: 1 },
+            { q: 'Which toy did Mijbil roll down Maxwell\'s damaged suitcase?', opts: ['A marble', 'A ping-pong ball', 'A rubber duck', 'A coin'], ans: 1 },
+            { q: 'Which animal was NOT guessed by Londoners?', opts: ['Brontosaur', 'Walrus', 'Kangaroo', 'Bear cub'], ans: 2 },
+            { q: 'In "Fog", what animal is the fog compared to?', opts: ['A dog', 'A cat', 'An otter', 'A bird'], ans: 1 },
+            { q: 'What poetic form is Carl Sandburg\'s "Fog" written in?', opts: ['Sonnet', 'Free verse', 'Ballad', 'Couplet'], ans: 1 }
+        ];
+
+        let quizAnswered = new Set();
+        let quizScore = 0;
+
+        function renderAll() {
+            renderQa('textQaBox', textQa, 'tqa');
+            renderQa('fogQaBox', fogQa, 'fqa');
+
+            const woulds = [
+                { q: 'Mijbil ___ follow me without a lead. (habit)', a: 'would / used to' },
+                { q: 'There ___ be a primary school there. (state)', a: 'used to (not would)' },
+                { q: 'He ___ spend hours juggling marbles.', a: 'would / used to' }
+            ];
+            document.getElementById('wouldBox').innerHTML = woulds.map(w => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-200">${w.q}</span>
+                    <button type="button" onclick="this.textContent='${w.a}'; this.className='px-2 py-1 rounded bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold'" class="px-2 py-1 rounded bg-amber-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Check</button>
+                </div>
+            `).join('');
+
+            const mods = [
+                { q: 'a ball for ping-pong →', a: 'a ping-pong ball' },
+                { q: 'a box of 18 inches →', a: 'an 18-inch box' },
+                { q: 'a wall of a school →', a: 'a school wall' }
+            ];
+            document.getElementById('modifierBox').innerHTML = mods.map(m => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-200">${m.q}</span>
+                    <button type="button" onclick="this.textContent='${m.a}'; this.className='px-2 py-1 rounded bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold'" class="px-2 py-1 rounded bg-sky-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Form</button>
+                </div>
+            `).join('');
+
+            const parts = [
+                { q: '___ of water', a: 'a drop / splash of water' },
+                { q: '___ of fish', a: 'a piece of fish' },
+                { q: '___ of mud', a: 'a coat / layer of mud' }
+            ];
+            document.getElementById('partitiveBox').innerHTML = parts.map(p => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-200">${p.q}</span>
+                    <button type="button" onclick="this.textContent='${p.a}'; this.className='px-2 py-1 rounded bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold'" class="px-2 py-1 rounded bg-emerald-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Fill</button>
+                </div>
+            `).join('');
+
+            document.getElementById('quizGrid').innerHTML = quizQuestions.map((item, qi) => `
+                <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.opts.map((opt, oi) => `
+                            <button type="button" onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-cyan-500 text-[11px] text-slate-200 cursor-pointer">${String.fromCharCode(65 + oi)}. ${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const rtc = [
+                { t: 'RTC 1 — Mijbil the Otter', q: '"I was rushed through to it by infuriated officials... Mijbil had torn the lining of the box to shreds."', a: 'Why was Maxwell rushed? He arrived only 10 minutes before takeoff after discovering Mijbil had injured himself inside the box.' },
+                { t: 'RTC 2 — Fog', q: '"It sits looking / over harbour and city / on silent haunches / and then moves on."', a: 'What does "it" refer to and which poetic device is used? Fog; extended metaphor and personification comparing fog to a cat.' }
+            ];
+            document.getElementById('cbseRtcBox').innerHTML = rtc.map(r => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-xs font-bold text-amber-300 uppercase">${r.t}</h3>
+                    <blockquote class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">${r.q}</blockquote>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-xs font-bold cursor-pointer">Show Answer</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl border border-slate-800">${r.a}</p>
+                </div>
+            `).join('');
+
+            const ar = [
+                { a: 'Mijbil loved plunging and splashing in the bathtub.', r: 'Otters instinctively keep water moving rather than leaving it static.', exp: 'Both (A) and (R) are true, and (R) is the correct explanation of (A).' },
+                { a: 'Carl Sandburg\'s "Fog" follows an ABAB rhyme scheme.', r: 'The poem uses free verse to reflect the quiet, unforced arrival of fog.', exp: '(A) is false because "Fog" is in free verse with no rhyme scheme; (R) is true.' }
+            ];
+            document.getElementById('cbseArBox').innerHTML = ar.map(item => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> ${item.a}<br><strong>Reason (R):</strong> ${item.r}</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded-lg bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl border border-emerald-500/30">${item.exp}</p>
+                </div>
+            `).join('');
+
+            const shorts = [
+                { q: 'How did Mijbil behave during his first 24 hours with Maxwell? (3M)', a: 'He was aloof and indifferent, sleeping on the floor far from Maxwell\'s bed—until he discovered the bathtub on the second night.' },
+                { q: 'Describe Mijbil\'s compulsive habit on London walks. (3M)', a: 'Just like children who step on every paving square, Mijbil insisted on tugging Maxwell to gallop along a 30-yard low school wall.' }
+            ];
+            document.getElementById('cbseShortBox').innerHTML = shorts.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cs-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cs-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+
+            const longs = [
+                { q: 'What challenges did Maxwell face while bringing Mijbil from Iraq to London, and how did he overcome them? (6M)', a: 'First, British airlines banned animals, forcing a detour via Paris. Second, Mijbil had to be packed in an 18-inch box, where he tore the zinc lining and injured himself. Maxwell stayed calm, cleaned the box, and confided in a compassionate air hostess who allowed Mijbil on his knee—turning a stressful crisis into a heartwarming bond.' },
+                { q: 'How does Carl Sandburg bring nature alive in just six lines of "Fog"? (6M)', a: 'Sandburg uses a striking extended metaphor comparing fog to a cat. Like a cat, fog arrives silently ("on little cat feet"), watches patiently over the harbour and city ("on silent haunches"), and departs quietly without warning. Its free-verse brevity mirrors the mysterious, fleeting beauty of nature.' }
+            ];
+            document.getElementById('cbseLongBox').innerHTML = longs.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cl-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cl-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            if (quizAnswered.has(qi)) return;
+            quizAnswered.add(qi);
+            const correct = quizQuestions[qi].ans;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qi}-o-${i}`);
+                if (!b) continue;
+                b.disabled = true;
+                if (i === correct) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500 text-[11px] text-emerald-200 font-bold';
+                else if (i === oi) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-rose-600/30 border border-rose-500 text-[11px] text-rose-200 font-bold';
+            }
+            if (oi === correct) quizScore++;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechEngine();
+            renderAll();
+            showSlide(1);
+        });
+    </script>
+</body>
+</html>

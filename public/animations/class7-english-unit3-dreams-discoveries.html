@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 7 English - Unit 3: My Brother's Great Invention, Paper Boats &amp; North, South, East, West</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @keyframes gearSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes boatDrift {
+            0%, 100% { transform: translate(0px, 0px) rotate(-2deg); }
+            50% { transform: translate(12px, -6px) rotate(3deg); }
+        }
+        @keyframes compassNeedle {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(12deg); }
+        }
+        .anim-gear { animation: gearSpin 8s linear infinite; transform-origin: center; }
+        .anim-drift { animation: boatDrift 3.2s ease-in-out infinite; transform-origin: center; }
+        .anim-needle { animation: compassNeedle 3s ease-in-out infinite; transform-origin: center; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-violet-400 selection:text-slate-950">
+
+    <!-- Top Fixed Header -->
+    <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-30 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-2xl sm:text-3xl">🧭</span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NCERT Class 7</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30">English • Unit 3</span>
+                        <span class="text-xs text-slate-400 font-medium">Dreams &amp; Discoveries</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">My Brother's Great Invention • Paper Boats • North, South, East, West</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+                    <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-violet-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+                        <option value="">Detecting Male Voice...</option>
+                    </select>
+                </div>
+                <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+                    <span id="audioPlayIcon">🔊</span>
+                    <span id="audioButtonText">Teacher Sound Lecture</span>
+                </button>
+                <span class="text-xs font-bold text-violet-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+                    Slide <span id="slideCounter">1 / 18</span>
+                </span>
+            </div>
+        </div>
+        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-violet-400 via-sky-400 to-amber-500 h-1 w-[6%] transition-all duration-300"></div>
+        </div>
+    </header>
+
+    <!-- Main Slides Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+        <!-- SLIDE 1: Text 1 — My Brother's Great Invention -->
+        <section id="slide-1" class="slide-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-violet-500/20 text-violet-300 border border-violet-500/30 flex items-center justify-center font-bold text-xs">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Bright Sparks: My Brother's Great Invention</h2>
+                        <p class="text-xs text-slate-400">Inventor Qualities • Cause &amp; Effect • Anand's Time Machine</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-300 border border-violet-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-violet-950/30 border border-violet-500/30">
+                        <h3 class="text-sm font-bold text-violet-300 uppercase tracking-wider mb-1">1. A Young Tinkerer Named Anand</h3>
+                        <p class="text-xs sm:text-sm text-slate-200"><strong>Anand</strong> loves tinkering with wires and alarms—though his inventions often backfire comically! One weekend when his parents are away, he builds a secret <strong>Time Machine</strong> in his room.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">2. The Burglar &amp; the Unexpected Rescue</h3>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">When a thief named <strong>Bansi</strong> breaks in, Anand's noisy invention traps him with flashing lights and sirens—turning a goofy experiment into a heroic catch!</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#020617"/>
+                        <g class="anim-gear" transform="translate(150, 105)">
+                            <circle cx="0" cy="0" r="34" fill="none" stroke="#a78bfa" stroke-width="10" stroke-dasharray="12 8"/>
+                            <circle cx="0" cy="0" r="14" fill="#7c3aed"/>
+                        </g>
+                        <g class="anim-gear" transform="translate(218, 82)">
+                            <circle cx="0" cy="0" r="22" fill="none" stroke="#fbbf24" stroke-width="8" stroke-dasharray="9 6"/>
+                            <circle cx="0" cy="0" r="9" fill="#d97706"/>
+                        </g>
+                        <text x="54" y="192" fill="#c4b5fd" font-size="12" font-weight="bold">Curiosity Turns Tinkering into Triumph</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Invention Check (EXERCISE) -->
+        <section id="slide-2" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-violet-500/20 text-violet-300 border border-violet-500/30 flex items-center justify-center font-bold text-xs">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Invention Check</h2>
+                        <p class="text-xs text-slate-400">Cause–Effect, Sequencing &amp; Character Traits</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="invQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 3: Invention Wordcraft & Past Tenses -->
+        <section id="slide-3" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Invention Wordcraft &amp; Past Tenses</h2>
+                        <p class="text-xs text-slate-400">Onomatopoeia, Binomials, Phrasal Verbs, Idioms &amp; Past Perfect</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-violet-500/20 text-violet-300">Onomatopoeia &amp; Binomials</span>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>Sound Words:</strong> <em>clank, whir, buzz, bang</em>.<br><strong>Binomials:</strong> fixed pairs like <em>bits and pieces, trial and error, ups and downs</em>.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Phrasal Verbs &amp; Idioms</span>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>Phrasal Verbs:</strong> <em>break into, set off, figure out</em>.<br><strong>Idioms:</strong> <em>back to the drawing board</em>, <em>a bolt from the blue</em>.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Simple Past vs. Past Perfect</span>
+                    <p class="text-xs text-slate-200 leading-relaxed">Earlier past action uses <strong>had + V3</strong> (Past Perfect); later action uses <strong>Simple Past</strong>: <em>Before Bansi entered, Anand <u>had locked</u> the door.</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Invention Grammar Lab (EXERCISE) -->
+        <section id="slide-4" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Invention Grammar Lab</h2>
+                        <p class="text-xs text-slate-400">Binomials, Idioms &amp; Past Perfect Tense Practice</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="invLabBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 5: Inventor Skills & Indian Pioneers -->
+        <section id="slide-5" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">5</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Inventor Skills &amp; Indian Pioneers</h2>
+                        <p class="text-xs text-slate-400">"-ough" Sounds, Vocation Paragraph &amp; Indian Scientists</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-violet-300">Listening, "-ough" Sounds &amp; Vocation Paragraph</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Listening:</strong> Anita and Toby discuss practical inventions.</li>
+                        <li><strong>"-ough" Pronunciation:</strong> <em>through</em> (/uː/), <em>though</em> (/oʊ/), <em>cough</em> (/ɒf/), <em>rough</em> (/ʌf/) + tongue twisters!</li>
+                        <li><strong>Writing:</strong> Write a short paragraph on a <strong>Vocation</strong> (e.g., Robotics Engineer, Scientist) and skills needed.</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Exploration: Indian Inventors &amp; Scientists</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Jagadish Chandra Bose:</strong> Invented the crescograph to measure plant growth.</li>
+                        <li><strong>C. V. Raman:</strong> Discovered the Raman Effect (Nobel Prize 1930).</li>
+                        <li><strong>Dr. A. P. J. Abdul Kalam:</strong> Missile Man of India &amp; inspiration to young innovators.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Poem — Paper Boats -->
+        <section id="slide-6" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">6</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Poem: Paper Boats</h2>
+                        <p class="text-xs text-slate-400">By Rabindranath Tagore • Childhood Wonder &amp; Dreams</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+                        <h3 class="text-sm font-bold text-sky-300 mb-1">1. Floating Dreams Downstream</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Day by day, a young child floats <strong>paper boats</strong> down a running stream, writing his name and village in big black letters so someone in a strange land may find them.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">2. Shiuli Flowers &amp; Night Fairies</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">He loads his boats with fragrant <strong>shiuli flowers</strong> from the dawn garden, imagines clouds racing his boats, and dreams that fairies of sleep sail in them under the stars.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#020617"/>
+                        <path d="M0 148 Q90 135 180 148 T360 148 L360 220 L0 220 Z" fill="#0284c7" opacity="0.55"/>
+                        <g class="anim-drift" transform="translate(170, 128)">
+                            <polygon points="-45,10 45,10 28,24 -28,24" fill="#f8fafc"/>
+                            <polygon points="-18,10 0,-22 18,10" fill="#e2e8f0"/>
+                            <circle cx="8" cy="4" r="4" fill="#fb923c"/>
+                        </g>
+                        <text x="64" y="196" fill="#7dd3fc" font-size="12" font-weight="bold">Paper Boats Laden with Shiuli Blooms</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Poetic Craft — Paper Boats -->
+        <section id="slide-7" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">7</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Poetic Craft: Paper Boats</h2>
+                        <p class="text-xs text-slate-400">Theme, Tone, Imagery, Symbolism &amp; Vocabulary</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">Theme, Tone &amp; Mood</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>Theme:</strong> Childhood innocence, hope, and connection across distances. <strong>Tone/Mood:</strong> Gentle, dreamy, and peaceful (free verse prose-poem).</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Alliteration, Repetition &amp; Symbolism</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>Alliteration:</strong> <em>"big black letters"</em>. <strong>Repetition:</strong> <em>"Day by day"</em>. <strong>Symbolism:</strong> Paper boats symbolise hopes and childhood dreams.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Phrases with "of" &amp; Day Parts</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>"of" Phrases:</strong> <em>blooms of the dawn, fairies of sleep</em>.<br><strong>Parts of Day:</strong> <em>dawn → morning → noon → dusk → night</em>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Paper Boats Check (EXERCISE) -->
+        <section id="slide-8" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center font-bold text-xs">8</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Paper Boats Check</h2>
+                        <p class="text-xs text-slate-400">Extract Q&amp;A, "of" Phrases, Day Parts &amp; Antonyms</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="boatsQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 9: Origami, Diary & Nature Riddles -->
+        <section id="slide-9" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">9</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Origami, Diary &amp; Nature Riddles</h2>
+                        <p class="text-xs text-slate-400">Origami Talk, Eco-Craft, Diary Entry &amp; Fragrant Flowers</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">Origami, Eco-Craft &amp; Diary Entry</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Listening:</strong> Conversation on the Japanese paper-folding art of <em>Origami</em>.</li>
+                        <li><strong>Speaking:</strong> Present an eco-friendly craft made from recycled paper.</li>
+                        <li><strong>Writing (Diary Entry):</strong> Date, Day, Time → <em>Dear Diary</em> → First-person feelings on floating paper boats.</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Exploration: Local Flowers &amp; Water Riddles</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Fragrant Indian Flowers:</strong> <em>Shiuli (Parijat), Jasmine (Mogra), Champa, Rose</em>.</li>
+                        <li><strong>Water Bodies Riddle:</strong> <em>"I run day and night without legs, carrying boats to the sea—what am I?"</em> (A River!).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Text 3 — North, South, East, West -->
+        <section id="slide-10" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">10</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">India Travels: North, South, East, West</h2>
+                        <p class="text-xs text-slate-400">Travel Postcards • "Pradesh" States • Unity in Diversity</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">1. Postcards Across India's Four Corners</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Shaana writes lively travel postcards to her friends from across India—exploring snowy <strong>Kashmir</strong> (North), coastal <strong>Kerala/Puducherry</strong> (South), lush <strong>Northeast</strong> (East), and golden <strong>Gujarat/Rajasthan</strong> (West).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-emerald-300 mb-1">2. "Pradesh" States &amp; Local Flavours</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">From <em>Himachal, Uttar, Madhya, Andhra</em> to <em>Arunachal Pradesh</em>, each postcard captures unique landscapes, wildlife, rivers, festivals, and warm Indian hospitality.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#020617"/>
+                        <circle cx="180" cy="100" r="56" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+                        <text x="174" y="38" fill="#fcd34d" font-size="13" font-weight="bold">N</text>
+                        <text x="174" y="172" fill="#fcd34d" font-size="13" font-weight="bold">S</text>
+                        <text x="242" y="104" fill="#fcd34d" font-size="13" font-weight="bold">E</text>
+                        <text x="108" y="104" fill="#fcd34d" font-size="13" font-weight="bold">W</text>
+                        <g class="anim-needle" transform="translate(180, 100)">
+                            <polygon points="0,-38 8,0 0,38 -8,0" fill="#ef4444"/>
+                            <circle cx="0" cy="0" r="5" fill="#fde047"/>
+                        </g>
+                        <text x="68" y="198" fill="#fde68a" font-size="12" font-weight="bold">Incredible India in Four Directions</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: Travel Postcards Check (EXERCISE) -->
+        <section id="slide-11" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">11</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Travel Postcards Check</h2>
+                        <p class="text-xs text-slate-400">Postcards Table, Pradesh States &amp; Comprehension</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="travelQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 12: Travel Terms & Subject-Verb Rules -->
+        <section id="slide-12" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">12</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Travel Terms &amp; Subject–Verb Rules</h2>
+                        <p class="text-xs text-slate-400">Geographical Vocabulary &amp; Subject–Verb Agreement</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Geographical &amp; Travel Vocabulary</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Lagoon:</strong> shallow body of water separated from sea by sandbanks.</li>
+                        <li><strong>Peninsula:</strong> land surrounded by water on three sides (e.g., Southern India).</li>
+                        <li><strong>Itinerary &amp; Souvenir:</strong> planned travel route; keepsake from a trip.</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-cyan-300">Subject–Verb Agreement</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Singular Subject → Singular Verb:</strong> <em>"Each postcard <u>tells</u> a story."</em></li>
+                        <li><strong>Everyone / Everybody / Neither:</strong> always takes singular verb (<em>"Everyone <u>loves</u> travel."</em>).</li>
+                        <li><strong>Compound with "and":</strong> takes plural verb (<em>"Mountains and rivers <u>attract</u> tourists."</em>).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 13: Travel Grammar Lab (EXERCISE) -->
+        <section id="slide-13" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">13</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Travel Grammar Lab</h2>
+                        <p class="text-xs text-slate-400">Travel Word Grid &amp; Subject–Verb Agreement Practice</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="travelLabBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 14: Travel Skills & Indian Heritage -->
+        <section id="slide-14" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">14</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Travel Skills &amp; Indian Heritage</h2>
+                        <p class="text-xs text-slate-400">Agartala &amp; Agarwood, Leave Application &amp; Hornbill Festival</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Listening, Speaking &amp; Leave Application</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>Listening:</strong> Origin of <strong>Agartala</strong> (Tripura) and fragrant <strong>Agarwood</strong> trees.</li>
+                        <li><strong>Speaking:</strong> Discuss whether you prefer mountains, beaches, or heritage cities.</li>
+                        <li><strong>Writing (Leave Application):</strong> To The Principal → Subject → Polite reason &amp; dates → <em>Yours obediently</em>.</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">Exploration: Heritage &amp; Festivals</h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                        <li><strong>States &amp; UTs:</strong> 28 States and 8 Union Territories across India.</li>
+                        <li><strong>Heritage Sites:</strong> Konark Sun Temple, Hampi, Kaziranga, Red Fort.</li>
+                        <li><strong>Hornbill Festival:</strong> Nagaland's vibrant "Festival of Festivals" celebrating Naga culture every December.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 15: CBSE Mastery Quiz (EXERCISE) -->
+        <section id="slide-15" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">15</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Mastery Quiz (10 MCQs)</h2>
+                        <p class="text-xs text-slate-400">Complete Unit 3 Exam Practice</p>
+                    </div>
+                </div>
+                <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">Score: 0 / 10</span>
+            </div>
+            <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- SLIDE 16: CBSE Extract-Based RTC (EXERCISE) -->
+        <section id="slide-16" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">16</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Extract-Based RTC</h2>
+                        <p class="text-xs text-slate-400">Reference to Context from All 3 Texts</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseRtcBox" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 17: CBSE Assertion & Reason (EXERCISE) -->
+        <section id="slide-17" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">17</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Assertion &amp; Reason</h2>
+                        <p class="text-xs text-slate-400">Competency-Based Reasoning Questions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseArBox" class="space-y-4"></div>
+        </section>
+
+        <!-- SLIDE 18: CBSE 3M & 6M Exam Answers (EXERCISE) -->
+        <section id="slide-18" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">18</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE 3M &amp; 6M Exam Answers</h2>
+                        <p class="text-xs text-slate-400">Short, Long, Diary &amp; Leave Application Solutions</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+            <div id="cbseWrittenBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sticky bottom-0 z-20">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer disabled:opacity-40">
+                ← Prev
+            </button>
+            <div id="slideDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition cursor-pointer disabled:opacity-40">
+                Next →
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 18;
+        let currentSlide = 1;
+        const exerciseSlides = new Set([2, 4, 8, 11, 13, 15, 16, 17, 18]);
+
+        const synth = window.speechSynthesis;
+        let allVoices = [];
+        let selectedVoice = null;
+        let isAudioPlaying = false;
+        let lectureAutoMode = false;
+        let currentUtterance = null;
+        let speechKeepAliveTimer = null;
+        let slideSpeechTimer = null;
+
+        const slideLectures = {
+            1: "Welcome students, to NCERT Class 7 English Unit 3, Dreams and Discoveries. We start with My Brother's Great Invention. Anand is an enthusiastic young tinkerer who builds a secret Time Machine while his parents are away—and accidentally catches a burglar named Bansi with its flashing lights and loud alarm!",
+            3: "Let us explore Invention Wordcraft and Past Tenses. Onomatopoeia uses sound words like clank and buzz. Binomials are paired expressions such as trial and error. And remember: when two past actions happen, the earlier action takes Past Perfect—had plus V3—while the later action takes Simple Past.",
+            5: "Now let us build speaking and writing skills around invention. Notice how -ough changes sound in through, though, cough, and rough! Draft a crisp paragraph on your dream vocation, and take inspiration from great Indian scientists like Jagadish Chandra Bose, C. V. Raman, and Dr. A. P. J. Abdul Kalam.",
+            6: "Welcome to Rabindranath Tagore's timeless poem, Paper Boats. Every day, a child floats paper boats inscribed with his name and village, loading them with fragrant shiuli flowers and dreaming that fairies of sleep sail in them under the night sky.",
+            7: "Let us appreciate the poetic craft of Paper Boats. Written in gentle free verse, its central theme is childhood hope and wonder. Notice alliteration in big black letters, repetition in day by day, phrases with of like blooms of the dawn, and parts of the day from dawn to night.",
+            9: "Let us connect Paper Boats to creativity. Listen to a talk on Origami, present an eco-friendly recycled paper craft, and practise writing a personal Diary Entry. Also explore fragrant Indian flowers like shiuli and mogra, and solve fun water body riddles!",
+            10: "Now let us travel across Incredible India in North, South, East, West. Through lively postcards from Kashmir, Kerala, the Northeast, and Gujarat, we discover diverse landscapes, Pradesh states, wildlife, and warm cultural traditions.",
+            12: "Let us review Travel Terms and Subject-Verb Agreement. Master geographical terms like lagoon, peninsula, and itinerary. Always match singular subjects—and words like everyone or each—with singular verbs, while compound subjects joined by and take plural verbs.",
+            14: "Finally, let us celebrate India's heritage! Listen to the story of Agartala and Agarwood, write a polite Leave Application to your Principal, and explore Nagaland's famous Hornbill Festival alongside India's twenty-eight states and eight Union Territories."
+        };
+
+        const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+        const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+        function isIndianMaleVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (femaleBlockList.some(f => name.includes(f))) return false;
+            return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+        }
+
+        function initSpeechEngine() {
+            if (!synth) return;
+            function populateVoices() {
+                allVoices = synth.getVoices() || [];
+                const voiceSelect = document.getElementById('voiceSelect');
+                if (!voiceSelect) return;
+                voiceSelect.innerHTML = '';
+
+                const indianMales = [];
+                const otherMales = [];
+                const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+                allVoices.forEach((v, idx) => {
+                    const name = (v.name || '').toLowerCase();
+                    if (femaleBlockList.some(f => name.includes(f))) return;
+                    if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+                    else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+                });
+
+                const list = indianMales.length > 0 ? indianMales : otherMales;
+                if (list.length === 0) {
+                    allVoices.forEach((v, idx) => {
+                        if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+                            list.push({ v, idx, indian: false });
+                        }
+                    });
+                }
+
+                list.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.idx;
+                    opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+                    voiceSelect.appendChild(opt);
+                });
+
+                if (list.length > 0) {
+                    selectedVoice = list[0].v;
+                    voiceSelect.value = list[0].idx;
+                } else {
+                    selectedVoice = null;
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '👨‍🏫 Male Teacher (Default)';
+                    voiceSelect.appendChild(opt);
+                }
+            }
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+        }
+
+        function onVoiceChange() {
+            const sel = document.getElementById('voiceSelect');
+            const idx = parseInt(sel?.value);
+            if (!isNaN(idx) && allVoices[idx]) {
+                selectedVoice = allVoices[idx];
+                if (isAudioPlaying) speakLecture();
+            }
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying || lectureAutoMode) {
+                lectureAutoMode = false;
+                stopSpeaking();
+            } else {
+                lectureAutoMode = true;
+                speakLecture();
+            }
+        }
+
+        function stopSpeaking() {
+            if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+            currentUtterance = null;
+            if (synth) synth.cancel();
+            if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+            isAudioPlaying = false;
+            updateAudioBtn(false);
+        }
+
+        function updateAudioBtn(playing) {
+            const btn = document.getElementById('audioLectureBtn');
+            const icon = document.getElementById('audioPlayIcon');
+            const txt = document.getElementById('audioButtonText');
+            if (!btn || !icon || !txt) return;
+            if (playing) {
+                btn.classList.add('ring-2', 'ring-violet-300', 'animate-pulse');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Stop Lecture';
+            } else {
+                btn.classList.remove('ring-2', 'ring-violet-300', 'animate-pulse');
+                icon.textContent = '🔊';
+                txt.textContent = 'Teacher Sound Lecture';
+            }
+        }
+
+        function speakLecture() {
+            if (!synth) return;
+            stopSpeaking();
+            if (exerciseSlides.has(currentSlide)) {
+                if (!lectureAutoMode) {
+                    alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, poem, travel, and skills slides.');
+                }
+                return;
+            }
+            const text = slideLectures[currentSlide];
+            if (!text) return;
+
+            const utt = new SpeechSynthesisUtterance(text);
+            currentUtterance = utt;
+            if (selectedVoice) {
+                utt.voice = selectedVoice;
+                utt.lang = selectedVoice.lang || 'en-IN';
+                utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+            } else {
+                utt.lang = 'en-IN';
+                utt.pitch = 0.72;
+            }
+            utt.rate = 0.90;
+
+            isAudioPlaying = true;
+            updateAudioBtn(true);
+
+            utt.onstart = () => {
+                if (currentUtterance !== utt) return;
+                isAudioPlaying = true;
+                updateAudioBtn(true);
+                speechKeepAliveTimer = setInterval(() => {
+                    if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+                }, 8000);
+            };
+            utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+            utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+            synth.speak(utt);
+        }
+
+        function showSlide(n) {
+            stopSpeaking();
+            currentSlide = Math.max(1, Math.min(totalSlides, n));
+            document.querySelectorAll('.slide-panel').forEach(el => el.classList.add('hidden'));
+            const active = document.getElementById('slide-' + currentSlide);
+            if (active) active.classList.remove('hidden');
+
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${Math.round((currentSlide / totalSlides) * 100)}%`;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 1;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides;
+
+            const audioBtn = document.getElementById('audioLectureBtn');
+            if (audioBtn) audioBtn.classList.toggle('opacity-50', exerciseSlides.has(currentSlide));
+            renderDots();
+
+            if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+                slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+            }
+        }
+
+        function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+        function renderDots() {
+            const box = document.getElementById('slideDots');
+            if (!box) return;
+            box.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.onclick = () => showSlide(i);
+                btn.className = i === currentSlide
+                    ? 'w-7 h-7 rounded-lg bg-violet-500 text-slate-950 font-black text-xs cursor-pointer'
+                    : 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer';
+                box.appendChild(btn);
+            }
+        }
+
+        function makeCards(id, list, btnCls, pfx) {
+            document.getElementById(id).innerHTML = list.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('${pfx}-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg ${btnCls} text-white text-[11px] font-bold shrink-0 cursor-pointer">Answer</button>
+                    </div>
+                    <p id="${pfx}-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800">${item.a}</p>
+                </div>
+            `).join('');
+        }
+
+        const quizQuestions = [
+            { q: 'What machine did Anand build when his parents were away?', opts: ['A flying car', 'A Time Machine', 'A weather drone', 'A submarine'], ans: 1 },
+            { q: 'How was Bansi the burglar caught?', opts: ['Police dog chased him', 'Anand\'s noisy invention trapped him', 'Neighbours locked him', 'He tripped'], ans: 1 },
+            { q: 'Which is an example of a binomial pair?', opts: ['Trial and error', 'Fast runner', 'Time machine', 'Big letters'], ans: 0 },
+            { q: 'Past Perfect: "Before the police arrived, the kids ___ (catch) the thief."', opts: ['caught', 'had caught', 'catching', 'have caught'], ans: 1 },
+            { q: 'Who wrote the poem "Paper Boats"?', opts: ['Sarojini Naidu', 'Rabindranath Tagore', 'Ruskin Bond', 'Eliza Cook'], ans: 1 },
+            { q: 'Which flowers did the child load into his paper boats?', opts: ['Sunflowers', 'Lotus', 'Shiuli flowers', 'Marigolds'], ans: 2 },
+            { q: 'Which word is an antonym of "strange" in "strange land"?', opts: ['Unfamiliar', 'Familiar', 'Foreign', 'Distant'], ans: 1 },
+            { q: 'Which state is famous for the Hornbill Festival?', opts: ['Tripura', 'Nagaland', 'Goa', 'Gujarat'], ans: 1 },
+            { q: 'Agartala got its name from which fragrant tree?', opts: ['Sandalwood', 'Agarwood', 'Teak', 'Banyan'], ans: 1 },
+            { q: 'Subject–Verb Agreement: "Everyone in the travel group ___ excited."', opts: ['are', 'were', 'is', 'have'], ans: 2 }
+        ];
+
+        let quizAnswered = new Set();
+        let quizScore = 0;
+
+        function renderAll() {
+            makeCards('invQaBox', [
+                { q: 'Cause–Effect: Why did Anand\'s parents worry about his experiments?', a: 'Because his earlier inventions often caused messy mishaps around the house.' },
+                { q: 'Sequence: (a) Bansi breaks in, (b) Anand builds Time Machine, (c) Siren traps burglar.', a: '(b) Anand builds Time Machine → (a) Bansi breaks in → (c) Siren traps burglar.' },
+                { q: 'Name two inventor traits shown by Anand.', a: 'Curiosity, creativity, and persistence despite setbacks.' },
+                { q: 'How did the narrator feel about her brother at the end?', a: 'Proud and amazed that his strange invention actually saved the day.' }
+            ], 'bg-violet-600', 'iq');
+
+            makeCards('invLabBox', [
+                { q: 'Onomatopoeia: "The heavy iron gate shut with a loud ___."', a: 'clang / bang' },
+                { q: 'Idiom Meaning: "Back to the drawing board"', a: 'Starting over again after a plan fails.' },
+                { q: 'Past Perfect: "When Anita entered, Toby ___ already ___ (finish) the model."', a: 'had already finished' },
+                { q: 'Phrasal Verb: "The thief tried to ___ (break into / break out) the house."', a: 'break into' }
+            ], 'bg-indigo-600', 'il');
+
+            makeCards('boatsQaBox', [
+                { q: 'Why does the child write his name and village on the paper boats?', a: 'He hopes someone in a distant land will find them and know who sent them.' },
+                { q: 'What does "blooms of the dawn" refer to?', a: 'Fresh morning shiuli flowers.' },
+                { q: 'Order Parts of the Day: dusk, dawn, noon, midnight', a: 'dawn → noon → dusk → midnight.' },
+                { q: 'Antonyms of "float" and "hope":', a: 'sink; despair.' }
+            ], 'bg-sky-600', 'bq');
+
+            makeCards('travelQaBox', [
+                { q: 'Name four Indian states ending with "Pradesh".', a: 'Himachal Pradesh, Uttar Pradesh, Madhya Pradesh, Andhra Pradesh, Arunachal Pradesh.' },
+                { q: 'Why do Shaana\'s postcards excite her friends?', a: 'Each postcard shares vivid glimpses of India\'s varied geography, food, and wildlife.' },
+                { q: 'What is a "peninsula"? Give an Indian example.', a: 'Land surrounded by water on three sides—Southern India.' },
+                { q: 'Which Union Territory is known for French-style streets & beaches?', a: 'Puducherry.' }
+            ], 'bg-amber-600', 'tq');
+
+            makeCards('travelLabBox', [
+                { q: 'Travel Term: A planned route and schedule for a journey:', a: 'Itinerary' },
+                { q: 'Travel Term: A shallow coastal body of water separated from the sea:', a: 'Lagoon' },
+                { q: 'Subject–Verb: "Neither the guide nor the tourists ___ (was/were) tired."', a: 'were (agrees with nearer plural noun "tourists").' },
+                { q: 'Subject–Verb: "Each of the postcards ___ (has/have) a colourful stamp."', a: 'has (singular "Each").' }
+            ], 'bg-cyan-600', 'tl');
+
+            document.getElementById('quizGrid').innerHTML = quizQuestions.map((item, qi) => `
+                <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.opts.map((opt, oi) => `
+                            <button type="button" onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-violet-500 text-[11px] text-slate-200 cursor-pointer">${String.fromCharCode(65 + oi)}. ${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const rtc = [
+                { t: 'RTC 1 — Great Invention', q: '"It\'s a Time Machine! Only, don\'t tell Ma and Papa yet..."', a: 'Speaker: Anand. Why: He wanted to surprise his parents once he perfected it.' },
+                { t: 'RTC 2 — Paper Boats', q: '"I hope that someone in some strange land will find them and know who I am."', a: 'Poet: Rabindranath Tagore. Emotion: Innocent longing to connect with the wider world.' },
+                { t: 'RTC 3 — North, South, East, West', q: '"From snowy peaks to sunny lagoons, every postcard feels like a new world!"', a: 'Theme: India\'s rich geographical and cultural diversity.' }
+            ];
+            document.getElementById('cbseRtcBox').innerHTML = rtc.map(r => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-xs font-bold text-amber-300 uppercase">${r.t}</h3>
+                    <blockquote class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">${r.q}</blockquote>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-2.5 py-1 rounded bg-indigo-600 text-xs font-bold cursor-pointer">Show Answer</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">${r.a}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('cbseArBox').innerHTML = `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> Anand's Time Machine proved useful even though it did not actually travel through time. <br><strong>Reason (R):</strong> Its loud sirens and flashing lights trapped the burglar Bansi.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> In "Paper Boats", the child imagines clouds racing his boats. <br><strong>Reason (R):</strong> He sees the white clouds as playmates sent from the sky.</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl">Both (A) and (R) are true, and (R) is the correct explanation of (A).</p>
+                </div>
+            `;
+
+            const written = [
+                { q: 'How did Anand\'s curiosity lead to a heroic outcome? (3M)', a: 'Though his Time Machine didn\'t alter time, his passion for building circuits created an alarm system that caught Bansi red-handed.' },
+                { q: 'What do paper boats symbolise in Tagore\'s poem? (3M)', a: 'They symbolise childhood dreams, innocent creativity, and a child\'s wish to reach across unknown horizons.' },
+                { q: 'Write a Diary Entry after floating paper boats in the rain. (6M)', a: 'Date, Day, Time → "Dear Diary," → Describe folding crisp white boats, placing shiuli petals, watching them glide downstream, and feeling hopeful → "Goodnight, [Name]".' },
+                { q: 'Draft a Formal Leave Application to your Principal for a family trip. (6M)', a: 'To The Principal, [School Name] → Date → Subject: Leave Application for 3 Days → Respected Sir/Madam, request leave from [Date] to [Date] for an educational trip, promise to complete notes → Yours obediently, [Name], Class 7.' }
+            ];
+            document.getElementById('cbseWrittenBox').innerHTML = written.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cw-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cw-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            if (quizAnswered.has(qi)) return;
+            quizAnswered.add(qi);
+            const correct = quizQuestions[qi].ans;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qi}-o-${i}`);
+                if (!b) continue;
+                b.disabled = true;
+                if (i === correct) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500 text-[11px] text-emerald-200 font-bold';
+                else if (i === oi) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-rose-600/30 border border-rose-500 text-[11px] text-rose-200 font-bold';
+            }
+            if (oi === correct) quizScore++;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechEngine();
+            renderAll();
+            showSlide(1);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 10 English - Chapter 5: Glimpses of India &amp; The Trees</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @keyframes leafSway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(4deg); }
+        }
+        @keyframes trainMove {
+            0%, 100% { transform: translateX(-18px); }
+            50% { transform: translateX(18px); }
+        }
+        @keyframes mistFloat {
+            0%, 100% { transform: translateX(0px); opacity: 0.45; }
+            50% { transform: translateX(16px); opacity: 0.8; }
+        }
+        .anim-sway { animation: leafSway 3.4s ease-in-out infinite; transform-origin: bottom center; }
+        .anim-train { animation: trainMove 4s ease-in-out infinite; }
+        .anim-mist { animation: mistFloat 4.2s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-400 selection:text-slate-950">
+
+    <!-- Top Fixed Header -->
+    <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-30 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-2xl sm:text-3xl">🌿</span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NCERT Class 10</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">English • First Flight</span>
+                        <span class="text-xs text-slate-400 font-medium">Chapter 5</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Glimpses of India &amp; The Trees</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+                    <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+                        <option value="">Detecting Male Voice...</option>
+                    </select>
+                </div>
+                <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+                    <span id="audioPlayIcon">🔊</span>
+                    <span id="audioButtonText">Teacher Sound Lecture</span>
+                </button>
+                <span class="text-xs font-bold text-emerald-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+                    Slide <span id="slideCounter">1 / 15</span>
+                </span>
+            </div>
+        </div>
+        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-amber-400 via-emerald-500 to-teal-400 h-1 w-[7%] transition-all duration-300"></div>
+        </div>
+    </header>
+
+    <!-- Main Slides Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+        <!-- SLIDE 1: Before You Read & Part I: Baker from Goa -->
+        <section id="slide-1" class="slide-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">1</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Before You Read &amp; Part I: Baker of Goa</h2>
+                        <p class="text-xs text-slate-400">By Lucio Rodrigues • Portuguese Bread Legacy • Pader</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+                        <h3 class="text-sm font-bold text-amber-300 uppercase tracking-wider mb-1">Before You Read: India's Regional Flavours</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">India's diversity shines in its food, landscapes, and traditions—from Goa's village bakers to Coorg's misty coffee hills and Assam's lush tea estates.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <h4 class="font-bold text-orange-300 text-sm mb-1">1. The Pader &amp; Bamboo</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">In old Portuguese Goa, the baker (<em>pader</em>) arrived twice daily with a <em>"jhang, jhang"</em> bamboo staff, balancing a bread basket on his head.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <h4 class="font-bold text-emerald-300 text-sm mb-1">2. Must-Have for Feasts</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Marriage gifts were meaningless without sweet bread <strong>bol</strong>; sandwiches were baked for a daughter's engagement, and cakes/bolinhas for Christmas.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 sm:col-span-2">
+                            <h4 class="font-bold text-sky-300 text-sm mb-1">3. Kabai &amp; Prosperous Look</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Bakers wore a single-piece frock called <em>kabai</em> (or shirt + short trousers). Monthly bills were pencilled on a wall, and a plump "jackfruit-like" build proved baking was profitable!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#0f172a"/>
+                        <rect x="0" y="170" width="360" height="50" fill="#334155"/>
+                        <!-- Baker -->
+                        <circle cx="155" cy="92" r="14" fill="#fde68a"/>
+                        <rect x="138" y="108" width="34" height="62" rx="8" fill="#f8fafc"/>
+                        <!-- Bread Basket -->
+                        <ellipse cx="155" cy="70" rx="34" ry="12" fill="#b45309"/>
+                        <circle cx="143" cy="64" r="9" fill="#f59e0b"/>
+                        <circle cx="156" cy="61" r="10" fill="#fbbf24"/>
+                        <circle cx="168" cy="64" r="9" fill="#f59e0b"/>
+                        <!-- Bamboo Staff -->
+                        <line x1="205" y1="55" x2="205" y2="170" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+                        <text x="218" y="105" fill="#fcd34d" font-size="11" font-weight="bold">"Jhang, jhang!"</text>
+                        <text x="95" y="200" fill="#cbd5e1" font-size="11" font-weight="bold">Goan Village Pader</text>
+                    </svg>
+                    <p class="text-xs text-slate-400 mt-3 text-center">Even today, the furnaces of Goa have not been extinguished.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Part I — Checks, Writing & Group Discussion (EXERCISE) -->
+        <section id="slide-2" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Goa Baker: Checks, Writing &amp; Discussion</h2>
+                        <p class="text-xs text-slate-400">Oral Checks • Text Q1–3 • Table &amp; Travel Writing • Group Discussion</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="goaQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 space-y-1.5">
+                    <h3 class="text-sm font-bold text-indigo-300">Writing: Table, Comparison &amp; Travel Account</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Compare traditional bread-making (wood-fired furnaces, bamboo thud) with modern factory baking, or write a short travel account of a local craftsperson in your town.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/30 space-y-1.5">
+                    <h3 class="text-sm font-bold text-emerald-300">Group Discussion: Modern vs Traditional Crafts</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Debate: <em>Can traditional crafts survive modern machines?</em> Highlight artisan quality, heritage value, and eco-friendly local livelihoods.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Part II — Coorg (LECTURE) -->
+        <section id="slide-3" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Part II: Coorg — Coffee, Mist &amp; Valour</h2>
+                        <p class="text-xs text-slate-400">By Lokesh Abrol • Kodagu Culture • Fact File: How to Reach</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <h3 class="font-bold text-emerald-300 text-sm mb-1">1. Piece of Heaven</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">Midway between Mysore and Mangalore lies <strong>Coorg (Kodagu)</strong>, Karnataka's smallest district—home to evergreen rainforests (30%), spices, and coffee estates. Best season: <strong>Sept–March</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <h3 class="font-bold text-amber-300 text-sm mb-1">2. Greek or Arabic Roots</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">Fiercely independent Kodavus may descend from Alexander's army or Arabs—seen in their long black coat with embroidered waist-belt called <strong>kuppia</strong> (like Arab <em>kuffia</em>).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <h3 class="font-bold text-sky-300 text-sm mb-1">3. Courage &amp; Wildlife</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">The Coorg Regiment is one of the Indian Army's most decorated; First Army Chief <strong>General Cariappa</strong> was a Coorgi. River Kaveri flows here with mahseer fish, kingfishers, and elephants.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <h3 class="font-bold text-purple-300 text-sm mb-1">4. Adventures &amp; Fact File</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">Enjoy river rafting, rappelling, Brahmagiri hills, Nisargadhama island, and Bylakuppe Tibetan monks. <strong>How to Reach:</strong> Air (Mangalore 135 km / Bengaluru 260 km), Rail (Mysore/Hassan), Road (via Mysore/Neelamangal).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#064e3b"/>
+                        <polygon points="0,170 95,85 195,170" fill="#047857"/>
+                        <polygon points="145,170 250,70 360,170" fill="#065f46"/>
+                        <rect x="0" y="168" width="360" height="52" fill="#0284c7" opacity="0.6"/>
+                        <ellipse class="anim-mist" cx="170" cy="88" rx="70" ry="14" fill="#e2e8f0" opacity="0.45"/>
+                        <text x="108" y="45" fill="#a7f3d0" font-size="12" font-weight="bold">Brahmagiri Misty Hills</text>
+                        <text x="120" y="198" fill="#bae6fd" font-size="11" font-weight="bold">River Kaveri Waters</text>
+                    </svg>
+                    <p class="text-xs text-slate-400 mt-3 text-center">Kodagu blends martial valour, misty coffee plantations, and rich biodiversity.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Coorg — Text Check (Q1-4) & Collocations (EXERCISE) -->
+        <section id="slide-4" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">4</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Coorg: Text Check (Q1–4) &amp; Collocations</h2>
+                        <p class="text-xs text-slate-400">Thinking about the Text • Collocations Exercises 1–2</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="coorgQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+                <h3 class="text-sm font-bold text-emerald-300">Thinking about Language: Collocations (Click to Reveal)</h3>
+                <div id="collocationBox" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Part III — Tea from Assam (LECTURE) -->
+        <section id="slide-5" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">5</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Part III: Tea from Assam</h2>
+                        <p class="text-xs text-slate-400">By Arup Kumar Datta • Legends of Tea • Dhekiabari Estate</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-teal-300 mb-1">1. Train Ride &amp; 80 Crore Cups</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">Pranjol (from Assam) and Rajvir travel by train past Mariani junction. Hearing <em>"Chai-garam!"</em>, Rajvir shares that over <strong>80 crore cups</strong> of tea are drunk daily worldwide!</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">2. Two Tea Legends (China &amp; India)</h3>
+                        <p class="text-xs sm:text-sm text-slate-200"><strong>Chinese Legend:</strong> A few leaves fell into an emperor's boiling water, giving a delicious flavour. <strong>Indian Legend:</strong> Buddhist monk <em>Bodhidharma</em> cut off his eyelids to stop sleep; ten tea plants grew from them!</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-emerald-300 mb-1">3. Dhekiabari &amp; Second Flush</h3>
+                        <p class="text-xs sm:text-sm text-slate-200">At Pranjol's father's Dhekiabari Tea Estate, Rajvir impresses Mr Barua by knowing the <strong>second-flush (May–July)</strong> sprouting period yields the best tea.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#0f172a"/>
+                        <rect x="0" y="125" width="360" height="95" fill="#15803d" opacity="0.55"/>
+                        <path d="M0,155 Q180,135 360,155 L360,220 L0,220 Z" fill="#166534"/>
+                        <!-- Train -->
+                        <g class="anim-train" transform="translate(115, 85)">
+                            <rect x="0" y="0" width="130" height="32" rx="6" fill="#0284c7"/>
+                            <rect x="14" y="7" width="22" height="14" rx="2" fill="#bae6fd"/>
+                            <rect x="46" y="7" width="22" height="14" rx="2" fill="#bae6fd"/>
+                            <rect x="78" y="7" width="22" height="14" rx="2" fill="#bae6fd"/>
+                            <circle cx="25" cy="34" r="6" fill="#334155"/>
+                            <circle cx="105" cy="34" r="6" fill="#334155"/>
+                        </g>
+                        <text x="95" y="45" fill="#6ee7b7" font-size="12" font-weight="bold">Assam's Green Sea of Tea</text>
+                        <text x="95" y="198" fill="#bbf7d0" font-size="11" font-weight="bold">Second Flush: May to July</text>
+                    </svg>
+                    <p class="text-xs text-slate-400 mt-3 text-center">Rajvir's pre-trip reading turns a scenic train ride into an exciting learning journey.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Language Guide, Role Play & Teacher Notes (LECTURE) -->
+        <section id="slide-6" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">6</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Language Guide, Role Play &amp; Teacher Notes</h2>
+                        <p class="text-xs text-slate-400">Verb+Particle Compounds • -ing/-ed Adjectives • In This Lesson</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-amber-300">I. Verb + Adverb/Particle Compounds</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Words like <em>break out, set up, look down, pass on, give up</em> combine a verb and particle to form a single noun or phrasal verb—e.g., <em>outbreak, setup, downpour</em>.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">II. -ing vs -ed Adjectives</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed"><strong>-ing adjectives</strong> describe the cause (<em>"The view was amazing"</em>), while <strong>-ed adjectives</strong> describe how a person feels (<em>"Rajvir was amazed"</em>).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Speaking &amp; Writing: Role Play &amp; Tea Ad</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Enact Pranjol, Rajvir, and Mr Barua discussing tea cultivation, and design a catchy advertisement for an Assam or Coorg brand.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-teal-950/30 border border-teal-500/30 space-y-2">
+                    <h3 class="text-sm font-bold text-teal-300">In This Lesson (Teacher Notes)</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed"><strong>What We Have Done:</strong> Explored three Indian regions, collocations, and compound words. <strong>What You Can Do:</strong> Organise a cultural exhibition on food, dress, and crops across Indian states.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Assam Tea — Language Lab & Ad Task (EXERCISE) -->
+        <section id="slide-7" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center font-bold text-xs">7</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Assam Tea: Language Lab &amp; Ad Task</h2>
+                        <p class="text-xs text-slate-400">Verb+Particle Compounds • -ing/-ed Adjectives • Role Play &amp; Ad</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+                    <h3 class="text-sm font-bold text-amber-300">I. Verb + Adverb/Particle Compounds</h3>
+                    <div id="compoundExBox" class="space-y-2"></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+                    <h3 class="text-sm font-bold text-sky-300">II. -ing vs -ed Adjectives</h3>
+                    <div id="adjExBox" class="space-y-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Poem — The Trees (Stanzas 1-2) (LECTURE) -->
+        <section id="slide-8" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-lime-500/20 text-lime-300 border border-lime-500/30 flex items-center justify-center font-bold text-xs">8</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">The Trees: Breaking Free (Stanzas 1–2)</h2>
+                        <p class="text-xs text-slate-400">By Adrienne Rich • Moving Out to the Empty Forest</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-lime-500/10 text-lime-300 border border-lime-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-lime-300 mb-1">Stanza 1: An Empty Forest</h3>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">The trees inside the house are moving out into the forest—a forest that was empty all these days where no bird could sit, no insect hide, and no sun bury its feet in shadow. By morning, the forest will be full again.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <h3 class="text-sm font-bold text-amber-300 mb-1">Stanza 2: All Night Struggle</h3>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">All night, roots work to disengage themselves from veranda floor cracks; leaves strain toward the glass; twigs grow stiff; and cramped boughs shuffle under the roof like <em>newly discharged patients</em> half-dazed toward clinic doors.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 360 220" class="w-full max-w-sm rounded-xl bg-slate-950 border border-slate-800">
+                        <rect width="360" height="220" fill="#0f172a"/>
+                        <!-- Glasshouse frame -->
+                        <rect x="60" y="35" width="140" height="150" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6,4"/>
+                        <!-- Tree leaning out -->
+                        <g class="anim-sway" transform="translate(150, 185)">
+                            <rect x="-6" y="-85" width="12" height="85" fill="#78350f"/>
+                            <circle cx="0" cy="-100" r="34" fill="#22c55e" opacity="0.85"/>
+                            <circle cx="28" cy="-88" r="24" fill="#4ade80" opacity="0.8"/>
+                        </g>
+                        <circle cx="295" cy="52" r="20" fill="#fef08a"/>
+                        <text x="220" y="110" fill="#86efac" font-size="11" font-weight="bold">Open Forest →</text>
+                        <text x="72" y="205" fill="#94a3b8" font-size="11" font-weight="bold">Straining Toward the Glass</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Poem — The Trees (Stanzas 3-4) (LECTURE) -->
+        <section id="slide-9" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-lime-500/20 text-lime-300 border border-lime-500/30 flex items-center justify-center font-bold text-xs">9</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">The Trees: Glass Shatters (Stanzas 3–4)</h2>
+                        <p class="text-xs text-slate-400">Long Letters • Whispers • Moon Broken Like a Mirror</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-lime-500/10 text-lime-300 border border-lime-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-lime-300 text-sm">Stanza 3: Silent Departure</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">The poet sits inside writing long letters, scarcely mentioning the forest's departure. The night is fresh; the whole moon shines in a sky still open; the smell of leaves and lichen reaches into the rooms like a voice.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                    <h3 class="font-bold text-amber-300 text-sm">Stanza 4: Breaking the Glass</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">Her head is full of whispers that tomorrow will be silent. Suddenly, the glass breaks! The trees stumble forward into the night; winds rush to meet them; and the moon is broken like a mirror, flashing in the crown of the tallest oak.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: The Trees — Glossary, Poet Note & Homophones (LECTURE) -->
+        <section id="slide-10" class="slide-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-lime-500/20 text-lime-300 border border-lime-500/30 flex items-center justify-center font-bold text-xs">10</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">The Trees: Glossary, Poet Note &amp; Homophones</h2>
+                        <p class="text-xs text-slate-400">Vocabulary • Adrienne Rich's Symbolism • Homophones Sidebar</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-lime-500/10 text-lime-300 border border-lime-500/20 text-[11px] font-semibold">🔊 Lecture Slide</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 text-xs">
+                    <h3 class="text-sm font-bold text-lime-300">Glossary</h3>
+                    <p><strong class="text-white">Disengage:</strong> Free themselves</p>
+                    <p><strong class="text-white">Strain:</strong> Push with effort</p>
+                    <p><strong class="text-white">Boughs:</strong> Large tree branches</p>
+                    <p><strong class="text-white">Lichen:</strong> Crusty moss on bark</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/30 space-y-2">
+                    <h3 class="text-sm font-bold text-emerald-300">Poet Note: Adrienne Rich</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Rich (1929–2012) uses trees breaking out of a glasshouse both ecologically (nature reclaiming freedom) and symbolically (women/oppressed voices breaking domestic walls).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 space-y-2">
+                    <h3 class="text-sm font-bold text-indigo-300">Sidebar: Homophones</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Words sounding alike with different spellings &amp; meanings: <em>bough / bow</em>, <em>root / route</em>, <em>scent / sent</em>, <em>night / knight</em>, <em>sun / son</em>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: The Trees — Poem Check (Q1-5) (EXERCISE) -->
+        <section id="slide-11" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-lime-500/20 text-lime-300 border border-lime-500/30 flex items-center justify-center font-bold text-xs">11</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">The Trees: Poem Check (Q1–5)</h2>
+                        <p class="text-xs text-slate-400">Thinking about the Poem • Interactive Model Answers</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="treesQaBox" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- SLIDE 12: 10-Question CBSE Mastery Quiz (EXERCISE) -->
+        <section id="slide-12" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold text-xs">12</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">10-Question CBSE Mastery Quiz</h2>
+                        <p class="text-xs text-slate-400">Goa, Coorg, Assam &amp; The Trees • Instant Score</p>
+                    </div>
+                </div>
+                <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">Score: 0 / 10</span>
+            </div>
+
+            <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- SLIDE 13: CBSE Exam — Extract-Based (RTC) (EXERCISE) -->
+        <section id="slide-13" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs">13</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: Extract-Based (RTC)</h2>
+                        <p class="text-xs text-slate-400">Reference to Context across Prose &amp; Poetry</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseRtcBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SLIDE 14: CBSE Exam — Assertion & Reason (EXERCISE) -->
+        <section id="slide-14" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">14</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: Assertion &amp; Reason</h2>
+                        <p class="text-xs text-slate-400">Competency-Based Logical Reasoning Practice</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseArBox" class="space-y-4"></div>
+        </section>
+
+        <!-- SLIDE 15: CBSE Exam — 3M Short & 6M Long Answers (EXERCISE) -->
+        <section id="slide-15" class="slide-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center font-bold text-xs">15</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">CBSE Exam: 3M Short &amp; 6M Long Answers</h2>
+                        <p class="text-xs text-slate-400">Board Exam Model Answers</p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold">🔇 Exercise Slide</span>
+            </div>
+
+            <div id="cbseWrittenBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sticky bottom-0 z-30">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-bold text-white transition cursor-pointer">← Previous</button>
+            <div id="slideDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+            <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-xs font-bold text-white transition cursor-pointer">Next →</button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 15;
+        let currentSlide = 1;
+        let lectureAutoMode = false;
+        let isAudioPlaying = false;
+        let synth = window.speechSynthesis || null;
+        let allVoices = [];
+        let selectedVoice = null;
+        let currentUtterance = null;
+        let slideSpeechTimer = null;
+        let speechKeepAliveTimer = null;
+
+        // Exercise slides stay silent
+        const exerciseSlides = new Set([2, 4, 7, 11, 12, 13, 14, 15]);
+
+        const slideLectures = {
+            1: "Welcome students, to NCERT Class 10 English Chapter 5, Glimpses of India. Before you read, remember how rich India's regional traditions are. We begin Part 1, A Baker from Goa, by Lucio Rodrigues. In old Portuguese Goa, the village baker, known as a pader, was a beloved friend and guide. Children woke up to the musical jhang-jhang thud of his bamboo staff! No marriage feast was complete without sweet bread called bol, nor Christmas without cakes and bolinhas. Bakers wore a single-piece frock called kabai, wrote monthly accounts on a wall with a pencil, and their plump, jackfruit-like physique proved baking was a prosperous trade!",
+            3: "Now let us travel to Part 2, Coorg, written by Lokesh Abrol. Midway between Mysore and Mangalore lies Coorg, or Kodagu, Karnataka's smallest district—a piece of heaven with evergreen rainforests, spices, and coffee estates, best visited from September to March. The fiercely independent Kodavus are believed to have Greek or Arabic origins, seen in their traditional black coat with an embroidered waist-belt called kuppia. Coorgis are famous for hospitality and courage; India's first Army Chief, General Cariappa, was a Coorgi. Look at the Fact File on how to reach Coorg: by air via Mangalore or Bengaluru, by rail via Mysore or Hassan, and by road through scenic Karnataka highways.",
+            5: "Now let us hop on a train to Part 3, Tea from Assam, by Arup Kumar Datta. Pranjol and his classmate Rajvir are travelling towards Assam's Dhekiabari Tea Estate. Hearing a vendor call Chai-garam, Rajvir shares that over eighty crore cups of tea are drunk every day worldwide! He tells two fascinating legends: a Chinese emperor accidentally tasted tea when leaves fell into boiling water, and the Indian Buddhist monk Bodhidharma cut off his eyelids to fight sleep, from which ten tea plants grew. On arriving at Dhekiabari, Rajvir impresses Pranjol's father by knowing that the second-flush sprouting period, from May to July, yields the finest tea.",
+            6: "Let us now review the Language Guide, Speaking, Writing, and Teacher Notes for Chapter 5. First, Verb plus Adverb or Particle Compounds join words like break out or set up into compact nouns such as outbreak and setup. Second, remember the difference between -ing and -ed adjectives: -ing describes the cause, such as an amazing view, while -ed describes your feeling, such as Rajvir was amazed. In Speaking and Writing, students enact a role play at the tea estate and create a catchy tea advertisement. Finally, our Teacher Notes encourage celebrating India's cultural diversity in food, dress, and crops.",
+            8: "Welcome to the Poetry Section! Let us read The Trees by Adrienne Rich. In Stanzas 1 and 2, the trees kept indoors are quietly moving out into the forest—a forest that stood empty all these days, where no bird could sit and no sun could bury its feet in shadow. All night, the roots work to disengage themselves from cracks in the veranda floor, leaves strain toward the glass, and cramped boughs shuffle under the roof like newly discharged patients walking half-dazed toward clinic doors.",
+            9: "Now let us listen to Stanzas 3 and 4 of The Trees. Inside the house, the poet sits writing long letters, scarcely mentioning the forest's departure. The night is fresh, the whole moon shines in an open sky, and the scent of leaves and lichen drifts into the rooms like a voice. Her head is full of whispers that tomorrow will be silent. Suddenly, the glass breaks! The trees stumble forward into the night, winds rush to meet them, and the moon is broken like a mirror, flashing in the crown of the tallest oak.",
+            10: "Let us look at the Glossary, Poet Note, and Homophones Sidebar for The Trees. Key words include disengage meaning to free oneself, strain meaning push with effort, boughs meaning large tree branches, and lichen meaning crusty moss on bark. Adrienne Rich uses trees breaking out of a glasshouse as a powerful symbol—both of nature reclaiming its home and of human freedom breaking confinement. Also note the Homophones Sidebar: words that sound the same but differ in spelling and meaning, such as bough and bow, root and route, scent and sent, and night and knight."
+        };
+
+        const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+        const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+        function isIndianMaleVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (femaleBlockList.some(f => name.includes(f))) return false;
+            return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+        }
+
+        function initSpeechEngine() {
+            if (!synth) return;
+            function populateVoices() {
+                allVoices = synth.getVoices() || [];
+                const voiceSelect = document.getElementById('voiceSelect');
+                if (!voiceSelect) return;
+                voiceSelect.innerHTML = '';
+
+                const indianMales = [];
+                const otherMales = [];
+                const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+                allVoices.forEach((v, idx) => {
+                    const name = (v.name || '').toLowerCase();
+                    if (femaleBlockList.some(f => name.includes(f))) return;
+                    if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+                    else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+                });
+
+                const list = indianMales.length > 0 ? indianMales : otherMales;
+                if (list.length === 0) {
+                    allVoices.forEach((v, idx) => {
+                        if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+                            list.push({ v, idx, indian: false });
+                        }
+                    });
+                }
+
+                list.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.idx;
+                    opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+                    voiceSelect.appendChild(opt);
+                });
+
+                if (list.length > 0) {
+                    selectedVoice = list[0].v;
+                    voiceSelect.value = list[0].idx;
+                } else {
+                    selectedVoice = null;
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '👨‍🏫 Male Teacher (Default)';
+                    voiceSelect.appendChild(opt);
+                }
+            }
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+        }
+
+        function onVoiceChange() {
+            const sel = document.getElementById('voiceSelect');
+            const idx = parseInt(sel?.value);
+            if (!isNaN(idx) && allVoices[idx]) {
+                selectedVoice = allVoices[idx];
+                if (isAudioPlaying) speakLecture();
+            }
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying || lectureAutoMode) {
+                lectureAutoMode = false;
+                stopSpeaking();
+            } else {
+                lectureAutoMode = true;
+                speakLecture();
+            }
+        }
+
+        function stopSpeaking() {
+            if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+            currentUtterance = null;
+            if (synth) synth.cancel();
+            if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+            isAudioPlaying = false;
+            updateAudioBtn(false);
+        }
+
+        function updateAudioBtn(playing) {
+            const btn = document.getElementById('audioLectureBtn');
+            const icon = document.getElementById('audioPlayIcon');
+            const txt = document.getElementById('audioButtonText');
+            if (!btn || !icon || !txt) return;
+            if (playing) {
+                btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Stop Lecture';
+            } else {
+                btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+                icon.textContent = '🔊';
+                txt.textContent = 'Teacher Sound Lecture';
+            }
+        }
+
+        function speakLecture() {
+            if (!synth) return;
+            stopSpeaking();
+            if (exerciseSlides.has(currentSlide)) {
+                if (!lectureAutoMode) {
+                    alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, poem, glossary, and language guide slides.');
+                }
+                return;
+            }
+            const text = slideLectures[currentSlide];
+            if (!text) return;
+
+            const utt = new SpeechSynthesisUtterance(text);
+            currentUtterance = utt;
+            if (selectedVoice) {
+                utt.voice = selectedVoice;
+                utt.lang = selectedVoice.lang || 'en-IN';
+                utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+            } else {
+                utt.lang = 'en-IN';
+                utt.pitch = 0.72;
+            }
+            utt.rate = 0.90;
+
+            isAudioPlaying = true;
+            updateAudioBtn(true);
+
+            utt.onstart = () => {
+                if (currentUtterance !== utt) return;
+                isAudioPlaying = true;
+                updateAudioBtn(true);
+                speechKeepAliveTimer = setInterval(() => {
+                    if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+                }, 8000);
+            };
+            utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+            utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+            synth.speak(utt);
+        }
+
+        function showSlide(n) {
+            stopSpeaking();
+            currentSlide = Math.max(1, Math.min(totalSlides, n));
+            document.querySelectorAll('.slide-panel').forEach(el => el.classList.add('hidden'));
+            const active = document.getElementById('slide-' + currentSlide);
+            if (active) active.classList.remove('hidden');
+
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${Math.round((currentSlide / totalSlides) * 100)}%`;
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 1;
+            document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides;
+
+            const audioBtn = document.getElementById('audioLectureBtn');
+            if (audioBtn) audioBtn.classList.toggle('opacity-50', exerciseSlides.has(currentSlide));
+            renderDots();
+
+            if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+                slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+            }
+        }
+
+        function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+        function renderDots() {
+            const box = document.getElementById('slideDots');
+            if (!box) return;
+            box.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.onclick = () => showSlide(i);
+                btn.className = i === currentSlide
+                    ? 'w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs cursor-pointer'
+                    : 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer';
+                box.appendChild(btn);
+            }
+        }
+
+        function renderQa(id, list, prefix) {
+            document.getElementById(id).innerHTML = list.map((item, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${item.q}</p>
+                        <button type="button" onclick="document.getElementById('${prefix}-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shrink-0 cursor-pointer">Answer</button>
+                    </div>
+                    <p id="${prefix}-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${item.a}</p>
+                </div>
+            `).join('');
+        }
+
+        const goaQa = [
+            { q: 'What are the elders in Goa nostalgic about?', a: 'They fondly remember the good old Portuguese days and the famous loaves of bread.' },
+            { q: 'How did the baker mark his arrival and why were children excited?', a: 'He came with a musical "jhang, jhang" thud of his bamboo staff. Children ran out eagerly for sweet bread-bangles.' },
+            { q: 'What was the baker\'s dress called? How were his monthly accounts kept?', a: 'A single-piece long frock called kabai. Accounts were pencilled on a wall and collected at month-end.' },
+            { q: 'Why was a "jackfruit-like physical appearance" linked to prosperity?', a: 'Bakers and their families never starved—their plump build showed baking was a profitable profession.' }
+        ];
+
+        const coorgQa = [
+            { q: 'Where is Coorg situated and when is the best time to visit?', a: 'Midway between Mysore and Mangalore in Karnataka; the best season is from September to March.' },
+            { q: 'What is the story about the Kodavu people\'s descent?', a: 'They are said to be of Greek (Alexander\'s army) or Arab descent—evidenced by their kuppia coat resembling the Arab kuffia.' },
+            { q: 'Mention two facts showing the bravery of Coorgi people.', a: 'The Coorg Regiment is among the most decorated in the Indian Army, and General Cariappa (India\'s first Army Chief) was a Coorgi.' },
+            { q: 'Name two wildlife and two adventure attractions in Coorg.', a: 'Wildlife: Mahseer fish & kingfishers (plus Malabar squirrels/elephants). Adventure: River rafting & rock climbing/rappelling.' }
+        ];
+
+        const collocations = [
+            { p: 'unique + ___', a: 'unique culture / experience' },
+            { p: 'unforgettable + ___', a: 'unforgettable story' },
+            { p: 'serious + ___', a: 'serious injury / crime' },
+            { p: 'sudden + ___', a: 'sudden change / storm' },
+            { p: 'terrible + ___', a: 'terrible mistake / weather' },
+            { p: 'fast + ___', a: 'fast asleep / runner' }
+        ];
+
+        const compounds = [
+            { q: 'break + out →', a: 'outbreak (noun)' },
+            { q: 'set + up →', a: 'setup (noun)' },
+            { q: 'pour + down →', a: 'downpour (noun)' },
+            { q: 'pass + by →', a: 'passer-by (noun)' }
+        ];
+
+        const adjList = [
+            { q: 'The tea gardens looked ___ (fascinate).', a: 'fascinating' },
+            { q: 'Rajvir was ___ by the lush greenery (amaze).', a: 'amazed' },
+            { q: 'Listening to legends is ___ (interest).', a: 'interesting' },
+            { q: 'Mr Barua felt ___ at Rajvir\'s knowledge (surprise).', a: 'surprised' }
+        ];
+
+        const treesQa = [
+            { q: 'Find three things that cannot happen in a treeless forest (Stanza 1).', a: 'No bird can sit, no insect can hide, and no sun can bury its feet in shadow.' },
+            { q: 'What are the roots and leaves doing all night in Stanza 2?', a: 'Roots work to disengage from veranda floor cracks, while leaves strain toward the glass.' },
+            { q: 'What does Adrienne Rich compare the boughs to? Why?', a: 'To newly discharged patients half-dazed moving toward clinic doors—eager yet weak after long confinement.' },
+            { q: 'Why does the poet scarcely mention the trees\' departure in her letters?', a: 'Because human society often ignores quiet struggles for freedom until the glass finally shatters.' },
+            { q: 'What happens to the moon in the final stanza?', a: 'The full moon appears broken like a mirror, its pieces flashing in the crown of the tallest oak.' }
+        ];
+
+        const quizQuestions = [
+            { q: 'What is a traditional Goan baker called?', opts: ['Kabai', 'Pader', 'Bol', 'Bolinha'], ans: 1 },
+            { q: 'Which sweet bread is a must at Goan marriages?', opts: ['Bol', 'Croissant', 'Baguette', 'Roti'], ans: 0 },
+            { q: 'What was the traditional baker\'s single-piece frock called?', opts: ['Kuppia', 'Kabai', 'Kuffia', 'Kurta'], ans: 1 },
+            { q: 'Coorg is located midway between Mysore and ___', opts: ['Bengaluru', 'Mangalore', 'Goa', 'Kochi'], ans: 1 },
+            { q: 'Which river obtains its water from the hills of Coorg?', opts: ['Krishna', 'Godavari', 'Kaveri', 'Tungabhadra'], ans: 2 },
+            { q: 'Who was the first Chief of the Indian Army from Coorg?', opts: ['General Thimayya', 'General Cariappa', 'Field Marshal Manekshaw', 'General Rawat'], ans: 1 },
+            { q: 'How many cups of tea are drunk daily worldwide (per Rajvir)?', opts: ['8 crore', '80 crore', '80 lakh', '8 billion'], ans: 1 },
+            { q: 'Which period is the "second-flush" sprouting season for best tea?', opts: ['Jan–Mar', 'May–July', 'Aug–Oct', 'Nov–Dec'], ans: 1 },
+            { q: 'In "The Trees", what are cramped boughs compared to?', opts: ['Sleeping birds', 'Newly discharged patients', 'Marching soldiers', 'Falling stars'], ans: 1 },
+            { q: 'What breaks in the final stanza of "The Trees"?', opts: ['A mirror', 'The glass', 'A branch', 'A door'], ans: 1 }
+        ];
+
+        let quizAnswered = new Set();
+        let quizScore = 0;
+
+        function renderInteractiveData() {
+            renderQa('goaQaBox', goaQa, 'gqa');
+            renderQa('coorgQaBox', coorgQa, 'cqa');
+            renderQa('treesQaBox', treesQa, 'tqa');
+
+            document.getElementById('collocationBox').innerHTML = collocations.map(c => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-200">${c.p}</span>
+                    <button type="button" onclick="this.textContent='${c.a}'; this.className='px-2 py-1 rounded bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold'" class="px-2 py-1 rounded bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">Show</button>
+                </div>
+            `).join('');
+
+            document.getElementById('compoundExBox').innerHTML = compounds.map(c => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-200">${c.q}</span>
+                    <button type="button" onclick="this.textContent='${c.a}'; this.className='px-2 py-1 rounded bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold'" class="px-2 py-1 rounded bg-amber-600 text-white text-[11px] font-bold cursor-pointer">Check</button>
+                </div>
+            `).join('');
+
+            document.getElementById('adjExBox').innerHTML = adjList.map(a => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-200">${a.q}</span>
+                    <button type="button" onclick="this.textContent='${a.a}'; this.className='px-2 py-1 rounded bg-emerald-600/30 border border-emerald-500 text-emerald-200 text-[11px] font-semibold'" class="px-2 py-1 rounded bg-sky-600 text-white text-[11px] font-bold cursor-pointer">Answer</button>
+                </div>
+            `).join('');
+
+            document.getElementById('quizGrid').innerHTML = quizQuestions.map((item, qi) => `
+                <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.opts.map((opt, oi) => `
+                            <button type="button" onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-emerald-500 text-[11px] text-slate-200 cursor-pointer">${String.fromCharCode(65 + oi)}. ${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const rtcData = [
+                { t: 'RTC 1 — A Baker from Goa', q: '"Our elders are often heard reminiscing nostalgically about those good old Portuguese days..."', a: 'Why do elders recall those days fondly? Because traditional village bakers (paders) and their crisp loaves were an inseparable part of Goan community life.' },
+                { t: 'RTC 2 — Coorg', q: '"The fiercely independent people of Coorg are possibly of Greek or Arabic descent."', a: 'What piece of clothing supports the Arab theory? The long black coat with an embroidered waist-belt called kuppia, resembling the Arab kuffia.' },
+                { t: 'RTC 3 — Tea from Assam', q: '"This is the second-flush or sprouting period, isn\'t it, Mr Barua?"', a: 'What does this show about Rajvir? He had done thorough homework before his trip, impressing Pranjol\'s experienced father.' },
+                { t: 'RTC 4 — The Trees', q: '"The moon is broken like a mirror, / its pieces flash now in the crown / of the tallest oak."', a: 'Which poetic device is used? Simile ("like a mirror"), showing the shattered moonlight through the dense oak branches.' }
+            ];
+            document.getElementById('cbseRtcBox').innerHTML = rtcData.map(r => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <h3 class="text-xs font-bold text-amber-300 uppercase">${r.t}</h3>
+                    <blockquote class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 italic text-xs text-slate-200">${r.q}</blockquote>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-xs font-bold cursor-pointer">Show Answer</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl border border-slate-800">${r.a}</p>
+                </div>
+            `).join('');
+
+            const arData = [
+                { a: 'Marriage gifts in Goa are meaningless without the sweet bread known as bol.', r: 'Bread and cakes were essential to every Goan festival and family celebration.', exp: 'Both (A) and (R) are true, and (R) is the correct explanation of (A).' },
+                { a: 'Coorg is best visited between June and August.', r: 'Heavy monsoon rains pour in Coorg during June to August, keeping visitors away.', exp: '(A) is false because Sept–March is the best season; (R) is true.' },
+                { a: 'In "The Trees", the forest outside was empty while trees stood inside houses.', r: 'Humans confined trees indoors for decoration, depriving birds and insects of their natural habitat.', exp: 'Both (A) and (R) are true, and (R) is the correct explanation of (A).' }
+            ];
+            document.getElementById('cbseArBox').innerHTML = arData.map(item => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <p class="text-xs text-slate-200"><strong>Assertion (A):</strong> ${item.a}<br><strong>Reason (R):</strong> ${item.r}</p>
+                    <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1 rounded-lg bg-purple-600 text-xs font-bold cursor-pointer">Reveal Explanation</button>
+                    <p class="hidden text-xs text-emerald-200 bg-slate-950 p-2.5 rounded-xl border border-emerald-500/30">${item.exp}</p>
+                </div>
+            `).join('');
+
+            const written = [
+                { q: 'Why was the baker considered a friend, companion, and guide in Goa? (3M)', a: 'He visited twice daily, woke children with his bamboo jhang-jhang, delivered bread-bangles, and was essential for every wedding and Christmas feast.' },
+                { q: 'Contrast Pranjol and Rajvir\'s attitudes during the Assam train journey. (3M)', a: 'Having grown up on a tea estate, Pranjol remained absorbed in his detective book, whereas Rajvir was thrilled by the endless green tea gardens and shared legends.' },
+                { q: 'How does "Glimpses of India" celebrate India\'s cultural and geographical diversity? (6M)', a: 'The three parts paint a vivid mosaic: Goa showcases Indo-Portuguese baking traditions and warmth; Coorg highlights martial valour, misty coffee hills, and wildlife along the Kaveri; Assam reveals lush tea plantations and global legends—together celebrating India\'s unity in diversity.' },
+                { q: 'Explain the symbolic meaning of "The Trees" by Adrienne Rich. (6M)', a: 'On the surface, the poem depicts indoor plants breaking through glass to return to the empty forest. Deeper down, it symbolises liberation from confinement—reflecting both ecological restoration and women\'s struggle to break free from restrictive domestic spaces.' }
+            ];
+            document.getElementById('cbseWrittenBox').innerHTML = written.map((w, i) => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${w.q}</p>
+                        <button type="button" onclick="document.getElementById('cw-${i}').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">Model Answer</button>
+                    </div>
+                    <p id="cw-${i}" class="hidden text-xs text-emerald-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">${w.a}</p>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            if (quizAnswered.has(qi)) return;
+            quizAnswered.add(qi);
+            const correct = quizQuestions[qi].ans;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qi}-o-${i}`);
+                if (!b) continue;
+                b.disabled = true;
+                if (i === correct) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500 text-[11px] text-emerald-200 font-bold';
+                else if (i === oi) b.className = 'text-left px-2.5 py-1.5 rounded-lg bg-rose-600/30 border border-rose-500 text-[11px] text-rose-200 font-bold';
+            }
+            if (oi === correct) quizScore++;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechEngine();
+            renderInteractiveData();
+            showSlide(1);
+        });
+    </script>
+</body>
+</html>

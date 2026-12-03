@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('study_app_theme') === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <title>{{ $title ?? config('app.name', 'Laravel Study App') }}</title>
 
     <!-- Google Fonts / Instrument Sans -->
@@ -83,7 +93,18 @@
                     @endauth
                 </div>
 
-                <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <!-- Dark / Light Theme Toggle -->
+                    <button type="button" id="themeToggleBtn" onclick="toggleAppTheme()" class="px-2.5 py-2 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl border border-slate-700 transition-all cursor-pointer flex items-center space-x-1.5" title="Switch Dark / Light Theme" aria-label="Toggle Dark or Light Theme">
+                        <svg id="themeIconSun" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg id="themeIconMoon" class="hidden w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                        <span id="themeToggleLabel" class="hidden sm:inline">Light</span>
+                    </button>
+
                     @auth
                         <div class="hidden sm:flex items-center space-x-3 mr-2">
                             <div class="w-8 h-8 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 font-semibold flex items-center justify-center text-sm">
@@ -174,5 +195,40 @@
     <footer class="border-t border-slate-800/60 py-6 text-center text-xs text-slate-500 mb-12 sm:mb-0">
         <p>&copy; {{ date('Y') }} {{ config('app.name', 'Study App') }}. All rights reserved.</p>
     </footer>
+
+    <script>
+        function syncThemeToggleUI() {
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            const sun = document.getElementById('themeIconSun');
+            const moon = document.getElementById('themeIconMoon');
+            const label = document.getElementById('themeToggleLabel');
+            const meta = document.querySelector('meta[name="theme-color"]');
+
+            if (sun) sun.classList.toggle('hidden', isLight);
+            if (moon) moon.classList.toggle('hidden', !isLight);
+            if (label) label.textContent = isLight ? 'Dark' : 'Light';
+            if (meta) meta.setAttribute('content', isLight ? '#f8fafc' : '#4f46e5');
+        }
+
+        function toggleAppTheme() {
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            const nextTheme = isLight ? 'dark' : 'light';
+
+            if (nextTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+
+            try {
+                localStorage.setItem('study_app_theme', nextTheme);
+            } catch (e) {}
+
+            syncThemeToggleUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', syncThemeToggleUI);
+        syncThemeToggleUI();
+    </script>
 </body>
 </html>
