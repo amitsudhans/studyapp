@@ -379,7 +379,7 @@ class QuestionController extends Controller
                     $name = trim($ans['name'] ?? '');
                     $prompt = trim($ans['prompt'] ?? '');
                     if ($name !== '' || $prompt !== '') {
-                        if ($count >= 5) {
+                        if ($count >= 10) {
                             break;
                         }
 
@@ -641,7 +641,7 @@ class QuestionController extends Controller
                     $name = trim($ans['name'] ?? '');
                     $prompt = trim($ans['prompt'] ?? '');
                     if ($name !== '' || $prompt !== '') {
-                        if ($count >= 5) {
+                        if ($count >= 10) {
                             break;
                         }
 

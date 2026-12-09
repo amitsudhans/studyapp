@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminExamController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChapterController;
@@ -92,6 +93,11 @@ Route::middleware('auth')->group(function () {
 
     // Student Exam Attempt Route
     Route::post('/student/exams/{exam}/submit', [StudentExamController::class, 'submit'])->name('student.exams.submit');
+
+    // Admin Exams Standard Tree (Accessible to all Students, Admins, and Teachers)
+    Route::get('/admin-exams', [AdminExamController::class, 'index'])->name('admin-exams.index');
+    Route::get('/admin-exams/{exam}/attempt', [AdminExamController::class, 'attempt'])->name('admin-exams.attempt');
+    Route::get('/admin-exams/{exam}/results', [AdminExamController::class, 'results'])->name('admin-exams.results');
 
     // Chat & Notification Routes
     Route::get('/chat/contacts', [ChatController::class, 'contacts'])->name('chat.contacts');

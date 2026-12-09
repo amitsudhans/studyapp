@@ -1101,7 +1101,7 @@
                             </div>
                             <p class="text-slate-300 leading-relaxed text-[11px]">
                                 • Provide a reading passage, real-world case study, lab experiment observation, or data excerpt in the <strong>Question / Passage</strong> field above.<br>
-                                • Create <strong>3 to 5 sub-questions</strong> below testing critical analysis based strictly on the passage.<br>
+                                • Create <strong>3 to 10 sub-questions</strong> below testing critical analysis based strictly on the passage.<br>
                                 • Each sub-question carries <strong>1 mark</strong> and is <strong>auto-graded</strong> against the student's selected choice.
                             </p>
                         </div>
@@ -1450,7 +1450,7 @@
                             </div>
                             <p class="text-slate-300 leading-relaxed text-[11px]">
                                 • Provide a reading passage, real-world case study, lab experiment observation, or data excerpt in the <strong>Question / Passage</strong> field above.<br>
-                                • Create <strong>3 to 5 sub-questions</strong> below testing critical analysis based strictly on the passage.<br>
+                                • Create <strong>3 to 10 sub-questions</strong> below testing critical analysis based strictly on the passage.<br>
                                 • Each sub-question carries <strong>1 mark</strong> and is <strong>auto-graded</strong> against the student's selected choice.
                             </p>
                         </div>
@@ -2110,7 +2110,7 @@
                     renderDiagramPins(prefix);
                 } else if (val === 9) {
                     container.classList.remove('hidden');
-                    if (label) label.textContent = '📚 Case-Based Sub-Questions (3 to 5 Sub-Questions)';
+                    if (label) label.textContent = '📚 Case-Based Sub-Questions (3 to 10 Sub-Questions)';
                     if (hint) hint.textContent = 'Enter Sub-Question Prompt, Correct Answer, and Comma-Separated Choices. (1 mark per sub-question)';
 
                     const marksHint = document.getElementById(prefix + '_marks_hint');
@@ -2131,7 +2131,7 @@
                         const removePinBtn = document.getElementById(prefix + '_ans_remove_pin_btn_' + i);
                         if (removePinBtn) removePinBtn.classList.add('hidden');
 
-                        if (i < 5) {
+                        if (i < 10) {
                             if (slot) {
                                 slot.classList.remove('hidden');
                                 slot.className = 'flex flex-col md:flex-row md:items-center gap-3 bg-slate-950 p-3.5 rounded-xl border border-blue-500/20';
@@ -2379,9 +2379,9 @@
                     }
                     renderDiagramPins(prefix);
                 } else if (typeVal === 9) {
-                    // Case-Based / Source-Based: 1 mark per sub-question (3 to 5)
+                    // Case-Based / Source-Based: 1 mark per sub-question (3 to 10)
                     let count = 0;
-                    for (let i = 0; i < 5; i++) {
+                    for (let i = 0; i < 10; i++) {
                         const inp = document.getElementById(prefix + '_ans_' + i + '_name');
                         const promptInp = document.getElementById(prefix + '_ans_' + i + '_prompt');
                         if ((inp && inp.value.trim() !== '') || (promptInp && promptInp.value.trim() !== '')) {

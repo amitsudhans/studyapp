@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 3 English - Chapter 12: Chandrayaan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes rocketHover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(0.9); opacity: 0.85; }
+      50% { transform: scaleY(1.15); opacity: 1; }
+    }
+    .rocket-hover { animation: rocketHover 2.6s ease-in-out infinite; }
+    .flame-flicker { transform-origin: 100px 142px; animation: flameFlicker 0.6s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-sky-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 3 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Chapter 12: Chandrayaan
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 11
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-emerald-400 transition-all duration-300" style="width: 9.09%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Curiosity, Rockets & Chandrayaan-3 (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Reading &amp; Vocabulary
+            </span>
+            <span class="text-xs text-slate-400">Chapter 12 — Curiosity, Rockets &amp; Chandrayaan-3</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Chandrayaan-3: Curiosity Takes India to the Moon!
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Humans have always looked up with <strong class="text-amber-300">curiosity</strong>! India's brave scientists at <strong class="text-sky-300">ISRO</strong> built powerful <strong class="text-emerald-300">rockets</strong> and sent <strong class="text-white">Chandrayaan-3</strong> safely to the Moon's South Pole in 2023—making every Indian proud!
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-sky-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">New Words</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Curiosity:</strong> eager desire to learn &amp; know</li>
+                    <li>• <strong>Rocket:</strong> spacecraft launched into space</li>
+                    <li>• <strong>Astronaut:</strong> trained space traveller</li>
+                    <li>• <strong>Crater:</strong> bowl-shaped pit on the Moon</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">10-Day Moon Trip</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    What would you pack? <em>Spacesuit, oxygen, water, dry food, torch, camera, and a notebook!</em>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-sky-500/15 via-slate-900 to-indigo-500/20 border border-sky-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48">
+                  <circle cx="154" cy="48" r="22" fill="#e2e8f0" opacity="0.85" />
+                  <circle cx="148" cy="44" r="4" fill="#94a3b8" />
+                  <circle cx="160" cy="54" r="3" fill="#94a3b8" />
+                  <!-- Rocket -->
+                  <g class="rocket-hover">
+                    <path d="M100 32 C118 54, 122 96, 118 136 L82 136 C78 96, 82 54, 100 32 Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="2.5" />
+                    <circle cx="100" cy="78" r="10" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2" />
+                    <polygon points="82,116 64,140 82,136" fill="#f97316" />
+                    <polygon points="118,116 136,140 118,136" fill="#10b981" />
+                    <polygon points="90,136 110,136 100,164" fill="#fbbf24" class="flame-flicker" />
+                  </g>
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-sky-200/90 tracking-wide">
+                  Chandrayaan-3 • Pride of India
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Chandrayaan & 10-Day Moon Trip (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think &amp; Speak
+            </span>
+            <span class="text-xs text-slate-400">Chandrayaan-3, Moon Trip &amp; Travel</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Chandrayaan-3, 10-Day Moon Trip &amp; Travel Check
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Articles (a/an), Blends & Moon Writing (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn &amp; Write
+            </span>
+            <span class="text-xs text-slate-400">Articles (a/an), Blends (sk-, sw-, sp-, st-) &amp; Moon</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Articles (a vs. an), Consonant Blends &amp; Describing the Moon
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">1. Articles: a vs. an</h3>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• <strong>a</strong> before consonant sounds: <em>a rocket, a star, a uniform</em></li>
+                <li>• <strong>an</strong> before vowel sounds (a, e, i, o, u): <em>an astronaut, an orbit, an hour</em></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-purple-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-purple-300">2. Blends: sk-, sw-, sp-, st-</h3>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• <strong>sk-:</strong> <em>sky, skip</em> • <strong>sw-:</strong> <em>swim, swing</em></li>
+                <li>• <strong>sp-:</strong> <em>space, spin</em> • <strong>st-:</strong> <em>star, step</em></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">3. Draw &amp; Describe the Moon</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Draw a bright Moon with craters and write 3–4 lines about its shape, silver glow, and peaceful night light!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Articles (a/an) & Blends Lab (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Articles (a/an) &amp; Blends Lab
+            </span>
+            <span class="text-xs text-slate-400">Let us Learn &amp; Write</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: a vs. an, Blends &amp; Moon Description
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Days, Ordinals & Chandrayaan Chart (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Fun with Words, Do &amp; Explore
+            </span>
+            <span class="text-xs text-slate-400">Days, Ordinal Numbers, Chart &amp; Moon Songs</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Days of the Week, Ordinals, Chart &amp; Mother-Tongue Songs
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">1. Days &amp; Ordinal Numbers</h3>
+              <ul class="text-xs text-slate-300 space-y-0.5">
+                <li>• Sunday (<strong>1st / First</strong>)</li>
+                <li>• Monday (<strong>2nd / Second</strong>)</li>
+                <li>• Tuesday (<strong>3rd / Third</strong>)</li>
+                <li>• Wednesday (<strong>4th / Fourth</strong>)</li>
+                <li>• Thursday (<strong>5th / Fifth</strong>)</li>
+                <li>• Friday (<strong>6th / Sixth</strong>)</li>
+                <li>• Saturday (<strong>7th / Seventh</strong>)</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">2. Do: Chandrayaan-3 Chart</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Collect newspaper/magazine clippings and photos of the rocket launch, Vikram lander, and Pragyan rover to build a group class chart!</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">3. Explore: Moon Songs</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Share a traditional Moon song or lullaby in your mother tongue—like <em>"Chanda Mama Door Ke"</em> or <em>"Nila Nila Odi Vaa"</em>!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Days, Ordinals & Mother-Tongue Check (Exercise) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Days, Ordinals &amp; Chandrayaan Chart
+            </span>
+            <span class="text-xs text-slate-400">Fun with Words, Do &amp; Explore</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Days of the Week, Ordinals &amp; Moon Songs Check
+          </h2>
+
+          <div id="ex6-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Self-Assessment & Travel Sharing (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Self Assessment &amp; Travel
+            </span>
+            <span class="text-xs text-slate-400">Learner Self-Evaluation</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Self-Assessment Checklist &amp; Travel Reflection
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Tick What You Can Do Confidently</h3>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can explain what Chandrayaan-3 achieved for India.</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can choose 'a' or 'an' correctly by starting sound.</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can spell days of the week and ordinal numbers (1st–7th).</label>
+              <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 cursor-pointer"><input type="checkbox" class="accent-emerald-400"> I can share a Moon song or story in my mother tongue.</label>
+            </div>
+
+            <div id="ex7-cards" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Chapter 12
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-sky-500/10 border-l-4 border-sky-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "On a Wednesday afternoon, a tall rocket soared into the sky. An astronaut waved goodbye as Chandrayaan carried India's dream to the Moon!"
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 11;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 6, 7, 8, 9, 10, 11
+    const exerciseSlides = new Set([2, 4, 6, 7, 8, 9, 10, 11]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 3 English, Chapter 12, Chandrayaan! Curiosity inspires great discoveries. India's scientists at ISRO built powerful rockets and landed Chandrayaan-3 safely near the Moon's South Pole in 2023! Imagine packing for a ten-day Moon trip—you would need a spacesuit, oxygen, water, and a camera!",
+      3: "Now let us learn Indefinite Articles a and an, consonant blends, and Moon writing! Use a before consonant sounds like a rocket, and an before vowel sounds like an astronaut or an orbit. Practise s-k, s-w, s-p, and s-t blends, and describe the Moon's bright silver glow!",
+      5: "Finally, in Fun with Words, Do, and Explore, revise all seven days of the week with their ordinal numbers from First to Seventh, create a group class chart with Chandrayaan-3 clippings, and share a traditional Moon song or story in your mother tongue!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all space mission, grammar, and chart lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-sky-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-xs font-semibold border border-sky-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Think & Speak
+    makeCards("ex2-cards", [
+      { q: "Which Indian space agency launched Chandrayaan-3?", a: "ISRO (Indian Space Research Organisation)." },
+      { q: "List 4 essential items for a 10-day Moon trip.", a: "Spacesuit, oxygen cylinder, water, dry space food (and torch/camera)." },
+      { q: "What is a bowl-shaped pit on the Moon's surface called?", a: "A crater." },
+      { q: "Speak Prompt: Share one feeling when travelling far from home.", a: "Open response: e.g., 'I felt excited seeing new hills, yet I missed my home and family.'" }
+    ]);
+
+    // Slide 4: Articles & Blends Lab
+    makeCards("ex4-cards", [
+      { q: "Fill in 'a' or 'an': '______ astronaut flew in ______ tall rocket.'", a: "An; a" },
+      { q: "Fill in 'a' or 'an': 'It took ______ hour to reach ______ orbit.'", a: "an (silent 'h' starts with vowel sound!); an" },
+      { q: "Form one word each with sk-, sw-, sp-, st-.", a: "sk-: sky/skip, sw-: swim/swing, sp-: space/spin, st-: star/step." },
+      { q: "Write 2 sentences describing the Moon.", a: "The Moon is round and glows softly with silver light at night. Its surface has dusty plains and deep craters." }
+    ]);
+
+    // Slide 6: Days, Ordinals & Moon Songs Check
+    makeCards("ex6-cards", [
+      { q: "Which is the 3rd (Third) day of the week if Sunday is 1st?", a: "Tuesday." },
+      { q: "Write the ordinal number for Thursday (5th) and Saturday (7th).", a: "Thursday = Fifth (5th); Saturday = Seventh (7th)." },
+      { q: "What items go on a Chandrayaan-3 Group Chart?", a: "Rocket launch clippings, Vikram lander & Pragyan rover pictures, and short fact captions." },
+      { q: "Name one Moon song or lullaby in an Indian language.", a: "'Chanda Mama Door Ke' (Hindi) or 'Nila Nila Odi Vaa' (Tamil)." }
+    ]);
+
+    // Slide 7: Travel Reflection
+    makeCards("ex7-cards", [
+      { q: "Why is curiosity important for young learners and scientists?", a: "Curiosity makes us ask questions, explore new ideas, and invent amazing things like rockets." },
+      { q: "How do group chart activities help classmates learn together?", a: "Everyone shares clippings, draws neatly, and learns teamwork." }
+    ]);
+
+    // Slide 8: 10-MCQ Quiz
+    const quizData = [
+      { q: "Which mission landed near the Moon's South Pole in 2023?", opts: ["Apollo 1", "Chandrayaan-3", "Voyager", "Sputnik"], ans: 1 },
+      { q: "What do we call a trained space traveller?", opts: ["Pilot", "Astronaut", "Sailor", "Driver"], ans: 1 },
+      { q: "Choose 'a' or 'an': '______ astronaut wears a spacesuit.'", opts: ["A", "An", "Two", "Many"], ans: 1 },
+      { q: "Choose 'a' or 'an': 'India launched ______ powerful rocket.'", opts: ["a", "an", "the", "few"], ans: 0 },
+      { q: "Choose 'a' or 'an': 'Wait for ______ hour before launch.'", opts: ["a", "an", "two", "no"], ans: 1 },
+      { q: "Which word starts with the 'sw-' blend?", opts: ["sky", "spin", "swing", "star"], ans: 2 },
+      { q: "If Sunday is the 1st day, which is the 4th (Fourth) day?", opts: ["Tuesday", "Wednesday", "Thursday", "Friday"], ans: 1 },
+      { q: "What is the ordinal word for 6th?", opts: ["Five", "Six", "Sixth", "Seventh"], ans: 2 },
+      { q: "What are bowl-shaped pits on the Moon called?", opts: ["Valleys", "Craters", "Rivers", "Forests"], ans: 1 },
+      { q: "Which quality makes scientists ask 'Why?' and 'How?'", opts: ["Curiosity", "Laziness", "Anger", "Fear"], ans: 0 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 9: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "On which day of the week did the rocket soar into the sky?", a: "Wednesday." },
+      { q: "Who waved goodbye?", a: "An astronaut." },
+      { q: "Pick out both indefinite articles ('a' and 'an') from the extract.", a: "a (a Wednesday afternoon / a tall rocket); An (An astronaut)." },
+      { q: "Pick out a 'sk-' blend word from the extract.", a: "sky" }
+    ]);
+
+    // Slide 10: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): We write 'an astronaut' and 'a rocket'. | Reason (R): 'An' is used before words starting with a vowel sound, while 'a' is used before consonant sounds.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): We write 'an uniform' because 'u' is a vowel letter. | Reason (R): 'Uniform' starts with a 'yoo' consonant sound, so it takes 'a uniform'.",
+        a: "(A) is false, but (R) is true."
+      },
+      {
+        q: "Assertion (A): Chandrayaan-3 inspired millions of Indian children. | Reason (R): Its successful landing near the Moon's South Pole showed the power of curiosity and science.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 11: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Explain when to use 'a' and 'an' with three examples each.",
+        a: "Use 'a' before singular nouns starting with a consonant sound (a rocket, a star, a uniform). Use 'an' before singular nouns starting with a vowel sound (an astronaut, an orbit, an hour)."
+      },
+      {
+        q: "[3 Marks] Write the 7 days of the week in order along with their ordinal numbers (1st to 7th).",
+        a: "1st Sunday, 2nd Monday, 3rd Tuesday, 4th Wednesday, 5th Thursday, 6th Friday, 7th Saturday."
+      },
+      {
+        q: "[5 Marks] Write a short paragraph (5 sentences) describing the Moon and what you would pack for a 10-day Moon trip.",
+        a: "The Moon shines softly in the dark night sky with a silvery glow. Sometimes it looks like a thin curved crescent, and on a Full Moon night it looks bright and round. Its surface is covered with grey dust and deep craters. If I went on a 10-day Moon trip, I would pack a spacesuit, oxygen tanks, water, dry space food, a torch, and a camera to click photos of Earth!"
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-sky-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

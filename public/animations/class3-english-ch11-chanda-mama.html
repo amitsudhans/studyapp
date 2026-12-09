@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 3 English - Chapter 11: Chanda Mama Counts the Stars</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .twinkle { animation: twinkle 2s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 3 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Chapter 11: Chanda Mama Counts the Stars
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 10
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-400 via-sky-400 to-amber-400 transition-all duration-300" style="width: 10%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Moon, Stars & Counting Story (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Reading &amp; Vocabulary
+            </span>
+            <span class="text-xs text-slate-400">Chapter 11 — Moon, Stars &amp; Counting</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Chanda Mama Counts the Stars
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Every night, dear <strong class="text-amber-300">Chanda Mama</strong> (Uncle Moon) tries to count the <strong class="text-sky-300">countless stars</strong> twinkling in the dark sky—but he keeps losing count because there are billions of them! Just like grains of sand or drops of rain, stars are <strong class="text-indigo-300">uncountable</strong>.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-indigo-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">New Words</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Countless:</strong> too many to count</li>
+                    <li>• <strong>Full Moon:</strong> bright round moon</li>
+                    <li>• <strong>Glimmer:</strong> shine with a faint, soft light</li>
+                    <li>• <strong>Night Sky:</strong> dark sky full of stars</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Moon in Local Languages</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Hindi: <em>Chanda Mama / Chand</em> • Tamil: <em>Nila</em> • Kannada: <em>Chandira</em> • Marathi: <em>Chandoba</em>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-indigo-500/20 via-slate-900 to-sky-500/15 border border-indigo-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <!-- Smiling Moon -->
+                  <circle cx="98" cy="96" r="42" fill="#fde68a" stroke="#fbbf24" stroke-width="3" />
+                  <circle cx="84" cy="88" r="4" fill="#1e293b" />
+                  <circle cx="112" cy="88" r="4" fill="#1e293b" />
+                  <path d="M86 106 Q98 118 110 106" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+                  <!-- Twinkling Stars -->
+                  <polygon points="38,48 42,56 50,57 44,63 46,71 38,67 30,71 32,63 26,57 34,56" fill="#fef08a" class="twinkle" />
+                  <polygon points="158,54 162,62 170,63 164,69 166,77 158,73 150,77 152,69 146,63 154,62" fill="#fef08a" class="twinkle" />
+                  <polygon points="154,136 158,144 166,145 160,151 162,159 154,155 146,159 148,151 142,145 150,144" fill="#bae6fd" class="twinkle" />
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-indigo-200/90 tracking-wide">
+                  Countless Stars &amp; Chanda Mama
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Moon Names & Night Sky (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Moon Names, Uncountable Things &amp; Night Sky</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Chanda Mama, Moon Names &amp; Uncountable Things
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Location Words (here/there) & Countable/Uncountable (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Learn, Listen &amp; Write
+            </span>
+            <span class="text-xs text-slate-400">here vs. there, Countable/Uncountable &amp; Dialogue</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Location Words (here / there) &amp; Countable vs. Uncountable
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">1. Location: here vs. there</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                <li>• <strong>here:</strong> near the speaker (<em>Sit <strong>here</strong> beside me.</em>)</li>
+                <li>• <strong>there:</strong> far from the speaker (<em>Look! The Moon is <strong>there</strong> in the sky!</em>)</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300">2. Countable vs. Uncountable</h3>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• <strong>Countable:</strong> books, apples, pencils, moons</li>
+                <li>• <strong>Uncountable:</strong> stars (in the sky), sand, water, milk, hair</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">3. Full Moon Night Dialogue</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Complete conversations between family members admiring the bright round Full Moon on a clear night!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: here/there & Countable Sorting Lab (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • here/there &amp; Countable Sorting
+            </span>
+            <span class="text-xs text-slate-400">Let us Learn &amp; Listen</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: here vs. there &amp; Countable vs. Uncountable
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Project: Sun, Moon & Star Wind Chimes (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Do &amp; Project Work
+            </span>
+            <span class="text-xs text-slate-400">DIY Craft: Sun, Moon &amp; Star Wind Chimes</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Making Sun, Moon &amp; Star Wind Chimes
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">Materials Needed</h3>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                <li>• Thick coloured chart paper or old cardboard</li>
+                <li>• A paper plate or stick as the top hanger</li>
+                <li>• Yarn / string, safe scissors, glue &amp; glitter/crayons</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">4 Easy Craft Steps</h3>
+              <ol class="text-xs sm:text-sm text-slate-300 space-y-1">
+                <li>1. Cut out shapes of a Sun, Crescent Moon, and Stars.</li>
+                <li>2. Colour and decorate both sides brightly.</li>
+                <li>3. Punch small holes and tie them onto strings of different lengths.</li>
+                <li>4. Hang all strings from your top ring or stick near a window!</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Wind Chimes & Full Moon Check (Exercise) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Full Moon Dialogue &amp; Wind Chimes
+            </span>
+            <span class="text-xs text-slate-400">Let us Write &amp; Do</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Full Moon Night Dialogue &amp; Wind Chimes Check
+          </h2>
+
+          <div id="ex6-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Chapter 11
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-indigo-500/10 border-l-4 border-indigo-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "Chanda Mama looked at the countless stars up there in the night sky. 'Come sit here on the terrace, little one, and see the bright full moon!' said Grandmother."
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 10;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 6, 7, 8, 9, 10
+    const exerciseSlides = new Set([2, 4, 6, 7, 8, 9, 10]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 3 English, Chapter 11, Chanda Mama Counts the Stars! Every night, Chanda Mama tries to count the countless twinkling stars in the sky, but there are too many! Learn local names for the Moon like Chanda Mama, Nila, and Chandoba, and spot uncountable things in nature!",
+      3: "Now let us learn Location Words, here and there! Use here for a place near you, and there for a place farther away. Also sort Countable items like books and pencils from Uncountable things like stars, sand, and water, and practise a dialogue on a Full Moon night!",
+      5: "Finally, in Project Work, let us craft Sun, Moon, and Star Wind Chimes! Cut bright Sun, Crescent Moon, and Star shapes from chart paper, colour both sides, tie them to strings of different lengths, and hang them near a window!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all story, grammar, and project lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-indigo-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 text-xs font-semibold border border-indigo-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Let us Think
+    makeCards("ex2-cards", [
+      { q: "Why could Chanda Mama not finish counting the stars?", a: "Because there are countless stars in the night sky and he kept losing count!" },
+      { q: "Name the Moon in two Indian languages.", a: "Chanda Mama / Chand (Hindi), Nila (Tamil), Chandoba (Marathi), or Chandira (Kannada)." },
+      { q: "Name three uncountable things in nature.", a: "Stars in the sky, grains of sand on a beach, and drops of water." },
+      { q: "What makes the night sky look bright on a Full Moon night?", a: "The big round Full Moon shining brightly along with twinkling stars." }
+    ]);
+
+    // Slide 4: here/there & Countable Sorting Lab
+    makeCards("ex4-cards", [
+      { q: "Fill in 'here' or 'there': 'Come ______ and sit beside me on the mat.'", a: "here (near the speaker)." },
+      { q: "Fill in 'here' or 'there': 'Look up! The bright star is shining over ______.'", a: "there (far from the speaker)." },
+      { q: "Sort into Countable vs. Uncountable: apples, sand, pencils, milk, stars, books.", a: "Countable: apples, pencils, books | Uncountable: sand, milk, stars (in the sky)." },
+      { q: "Use 'there' in a sentence about the night sky.", a: "Look! There are countless stars twinkling in the dark sky." }
+    ]);
+
+    // Slide 6: Full Moon Dialogue & Wind Chimes Check
+    makeCards("ex6-cards", [
+      { q: "Complete Dialogue: Child: 'Look at the moon tonight!' Parent: '______'", a: "'Yes, it is a bright Full Moon! Come, let us count the stars together.'" },
+      { q: "Name three shapes you cut out for the Sky Wind Chimes.", a: "Sun, Crescent Moon, and Stars." },
+      { q: "Why do we tie the shapes with strings of different lengths?", a: "So they hang neatly at different levels and sway gently in the breeze." },
+      { q: "Where is a good place to hang your Wind Chimes?", a: "Near a window or balcony where a gentle breeze can move them." }
+    ]);
+
+    // Slide 7: 10-MCQ Quiz
+    const quizData = [
+      { q: "Who tries to count the stars in Chapter 11?", opts: ["Suraj", "Chanda Mama", "Badal", "Madhu"], ans: 1 },
+      { q: "What does 'countless' mean?", opts: ["Zero", "Too many to count", "Only five", "Very small"], ans: 1 },
+      { q: "Which word is used for a place NEAR the speaker?", opts: ["there", "here", "far", "away"], ans: 1 },
+      { q: "Which word is used for a place FAR from the speaker?", opts: ["here", "there", "near", "beside"], ans: 1 },
+      { q: "Which of these is UNCOUNTABLE?", opts: ["pencil", "sand", "apple", "book"], ans: 1 },
+      { q: "Which of these is COUNTABLE?", opts: ["water", "milk", "notebook", "sand"], ans: 2 },
+      { q: "What is the Moon called in Tamil?", opts: ["Nila", "Surya", "Tara", "Megh"], ans: 0 },
+      { q: "On a Full Moon night, the Moon looks:", opts: ["Completely dark", "Bright and round", "Square", "Invisible"], ans: 1 },
+      { q: "Which shapes are used in the Chapter 11 Wind Chimes craft?", opts: ["Cars & buses", "Sun, Moon & Stars", "Cups & spoons", "Bricks"], ans: 1 },
+      { q: "What makes a wind chime sway gently?", opts: ["Breeze / wind", "Heavy stones", "Glue", "Darkness"], ans: 0 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 8: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "What did Chanda Mama look at in the night sky?", a: "The countless stars." },
+      { q: "Where did Grandmother invite the child to sit?", a: "Here on the terrace." },
+      { q: "Pick out both location words ('here' and 'there') from the extract.", a: "there (up there in the night sky); here (sit here on the terrace)." },
+      { q: "What did Grandmother ask the child to see?", a: "The bright full moon." }
+    ]);
+
+    // Slide 9: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): We use 'here' to point to something far away in the sky. | Reason (R): 'Here' refers to a place near the speaker, while 'there' refers to a distant place.",
+        a: "(A) is false, but (R) is true."
+      },
+      {
+        q: "Assertion (A): Stars in the night sky and grains of sand are uncountable. | Reason (R): There are so many of them that we cannot count them one by one.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): Hanging Sun, Moon, and Star wind chimes near a window helps them move. | Reason (R): Moving air (breeze) gently sways light paper shapes.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 10: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Explain the difference between 'here' and 'there' with one sentence each.",
+        a: "'Here' shows a place near the speaker (Please keep your books here). 'There' shows a place farther away from the speaker (Look at the stars shining up there)."
+      },
+      {
+        q: "[3 Marks] Sort these into Countable and Uncountable: pencils, water, books, sand, apples, stars.",
+        a: "Countable: pencils, books, apples | Uncountable: water, sand, stars (in the sky)."
+      },
+      {
+        q: "[5 Marks] Write a 4-line Dialogue on a Full Moon Night between a child and Grandmother, and list 3 steps to make Sun, Moon & Star Wind Chimes.",
+        a: "Dialogue: Child: 'Grandmother, look how round and bright the Moon is tonight!' Grandmother: 'Yes, dear! Tonight is a Full Moon night.' Child: 'Can we count all the stars?' Grandmother: 'There are countless stars, so let us just enjoy their glimmer!' Wind Chimes Steps: (1) Cut Sun, Moon, and Star shapes from thick paper and colour both sides. (2) Tie each shape with strings of different lengths. (3) Hang the strings from a paper plate or stick near a breezy window."
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-indigo-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

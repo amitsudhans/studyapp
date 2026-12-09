@@ -165,8 +165,10 @@ class DashboardController extends Controller
 
             $studentExamsQuery = Exam::query();
             if (! empty($stdIds)) {
-                $studentExamsQuery->whereHas('standards', function ($query) use ($stdIds) {
-                    $query->whereIn('standards.id', $stdIds);
+                $studentExamsQuery->where(function ($q) use ($stdIds) {
+                    $q->whereHas('standards', function ($query) use ($stdIds) {
+                        $query->whereIn('standards.id', $stdIds);
+                    })->orWhereIn('standard_id', $stdIds);
                 });
             } else {
                 $studentExamsQuery->whereRaw('1 = 0');

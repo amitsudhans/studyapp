@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 3 English - Chapter 10: Day and Night</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.85; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .sun-pulse { transform-origin: 70px 76px; animation: sunPulse 2.6s ease-in-out infinite; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-[#070d18] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500/30">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-[#0c1526]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold tracking-wide uppercase">
+          NCERT Class 3 • English
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          Chapter 10: Day and Night
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1 text-xs">
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Teacher Voice:</span>
+          <select id="voiceSelect" onchange="onVoiceChange()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:ring-1 focus:ring-emerald-500 outline-none max-w-[160px] sm:max-w-[220px] truncate" title="Select Indian Male Teacher Voice">
+            <option value="">Detecting Male Voice...</option>
+          </select>
+        </div>
+        <button id="audioLectureBtn" onclick="toggleAudio()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-sm cursor-pointer" title="Listen to Indian Male Teacher Lecture">
+          <span id="audioPlayIcon">🔊</span>
+          <span id="audioButtonText">Teacher Sound Lecture</span>
+        </button>
+        <span id="slideCounter" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono font-semibold border border-slate-700">
+          1 / 11
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 via-sky-400 to-indigo-400 transition-all duration-300" style="width: 9.09%"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex items-center">
+    <div class="w-full">
+
+      <!-- SLIDE 1: Street Scene: Dustbins, Ramp & Carts (Lecture) -->
+      <section class="slide active" data-slide="1">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Picture Reading &amp; Discussion
+            </span>
+            <span class="text-xs text-slate-400">Chapter 10 — Street Scene Observation</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Our Street Scene: Cleanliness, Care &amp; Daily Life
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Look closely at a lively Indian street scene! We see <strong class="text-emerald-300">two dustbins</strong> keeping the street clean, <strong class="text-sky-300">accessibility aids</strong> like ramps and wheelchairs helping everyone move easily, children with toys, <strong class="text-amber-300">bullock-carts</strong>, and friendly animals!
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Two Dustbins Purpose</h3>
+                  <ul class="text-xs sm:text-sm text-slate-300 space-y-1">
+                    <li>• <strong>Green Bin:</strong> wet waste (fruit peels, leaves)</li>
+                    <li>• <strong>Blue Bin:</strong> dry waste (paper, plastic, cans)</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-sky-500/30">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">Accessibility Aids</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <strong>Ramps, wheelchairs, and white canes</strong> help people with disabilities travel safely and independently.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-slate-900 to-sky-500/15 border border-emerald-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48 float-slow">
+                  <!-- Green Dustbin -->
+                  <rect x="42" y="74" width="46" height="68" rx="6" fill="#10b981" stroke="#a7f3d0" stroke-width="2" />
+                  <rect x="38" y="64" width="54" height="10" rx="3" fill="#059669" />
+                  <text x="65" y="112" text-anchor="middle" fill="#022c22" font-size="10" font-weight="bold">WET</text>
+                  <!-- Blue Dustbin -->
+                  <rect x="112" y="74" width="46" height="68" rx="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2" />
+                  <rect x="108" y="64" width="54" height="10" rx="3" fill="#0284c7" />
+                  <text x="135" y="112" text-anchor="middle" fill="#082f49" font-size="10" font-weight="bold">DRY</text>
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-emerald-200/90 tracking-wide">
+                  Sort Waste • Keep Streets Clean!
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Think: Street Scene & Dustbins (Exercise) -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Picture Reading Check
+            </span>
+            <span class="text-xs text-slate-400">Dustbins, Accessibility &amp; Street Scene</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Street Scene, Dustbins &amp; Accessibility Check
+          </h2>
+
+          <div id="ex2-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Day, Night & Sun Poem (Lecture) -->
+      <section class="slide" data-slide="3">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Poem &amp; Let us Think
+            </span>
+            <span class="text-xs text-slate-400">Day, Night, the Sun &amp; Living Things</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Day, Night &amp; The Bright Sun
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                When the <strong class="text-amber-300">Sun</strong> rises in the east, it brings warm light for <strong class="text-emerald-300">plants, animals, and people</strong> to grow and work! When the Sun sets in the west, gentle <strong class="text-indigo-300">night</strong> arrives with the glowing Moon and twinkling stars.
+              </p>
+
+              <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">New Words</h3>
+                <p class="text-xs sm:text-sm text-slate-300">
+                  <strong>sunrise</strong> (morning), <strong>sunset</strong> (evening), <strong>warmth</strong> (gentle heat), <strong>twinkle</strong> (shine softly).
+                </p>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-64 h-64 rounded-2xl bg-gradient-to-br from-amber-500/15 via-slate-900 to-indigo-500/20 border border-amber-400/30 flex items-center justify-center p-4">
+                <svg viewBox="0 0 200 200" class="w-48 h-48">
+                  <!-- Sun (Day) -->
+                  <g class="sun-pulse">
+                    <circle cx="70" cy="76" r="26" fill="#fbbf24" />
+                    <line x1="70" y1="36" x2="70" y2="44" stroke="#fde68a" stroke-width="3" stroke-linecap="round" />
+                    <line x1="70" y1="108" x2="70" y2="116" stroke="#fde68a" stroke-width="3" stroke-linecap="round" />
+                    <line x1="30" y1="76" x2="38" y2="76" stroke="#fde68a" stroke-width="3" stroke-linecap="round" />
+                    <line x1="102" y1="76" x2="110" y2="76" stroke="#fde68a" stroke-width="3" stroke-linecap="round" />
+                  </g>
+                  <!-- Crescent Moon & Stars (Night) -->
+                  <path d="M142 96 A24 24 0 1 1 124 134 A19 19 0 1 0 142 96 Z" fill="#e2e8f0" />
+                  <circle cx="158" cy="60" r="3" fill="#fef08a" />
+                  <circle cx="132" cy="54" r="2.5" fill="#fef08a" />
+                  <circle cx="164" cy="140" r="3" fill="#fef08a" />
+                </svg>
+                <span class="absolute bottom-2 text-[11px] font-semibold text-amber-200/90 tracking-wide">
+                  Sun by Day • Moon &amp; Stars by Night
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Think: Sunlight, Sky & "I Spy" Game (Exercise) -->
+      <section class="slide" data-slide="4">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Let us Think &amp; Do ("I Spy")
+            </span>
+            <span class="text-xs text-slate-400">Sunlight, Sky &amp; Guessing Game</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Sunlight, Sky Observations &amp; "I Spy" Guessing Game
+          </h2>
+
+          <div id="ex4-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Blends (sp-, st-, sk-), Sky & Compounds (Lecture) -->
+      <section class="slide" data-slide="5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+              🔊 Lecture • Let us Speak &amp; Learn
+            </span>
+            <span class="text-xs text-slate-400">Blends (sp-, st-, sk-), Sky &amp; Compound Words</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+            Blends (sp-, st-, sk-), Things in the Sky &amp; Compounds
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-purple-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-purple-300">1. Blends: sp-, st-, sk-</h3>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• <strong>sp-:</strong> <em>spoon, spider, spin, space</em></li>
+                <li>• <strong>st-:</strong> <em>star, stone, street, stop</em></li>
+                <li>• <strong>sk-:</strong> <em>sky, skip, skate, skirt</em></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300">2. Things Found in the Sky</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Day sky: <em>sun, clouds, rainbow, birds, aeroplane</em>.<br>Night sky: <em>moon, stars</em>.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <h3 class="text-sm font-bold text-amber-300">3. Compound Words</h3>
+              <ul class="text-xs text-amber-200 space-y-1">
+                <li>• sun + light = <strong>sunlight</strong></li>
+                <li>• sun + rise = <strong>sunrise</strong></li>
+                <li>• moon + light = <strong>moonlight</strong></li>
+                <li>• rain + bow = <strong>rainbow</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Blends (sp-, st-, sk-) & Sky Lab (Exercise) -->
+      <section class="slide" data-slide="6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • sp-, st-, sk- Blends &amp; Sky Lab
+            </span>
+            <span class="text-xs text-slate-400">Let us Speak &amp; Learn</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Practice: Initial Blends &amp; Things in the Sky
+          </h2>
+
+          <div id="ex6-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Compound Words Lab (Exercise) -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • Compound Words Lab
+            </span>
+            <span class="text-xs text-slate-400">Let us Learn</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Build Compound Words from Two Small Words
+          </h2>
+
+          <div id="ex7-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CBSE Mastery Quiz (10 MCQs) (Exercise) -->
+      <section class="slide" data-slide="8">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Mastery Quiz
+            </span>
+            <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              Score: 0 / 10
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            CBSE 10-MCQ Mastery Quiz — Chapter 10
+          </h2>
+
+          <div id="quizContainer" class="grid md:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CBSE Extract-Based RTC (Exercise) -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Extract-Based RTC
+            </span>
+            <span class="text-xs text-slate-400">Reference to Context</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+            Read the Extract &amp; Answer
+          </h2>
+
+          <blockquote class="p-4 rounded-xl bg-amber-500/10 border-l-4 border-amber-400 text-slate-200 text-sm sm:text-base italic mb-4">
+            "The bright sun shines in the clear blue sky, giving warm sunlight to green plants and playful sparrows. At night, silver moonlight and twinkling stars light up the dark."
+          </blockquote>
+
+          <div id="rtc-cards" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CBSE Assertion & Reason (Exercise) -->
+      <section class="slide" data-slide="10">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE Assertion &amp; Reason
+            </span>
+            <span class="text-xs text-slate-400">Critical Thinking</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Assertion (A) &amp; Reason (R) Practice
+          </h2>
+
+          <div id="ar-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CBSE 3M & 5M Exam Answers (Exercise) -->
+      <section class="slide" data-slide="11">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-400/30">
+              🔇 Exercise • CBSE 3M &amp; 5M Exam Answers
+            </span>
+            <span class="text-xs text-slate-400">Board-Style Structured Responses</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4">
+            Short (3M) &amp; Long (5M) Model Answers
+          </h2>
+
+          <div id="exam-cards" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="border-t border-slate-800/80 bg-[#0c1526]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="changeSlide(-1)"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+
+      <div id="dotNav" class="hidden sm:flex items-center gap-1.5"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)"
+        class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const totalSlides = 11;
+    let currentSlide = 1;
+
+    // Silent exercise slides: 2, 4, 6, 7, 8, 9, 10, 11
+    const exerciseSlides = new Set([2, 4, 6, 7, 8, 9, 10, 11]);
+
+    const synth = window.speechSynthesis;
+    let allVoices = [];
+    let selectedVoice = null;
+    let isAudioPlaying = false;
+    let lectureAutoMode = false;
+    let currentUtterance = null;
+    let speechKeepAliveTimer = null;
+    let slideSpeechTimer = null;
+
+    // Pure Indian Male Teacher lectures for non-exercise slides
+    const slideLectures = {
+      1: "Welcome students, to NCERT Class 3 English, Chapter 10, Day and Night! In our street scene, notice two dustbins—a green bin for wet waste and a blue bin for dry waste—along with accessibility aids like ramps and wheelchairs, bullock-carts, toys, and friendly animals!",
+      3: "Now let us recite the poem on Day, Night, and the Sun! When the Sun rises, it brings warm light so plants, animals, and people can grow and work. At night, the gentle Moon and twinkling stars shine in the sky!",
+      5: "Finally, in Let us Speak and Learn, practise initial consonant blends s-p as in spoon, s-t as in star, and s-k as in sky! Identify things found in the sky, and join two small words to form compound words like sunlight, sunrise, moonlight, and rainbow!"
+    };
+
+    const femaleBlockList = ['female', 'woman', 'girl', 'heera', 'kalpana', 'lekha', 'neerja', 'priya', 'raveena', 'veena', 'aditi', 'kajal', 'sangeeta', 'shruti', 'swati', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'zira', 'hazel', 'susan', 'linda', 'aria', 'jenny', 'sonia', 'libby', 'natasha', 'catherine', 'kate', 'serena', 'martha', 'ellen', 'allison', 'ava', 'sara', 'emily', 'emma', 'olivia', 'claire', 'alice', 'julie', 'amy'];
+    const indianMaleKeywords = ['rishi', 'prabhat', 'hemant', 'ravi', 'arjun', 'vikram', 'rajesh', 'suresh', 'amit', 'rohit', 'ankit', 'neil', 'madhav', 'prashant', 'siddharth', 'kiran', 'vivek', 'aakash', 'indian'];
+
+    function isIndianMaleVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (femaleBlockList.some(f => name.includes(f))) return false;
+      return lang.includes('en-in') || lang.includes('en_in') || indianMaleKeywords.some(k => name.includes(k));
+    }
+
+    function initSpeechEngine() {
+      if (!synth) return;
+      function populateVoices() {
+        allVoices = synth.getVoices() || [];
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (!voiceSelect) return;
+        voiceSelect.innerHTML = '';
+
+        const indianMales = [];
+        const otherMales = [];
+        const maleKeywords = ['male', 'david', 'daniel', 'george', 'guy', 'mark', 'ryan', 'alex', 'james', 'oliver', 'arthur', 'thomas', 'paul', 'fred', 'ralph', 'albert', 'bruce', 'junior'];
+
+        allVoices.forEach((v, idx) => {
+          const name = (v.name || '').toLowerCase();
+          if (femaleBlockList.some(f => name.includes(f))) return;
+          if (isIndianMaleVoice(v)) indianMales.push({ v, idx, indian: true });
+          else if (maleKeywords.some(k => name.includes(k))) otherMales.push({ v, idx, indian: false });
+        });
+
+        const list = indianMales.length > 0 ? indianMales : otherMales;
+        if (list.length === 0) {
+          allVoices.forEach((v, idx) => {
+            if (!femaleBlockList.some(f => (v.name || '').toLowerCase().includes(f))) {
+              list.push({ v, idx, indian: false });
+            }
+          });
+        }
+
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.idx;
+          opt.textContent = `${item.v.name} (${item.v.lang}) ${item.indian ? '🇮🇳 Indian Male' : '👨 Male Teacher'}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (list.length > 0) {
+          selectedVoice = list[0].v;
+          voiceSelect.value = list[0].idx;
+        } else {
+          selectedVoice = null;
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '👨 Male Teacher (Default)';
+          voiceSelect.appendChild(opt);
+        }
+      }
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById('voiceSelect');
+      const idx = parseInt(sel?.value);
+      if (!isNaN(idx) && allVoices[idx]) {
+        selectedVoice = allVoices[idx];
+        if (isAudioPlaying) speakLecture();
+      }
+    }
+
+    function toggleAudio() {
+      if (isAudioPlaying || lectureAutoMode) {
+        lectureAutoMode = false;
+        stopSpeaking();
+      } else {
+        lectureAutoMode = true;
+        speakLecture();
+      }
+    }
+
+    function stopSpeaking() {
+      if (slideSpeechTimer) { clearTimeout(slideSpeechTimer); slideSpeechTimer = null; }
+      currentUtterance = null;
+      if (synth) synth.cancel();
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      isAudioPlaying = false;
+      updateAudioBtn(false);
+    }
+
+    function updateAudioBtn(playing) {
+      const btn = document.getElementById('audioLectureBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const txt = document.getElementById('audioButtonText');
+      if (!btn || !icon || !txt) return;
+      if (playing) {
+        btn.classList.add('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '⏹️';
+        txt.textContent = 'Stop Lecture';
+      } else {
+        btn.classList.remove('ring-2', 'ring-emerald-300', 'animate-pulse');
+        icon.textContent = '🔊';
+        txt.textContent = 'Teacher Sound Lecture';
+      }
+    }
+
+    function speakLecture() {
+      if (!synth) return;
+      stopSpeaking();
+      if (exerciseSlides.has(currentSlide)) {
+        if (!lectureAutoMode) {
+          alert('This is an interactive exercise slide. Teacher Sound Lecture plays on all street scene, poem, and blend lecture slides.');
+        }
+        return;
+      }
+      const text = slideLectures[currentSlide];
+      if (!text) return;
+
+      const utt = new SpeechSynthesisUtterance(text);
+      currentUtterance = utt;
+      if (selectedVoice) {
+        utt.voice = selectedVoice;
+        utt.lang = selectedVoice.lang || 'en-IN';
+        utt.pitch = isIndianMaleVoice(selectedVoice) ? 0.85 : 0.78;
+      } else {
+        utt.lang = 'en-IN';
+        utt.pitch = 0.72;
+      }
+      utt.rate = 0.90;
+
+      isAudioPlaying = true;
+      updateAudioBtn(true);
+
+      utt.onstart = () => {
+        if (currentUtterance !== utt) return;
+        isAudioPlaying = true;
+        updateAudioBtn(true);
+        speechKeepAliveTimer = setInterval(() => {
+          if (synth && synth.speaking) { synth.pause(); synth.resume(); }
+        }, 8000);
+      };
+      utt.onend = () => { if (currentUtterance === utt) stopSpeaking(); };
+      utt.onerror = () => { if (currentUtterance === utt) stopSpeaking(); };
+      synth.speak(utt);
+    }
+
+    function makeCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) { return; }
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-amber-400/40 transition">
+          <div class="text-xs sm:text-sm font-semibold text-white mb-2">${idx + 1}. ${item.q}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-semibold border border-amber-400/30">
+            Show Answer
+          </button>
+          <div class="hidden mt-2 text-xs sm:text-sm text-emerald-300 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Slide 2: Street Scene Check
+    makeCards("ex2-cards", [
+      { q: "What is the purpose of having a Green dustbin and a Blue dustbin?", a: "Green is for wet/biodegradable waste (peels, food), and Blue is for dry/recyclable waste (paper, plastic)." },
+      { q: "How does a ramp help people using wheelchairs?", a: "A gentle sloping ramp lets wheelchair users enter buildings and cross pavements smoothly without stairs." },
+      { q: "Name two vehicles or animals you might see in a traditional street scene.", a: "A bullock-cart, bicycle, cows, or dogs." },
+      { q: "Why should we always throw litter into a dustbin?", a: "To keep our streets clean, prevent diseases, and protect animals from eating plastic." }
+    ]);
+
+    // Slide 4: Sunlight, Sky & I Spy
+    makeCards("ex4-cards", [
+      { q: "Name three living things that need sunlight to grow and stay healthy.", a: "Plants, animals, and human beings." },
+      { q: "What things do you see in the sky during (a) Day, (b) Night?", a: "(a) Day: Sun, clouds, birds, rainbow; (b) Night: Moon, twinkling stars." },
+      { q: "I Spy Clue 1: 'I spy with my little eye something bright yellow that gives us warmth.'", a: "The Sun!" },
+      { q: "I Spy Clue 2: 'I spy something soft and white floating in the blue sky.'", a: "A cloud!" }
+    ]);
+
+    // Slide 6: Blends & Sky Lab
+    makeCards("ex6-cards", [
+      { q: "Give two words starting with 'sp-'.", a: "spoon, spider (or spin, space)." },
+      { q: "Give two words starting with 'st-' and 'sk-'.", a: "st-: star, street; sk-: sky, skip." },
+      { q: "Sort into Sky vs. Ground: moon, bullock-cart, rainbow, dustbin, star.", a: "Sky: moon, rainbow, star | Ground: bullock-cart, dustbin." },
+      { q: "Make a sentence using a 'st-' or 'sk-' word.", a: "Look at the bright stars in the night sky!" }
+    ]);
+
+    // Slide 7: Compound Words Lab
+    makeCards("ex7-cards", [
+      { q: "Join to make compound words: (a) sun + light, (b) sun + set.", a: "(a) sunlight, (b) sunset." },
+      { q: "Join to make compound words: (a) moon + light, (b) star + light.", a: "(a) moonlight, (b) starlight." },
+      { q: "Join to make compound words: (a) rain + bow, (b) sun + shine.", a: "(a) rainbow, (b) sunshine." },
+      { q: "Split these compound words: (a) sunrise, (b) classroom.", a: "(a) sun + rise, (b) class + room." }
+    ]);
+
+    // Slide 8: 10-MCQ Quiz
+    const quizData = [
+      { q: "Which dustbin is used for WET waste like fruit peels?", opts: ["Blue bin", "Green bin", "Red bin", "Black bin"], ans: 1 },
+      { q: "Which dustbin is used for DRY waste like paper and plastic?", opts: ["Green bin", "Blue bin", "Yellow bin", "Brown bin"], ans: 1 },
+      { q: "Which aid helps a wheelchair user enter a building easily?", opts: ["A ramp", "A ladder", "High steps", "A fence"], ans: 0 },
+      { q: "What gives Earth light and warmth during the day?", opts: ["Moon", "Sun", "Stars", "Lantern"], ans: 1 },
+      { q: "Which word starts with the 'sp-' blend?", opts: ["star", "sky", "spoon", "cloud"], ans: 2 },
+      { q: "Which word starts with the 'sk-' blend?", opts: ["street", "skip", "spider", "stone"], ans: 1 },
+      { q: "Which of these is seen in the NIGHT sky?", opts: ["Rainbow", "Twinkling stars", "Bullock-cart", "Dustbin"], ans: 1 },
+      { q: "Join 'sun' + 'rise' to form a compound word:", opts: ["risesun", "sunrise", "sunny", "sunshine"], ans: 1 },
+      { q: "Join 'moon' + 'light' to form a compound word:", opts: ["lightmoon", "moonlight", "moonlit", "moons"], ans: 1 },
+      { q: "In the 'I Spy' game, players:", opts: ["Guess an object from clues", "Run a race", "Sleep quietly", "Draw maps"], ans: 0 }
+    ];
+    let quizScore = 0;
+    const answeredQuestions = new Set();
+
+    function renderQuiz() {
+      const qc = document.getElementById("quizContainer");
+      qc.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+          <div class="text-xs sm:text-sm font-semibold text-white">Q${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="q${qIdx}-o${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                class="text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="q${qIdx}-fb" class="text-[11px] font-semibold hidden"></div>
+        </div>
+      `).join("");
+    }
+    renderQuiz();
+
+    function answerQuiz(qIdx, oIdx) {
+      if (answeredQuestions.has(qIdx)) { return; }
+      answeredQuestions.add(qIdx);
+      const correct = quizData[qIdx].ans;
+      const fb = document.getElementById(`q${qIdx}-fb`);
+      fb.classList.remove("hidden");
+      if (oIdx === correct) {
+        quizScore++;
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = "✓ Correct!";
+        fb.className = "text-[11px] font-semibold text-emerald-300";
+      } else {
+        document.getElementById(`q${qIdx}-o${oIdx}`).classList.add("bg-rose-500/30", "border-rose-400", "text-rose-200");
+        document.getElementById(`q${qIdx}-o${correct}`).classList.add("bg-emerald-500/30", "border-emerald-400", "text-emerald-200");
+        fb.textContent = `✗ Answer: ${quizData[qIdx].opts[correct]}`;
+        fb.className = "text-[11px] font-semibold text-rose-300";
+      }
+      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${quizData.length}`;
+    }
+
+    // Slide 9: Extract-Based RTC
+    makeCards("rtc-cards", [
+      { q: "What does the bright sun give to green plants?", a: "Warm sunlight." },
+      { q: "What lights up the dark at night?", a: "Silver moonlight and twinkling stars." },
+      { q: "Pick out two compound words from the extract.", a: "sunlight, moonlight." },
+      { q: "Pick out one 'sp-' word and one 'sk-' word from the extract.", a: "sp-: sparrows; sk-: sky." }
+    ]);
+
+    // Slide 10: Assertion & Reason
+    makeCards("ar-cards", [
+      {
+        q: "Assertion (A): Sorting waste into Green and Blue dustbins keeps our surroundings clean. | Reason (R): Wet waste goes into the Green bin and dry recyclable waste goes into the Blue bin.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      },
+      {
+        q: "Assertion (A): Living plants do not need sunlight to grow. | Reason (R): Plants use sunlight to make their own food.",
+        a: "(A) is false, but (R) is true."
+      },
+      {
+        q: "Assertion (A): 'Starlight' is a compound word. | Reason (R): It joins two smaller words, 'star' and 'light', into one new word.",
+        a: "Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+      }
+    ]);
+
+    // Slide 11: 3M & 5M Exam Answers
+    makeCards("exam-cards", [
+      {
+        q: "[3 Marks] Explain the purpose of Green and Blue dustbins and name one accessibility aid.",
+        a: "The Green dustbin is for wet waste (fruit peels, leftover food) and the Blue dustbin is for dry waste (paper, plastic). A ramp (or wheelchair / white cane) is an accessibility aid that helps people with disabilities move safely."
+      },
+      {
+        q: "[3 Marks] Write one word each for the blends sp-, st-, sk-, and form three compound words using 'sun' or 'moon'.",
+        a: "Blends: sp- (spoon), st- (star), sk- (sky). Compound words: sunlight, sunrise, moonlight."
+      },
+      {
+        q: "[5 Marks] Describe how Day and Night differ in the sky and why the Sun is important for all living things.",
+        a: "During the day, the bright Sun shines in the blue sky, sometimes alongside white clouds, birds, or a rainbow. At night, the sky turns dark and we see the silver Moon and twinkling stars. The Sun is important because its sunlight gives warmth and light to Earth, helps green plants make food, and keeps animals and human beings healthy and active."
+      }
+    ]);
+
+    // Slide Navigation
+    function renderDots() {
+      const dotNav = document.getElementById("dotNav");
+      dotNav.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const n = i + 1;
+        const active = n === currentSlide;
+        return `<button onclick="goToSlide(${n})" title="Slide ${n}"
+          class="h-2.5 rounded-full transition-all ${active ? 'w-6 bg-amber-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>`;
+      }).join("");
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) { return; }
+      stopSpeaking();
+      document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.slide[data-slide="${n}"]`).classList.add("active");
+      currentSlide = n;
+      document.getElementById("slideCounter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("progressBar").style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").disabled = currentSlide === totalSlides;
+      const audioBtn = document.getElementById("audioLectureBtn");
+      if (audioBtn) audioBtn.classList.toggle("opacity-50", exerciseSlides.has(currentSlide));
+      renderDots();
+      if (lectureAutoMode && !exerciseSlides.has(currentSlide)) {
+        slideSpeechTimer = setTimeout(() => speakLecture(), 80);
+      }
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { changeSlide(1); }
+      if (e.key === "ArrowLeft") { changeSlide(-1); }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeechEngine();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>

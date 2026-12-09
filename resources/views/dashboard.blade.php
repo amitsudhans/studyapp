@@ -1312,7 +1312,7 @@
                 </div>
 
                 <!-- Student Assigned Exams Directory -->
-                <div class="bg-slate-900 border border-slate-800/80 rounded-2xl shadow-xl overflow-hidden">
+                <div id="my-assigned-exams" class="scroll-mt-20 bg-slate-900 border border-slate-800/80 rounded-2xl shadow-xl overflow-hidden">
                     <div class="px-6 py-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-950/40">
                         <div class="flex items-center gap-3">
                             <div class="p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 shrink-0">

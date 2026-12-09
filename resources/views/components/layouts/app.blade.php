@@ -71,6 +71,16 @@
                                 <span>📚</span>
                                 <span>Curriculum Tree</span>
                             </a>
+                            <a href="{{ route('admin-exams.index') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ Route::is('admin-exams.*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-slate-200' }} flex items-center space-x-1.5 transition-colors" title="Admin Exams Standard Tree">
+                                <span>🏛️</span>
+                                <span>Admin Exams</span>
+                            </a>
+                            @if(Auth::user()->isStudent())
+                                <a href="{{ route('dashboard') }}#my-assigned-exams" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-sky-300 flex items-center space-x-1.5 transition-colors" title="My Assigned Exams">
+                                    <span>📝</span>
+                                    <span>My Assigned Exams</span>
+                                </a>
+                            @endif
                             @if(!Auth::user()->isStudent())
                                 <a href="{{ route('standards.index') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ Route::is('standards.*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-slate-200' }} transition-colors">
                                     Standards
@@ -176,7 +186,7 @@
 
     @auth
         <!-- Mobile Bottom Navigation Bar (PWA / Touch Optimized) -->
-        <div class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 border-t border-slate-800/80 backdrop-blur-xl flex justify-around items-center py-2 px-2 shadow-2xl">
+        <nav id="mobileBottomNav" class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 border-t border-slate-800/80 backdrop-blur-xl flex justify-around items-center gap-1 py-2 px-2 shadow-2xl overflow-x-auto">
             <a href="{{ route('dashboard') }}" class="flex flex-col items-center py-1 px-3 rounded-xl transition-colors {{ Route::is('dashboard') ? 'text-indigo-400 font-semibold' : 'text-slate-400 hover:text-slate-200' }}">
                 <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -187,6 +197,16 @@
                 <span class="text-base leading-none mb-0.5">📚</span>
                 <span class="text-[10px]">Curriculum</span>
             </a>
+            <a href="{{ route('admin-exams.index') }}" class="flex flex-col items-center py-1 px-3 rounded-xl transition-colors {{ Route::is('admin-exams.*') ? 'text-indigo-400 font-semibold' : 'text-slate-400 hover:text-slate-200' }}">
+                <span class="text-base leading-none mb-0.5">🏛️</span>
+                <span class="text-[10px]">Admin Exams</span>
+            </a>
+            @if(Auth::user()->isStudent())
+                <a href="{{ route('dashboard') }}#my-assigned-exams" class="flex flex-col items-center py-1 px-3 rounded-xl transition-colors text-slate-400 hover:text-sky-300">
+                    <span class="text-base leading-none mb-0.5">📝</span>
+                    <span class="text-[10px]">My Exams</span>
+                </a>
+            @endif
             <button type="button" onclick="openChatModal()" class="relative flex flex-col items-center py-1 px-3 rounded-xl text-slate-400 hover:text-slate-200 transition-colors">
                 <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
@@ -221,7 +241,7 @@
                     <span class="text-[10px]">Students</span>
                 </a>
             @endif
-        </div>
+        </nav>
 
         <!-- CHAT & NOTIFICATION MODAL -->
         <div id="chatModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-hidden">
@@ -1159,6 +1179,21 @@
                 } else if (type === 'class3-english-ch9-madhus-wish' || type === 'ch9-english-class3' || type === 'madhus-wish') {
                     fileUrl = "{{ asset('animations/class3-english-ch9-madhus-wish.html') }}";
                     titleText = "NCERT Class 3 English — Chapter 9: Madhu's Wish";
+                    badgeText = "Class 3 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 shrink-0";
+                } else if (type === 'class3-english-ch10-day-and-night' || type === 'ch10-english-class3' || type === 'day-and-night') {
+                    fileUrl = "{{ asset('animations/class3-english-ch10-day-and-night.html') }}";
+                    titleText = "NCERT Class 3 English — Chapter 10: Day and Night";
+                    badgeText = "Class 3 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0";
+                } else if (type === 'class3-english-ch11-chanda-mama' || type === 'ch11-english-class3' || type === 'chanda-mama') {
+                    fileUrl = "{{ asset('animations/class3-english-ch11-chanda-mama.html') }}";
+                    titleText = "NCERT Class 3 English — Chapter 11: Chanda Mama Counts the Stars";
+                    badgeText = "Class 3 • NCERT English";
+                    badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0";
+                } else if (type === 'class3-english-ch12-chandrayaan' || type === 'ch12-english-class3' || type === 'chandrayaan') {
+                    fileUrl = "{{ asset('animations/class3-english-ch12-chandrayaan.html') }}";
+                    titleText = "NCERT Class 3 English — Chapter 12: Chandrayaan";
                     badgeText = "Class 3 • NCERT English";
                     badgeClass = "hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 shrink-0";
                 } else if (type === 'class4-english-unit1-together-we-can' || type === 'unit1-english-class4' || type === 'together-we-can') {
