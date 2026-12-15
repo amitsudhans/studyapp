@@ -2056,8 +2056,38 @@
                         .replace(/'/g, '&#039;');
                 }
 
+                function shuffleQuestionOptions(questions) {
+                    if (!Array.isArray(questions)) return questions;
+                    questions.forEach(q => {
+                        if (!Array.isArray(q.answers) || q.answers.length < 2) return;
+                        const qType = parseInt(q.type, 10);
+                        if (![1, 2].includes(qType)) return;
+
+                        const names = q.answers.map(a => String(a.name || '').trim().toLowerCase());
+                        const isTrueFalse = names.length === 2 && names.includes('true') && names.includes('false');
+                        const isAssertionReason = qType === 10 || names.some(n =>
+                            n.includes('both a and r') ||
+                            n.includes('all of the above') ||
+                            n.includes('none of the above') ||
+                            /\bboth\s+\(?[a-d]\)?\s+and\s+\(?[a-d]\)?/i.test(n)
+                        );
+                        if (isTrueFalse || isAssertionReason) return;
+
+                        const shuffled = q.answers.slice();
+                        for (let i = shuffled.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                        }
+                        q.answers = shuffled;
+                    });
+                    return questions;
+                }
+
                 function openStartExamModal(data) {
                     currentExamData = data;
+                    if (currentExamData && Array.isArray(currentExamData.questions)) {
+                        shuffleQuestionOptions(currentExamData.questions);
+                    }
                     currentExamStep = 0;
                     userSelectedAnswers = {};
                     userSelectedMatches = {};

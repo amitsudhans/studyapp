@@ -78,7 +78,21 @@
                             <div class="text-xs sm:text-sm text-slate-300 bg-slate-950/60 border border-slate-800/80 rounded-xl p-3.5 whitespace-pre-line leading-relaxed">{{ $question->description }}</div>
                         @endif
                         <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
-                            @foreach($question->answers as $ans)
+                            @php
+                                $displayAnswers = $question->answers;
+                                if ($displayAnswers->count() >= 2 && in_array((int) $question->type, [1, 2], true)) {
+                                    $names = $displayAnswers->map(fn ($a) => strtolower(trim((string) $a->name)))->all();
+                                    $isTrueFalse = count($names) === 2 && in_array('true', $names, true) && in_array('false', $names, true);
+                                    $hasPositional = collect($names)->contains(fn ($n) => str_contains($n, 'both a and r')
+                                        || str_contains($n, 'all of the above')
+                                        || str_contains($n, 'none of the above')
+                                        || (bool) preg_match('/\bboth\s+\(?[a-d]\)?\s+and\s+\(?[a-d]\)?/i', $n));
+                                    if (! $isTrueFalse && ! $hasPositional) {
+                                        $displayAnswers = $displayAnswers->shuffle()->values();
+                                    }
+                                }
+                            @endphp
+                            @foreach($displayAnswers as $ans)
                                 <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-indigo-500/50 cursor-pointer text-xs sm:text-sm text-slate-200 transition">
                                     <input type="radio" name="answers[{{ $question->id }}]" value="{{ $ans->id }}" class="accent-indigo-500">
                                     <span>{{ $ans->name }}</span>
