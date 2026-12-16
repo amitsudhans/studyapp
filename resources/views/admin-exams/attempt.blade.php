@@ -169,7 +169,7 @@
                             @endforeach
                         </div>
                         @if($question->solution)
-                            <p class="text-xs text-amber-300/90 bg-amber-500/10 p-2.5 rounded-lg border border-amber-500/20">
+                            <p class="text-xs text-amber-300/90 bg-amber-500/10 p-2.5 rounded-lg border border-amber-500/20 whitespace-pre-line">
                                 <strong>Explanation:</strong> {{ $question->solution }}
                             </p>
                         @endif
@@ -207,7 +207,7 @@
                             @endforeach
                         </div>
                         @if($question->solution)
-                            <p class="text-xs text-amber-300/90 bg-amber-500/10 p-2.5 rounded-lg border border-amber-500/20">
+                            <p class="text-xs text-amber-300/90 bg-amber-500/10 p-2.5 rounded-lg border border-amber-500/20 whitespace-pre-line">
                                 <strong>Explanation:</strong> {{ $question->solution }}
                             </p>
                         @endif
